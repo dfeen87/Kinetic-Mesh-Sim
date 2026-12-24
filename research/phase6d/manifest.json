@@ -1,0 +1,26 @@
+{
+  "commands": [
+    "PYTHONPATH=src python -m pytest -q tests/test_aerospace_phase6a.py tests/test_aerospace_phase6b.py tests/test_aerospace_phase6c.py tests/test_aerospace_phase6d.py",
+    "PYTHONPATH=src python -m kinetic_mesh.plugins.aerospace_fault_lab --summary"
+  ],
+  "parent_commit": "b49f225ce1a899fcfc81fad83a5b761d88e6d260",
+  "qualification": {
+    "core_state_or_semantic_changes": 0,
+    "eligibility_mismatches": 0,
+    "focused_tests_failed": 0,
+    "full_suite_rerun": false,
+    "phase6a_tests_passed": 31,
+    "phase6b_tests_passed": 62,
+    "phase6c_tests_passed": 37,
+    "phase6d_tests_passed": 42,
+    "same_environment_replay_byte_identical": true,
+    "snapshot_cases_evaluated": 3072
+  },
+  "schema": "kinetic-mesh.phase6d.manifest.1",
+  "sha256": {
+    "docs/PHASE6D_AEROSPACE_FAULT_LAB.md": "5d8fad796b7001372522a2ccfc115fa3522d70445aedea4ed6dfb1ab043f0708",
+    "research/phase6d/fault_lab_summary.json": "9f6f6a0594107d2fe81047c95a7a12880b82221ab09f1a8a7573dad37ac6685c",
+    "src/kinetic_mesh/plugins/aerospace_fault_lab.py": "c21c97a8d54da01f17b8f7e0007d05139b3b82b5a95aa54f4eeab8a0d4b51649",
+    "tests/test_aerospace_phase6d.py": "bd9b161b832bc2be588e2bb469186ebeb481fad61bc23b406c20482c060a11ef"
+  }
+}
