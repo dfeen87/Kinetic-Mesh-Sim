@@ -201,3 +201,15 @@ Every physical constant is registered in [`src/kinetic_mesh/provenance.py`](src/
 ## License
 
 Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE) (noncommercial research, education, and personal use permitted; commercial rights reserved), Copyright (c) 2026 Don Michael Feeney, Jr.
+
+---
+
+## Acknowledgments
+
+Kinetic-Mesh-Sim began as an independent concept exploring how human movement might support distributed energy harvesting and low-power wearable electronics. Its evolution from an initial architectural idea into an executable engineering research platform was made possible in part through the extraordinary capabilities of OpenAI and Google.
+
+I am sincerely grateful to OpenAI for its assistance in exploring the original concept, refining the engineering and mathematical reasoning, independently reviewing the implementation, identifying important failure boundaries, and strengthening the final scientific qualification. I also extend my gratitude to Google for its engineering and AI-assisted development tools, which helped translate these ideas into working software, simulations, and reproducible computational experiments.
+
+As an independent researcher and developer, having access to these technologies has made it possible to pursue ambitious engineering questions, challenge my assumptions, and transform ideas into research artifacts that others can inspect and build upon. That opportunity means a great deal to me.
+
+The research direction, design decisions, interpretation of results, and responsibility for the published software remain with the author. AI-assisted review and computational qualification do not constitute independent human peer review, physical hardware validation, or endorsement by either organization.
