@@ -1,8 +1,8 @@
 {
-  "schema_version": "v5.contract.1.0",
+  "schema_version": "v5.contract.1.1",
   "contract_magic_hex": "0x4B4D5635",
   "contract_major": 5,
-  "contract_minor": 0,
+  "contract_minor": 1,
   "license": "PolyForm-Noncommercial-1.0.0",
   "compiler_requirements": "ISO C17 with 128-bit unsigned integer extension (__uint128_t); non-universal across constrained 8/16/32-bit MCU compilers without explicit u128 library support.",
   "authority_digest_disclaimer": "FNV-1a authority_digest is a non-cryptographic structural integrity tag checking accidental API/caller tampering; it does not defend against malicious modification of trusted memory.",
@@ -64,5 +64,10 @@
     "ERR_HAL_ACCOUNTING_VIOLATION": 21,
     "ERR_UNKNOWN_EXECUTION": 22,
     "ERR_HAL_CLOCK_REGRESSION": 23
+  },
+  "recovery_semantics": {
+    "RESERVED": "Potentially dispatched; on recovery forfeit the full reservation as a conservative upper bound and fail closed for the affected job. Never silently retry without an independent outcome witness.",
+    "UNKNOWN_EXEC": "No new admission before recovery.",
+    "hal_dispatch": "Pass startup_required explicitly; startup expenditure is conditional on the prior runtime state."
   }
 }

@@ -23,7 +23,7 @@ extern "C" {
 
 #define KM_CONTRACT_MAGIC 0x4B4D5635u /* "KMV5" */
 #define KM_SCHEMA_MAJOR 5u
-#define KM_SCHEMA_MINOR 0u
+#define KM_SCHEMA_MINOR 1u
 #define KM_MAX_CHECKPOINTS 64u
 #define KM_MAX_CONSUMED_RING 128u
 

@@ -418,8 +418,8 @@ def test_license_version_fit_hash_and_infeasible_study_guarantees() -> None:
 
     # 1. LICENSE Required Notice + PolyForm clauses & package version reconciliation
     lic_lines = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8").splitlines()
-    assert lic_lines[0] == "Required Notice: Copyright (c) 2026 Don Michael Feeney, Jr."
-    assert lic_lines[2] == "# PolyForm Noncommercial License 1.0.0"
+    assert lic_lines.count("Required Notice: Copyright (c) 2026 Don Michael Feeney Jr.") == 1
+    assert lic_lines[0] == "# PolyForm Noncommercial License 1.0.0"
     assert kinetic_mesh.__version__ == "0.5.0"
     assert pkg_version("kinetic-mesh-sim") == "0.5.0"
     assert pkg_metadata("kinetic-mesh-sim").get("License") == "PolyForm-Noncommercial-1.0.0"

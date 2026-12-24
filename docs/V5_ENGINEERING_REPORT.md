@@ -1,5 +1,7 @@
 # Kinetic-Mesh-Sim V5 — Embedded Runtime, Laboratory Integration & Interactive Design Studio Technical Report
 
+> Historical V5.0 report: the checked-in walkthrough predates Phase 5.1 corrective changes. These measurements and counts are not results for the current native ABI. See [the Phase 5.1 qualification checkpoint](V5_1_QUALIFICATION.md).
+
 > **Research & Pre-Hardware Qualification Disclaimer:**
 > Source-available under the [PolyForm Noncommercial License 1.0.0](../LICENSE) (`Copyright (c) 2026 Don Michael Feeney, Jr.`), `version = 0.5.0`. All V5 simulations, calibration runs, and HAL replays use **synthetic/literature-derived parameters (`counts["measured"] = 0` across `42` registered provenance entries)**. This work does **NOT** claim production readiness, physical or electrical safety, commercial affiliation with Nike, Inc., empirical MCU energy efficiency, or measured human-subjects biomechanical performance.
 
@@ -45,7 +47,7 @@ flowchart TB
 
 ## 2. Phase 5A — Portable C17 Certified Runtime & Host Benchmark Footprint
 
-The normative Python model ([`certified_runtime.py`](../src/kinetic_mesh/certified_runtime.py)) is mirrored cleanly in ISO C17 under [`embedded/c17/`](../embedded/c17/Makefile) with versioned schema [`schemas/embedded_contract.v5.json`](../schemas/lab_bundle.v5.json) (contract [`schemas/embedded_contract.v5.json`](../schemas/embedded_contract.v5.json)):
+The normative Python model ([`certified_runtime.py`](../src/kinetic_mesh/certified_runtime.py)) is mirrored cleanly in ISO C17 under [`embedded/c17/`](../embedded/c17/Makefile) with versioned schema [`schemas/embedded_contract.v5.json`](../schemas/embedded_contract.v5.json):
 
 - **Fixed-Point Checked Arithmetic:** Uses explicit `uint64_t` / `__uint128_t` integer units (`1 nJ`, `1 uV`, `1 uA`, `1 mOhm`, `1 uF`, `1 uW`, `1 us`, `1 ppm`), rounding demand/ESR/sag ceilings **up** and OCV/capacity floors **down**, zero `malloc`/`free`, and checking addition/multiplication overflows (`KM_REASON_INVALID_INPUT_OR_OVERFLOW`) and schema magic/version mismatches (`0x4B4D5635`, v`5.0`).
 - **Measured Host Footprint & Execution Cost (`Darwin-arm64`, `cc -std=c17 -O2 -Wall -Wextra -Werror -pedantic`):**
@@ -82,7 +84,7 @@ python -m kinetic_mesh.cli --v5-walkthrough --seed 42
 - **Nominal vs Uncertainty Qualification (`walking.yaml`, `20 s`, `SoC = 0.50`, `target = 0.135 mW`):**
   - `['piezo:heel', 'piezo:lateral_forefoot', 'piezo:metatarsal_head']` (`26.5 g`) satisfies `96 / 96` finite sampled realizations under `SoC = 0.50`, whereas lightweight nominal optimum `['piezo:heel', 'piezo:metatarsal_head']` (`22.0 g`) fails `18 / 96`.
   - **Honest Negative Sustainability Result:** Because walking bypass yields only `2.71 mJ` vs `-10.12 mJ` net capacitor drain over `20 s`, its qualification status is **`SHORT_HORIZON_INITIAL_CHARGE_DRAINED`**, and strict cold-start net-zero **`require_harvest_sustainable = True`** returns **`NO_FEASIBLE_DESIGN`**.
-- **Python vs C17 10s Differential Replay:** Both runtimes matched identically (`70/70` completed on `0.25` SoC `8 mF`, `0` brownouts, conservation residual `< 1e-10 J`), and randomized traces confirmed C17 never exhibits higher completion optimism or more brownouts than Python.
+- **Python vs C17 10s Differential Replay:** The historical walkthrough recorded `78/85` completed on each admission-replay path (initial SoC `0.25`, `8 mF`, zero observed brownouts, conservation residual `< 1e-10 J`). The tested randomized traces compared aggregate completion and brownout counts; they do not establish universal pointwise equivalence.
 - **Exported Verification Artifacts:** [`v5_walkthrough_report.json`](../outputs/v5_walkthrough_report.json), [`v5_studio_export.json`](../outputs/v5_studio_export.json), [`v5_studio_metrics.csv`](../outputs/v5_studio_metrics.csv), and [`v5_studio_summary.md`](../outputs/v5_studio_summary.md).
 
 ---

@@ -26,6 +26,7 @@ typedef struct {
     km_reason_t (*dispatch_task)(
         void *ctx,
         const km_job_t *job,
+        bool startup_required, /* charge startup only when transitioning from off */
         uint64_t *out_spent_nj,
         bool *out_interrupted
     );

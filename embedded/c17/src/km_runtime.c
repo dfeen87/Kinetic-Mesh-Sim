@@ -549,6 +549,11 @@ km_reason_t km_certify_admission(
         return j_err;
     }
 
+    if (k->journal_phase == KM_PHASE_UNKNOWN_EXEC) {
+        out->decision = KM_DECISION_INSUFFICIENT_EVIDENCE;
+        out->reason_mask = (1u << KM_REASON_UNKNOWN_EXECUTION);
+        return KM_REASON_UNKNOWN_EXECUTION;
+    }
     km_reason_t b_err = km_validate_bounds(b);
     out->task_numeric_id = job->spec.task_numeric_id;
     out->job_id = job->job_id;
@@ -688,6 +693,9 @@ km_reason_t km_revalidate_and_authorize(
     km_reason_t b_err = km_validate_bounds(b);
     if (b_err != KM_OK) {
         return b_err;
+    }
+    if (k->journal_phase == KM_PHASE_UNKNOWN_EXEC) {
+        return KM_REASON_UNKNOWN_EXECUTION;
     }
     if (!km_validate_task_spec(&job->spec) || cert->decision != KM_DECISION_ALLOW) {
         return KM_REASON_FORGED_OR_TAMPERED_CERT;
@@ -935,7 +943,7 @@ km_reason_t km_execute_certified_job_with_hal(
     uint64_t t_before_dispatch_us = k->time_us;
     uint64_t spent_nj = 0u;
     bool was_int = false;
-    km_reason_t d_err = hal->dispatch_task(hal->ctx, job, &spent_nj, &was_int);
+    km_reason_t d_err = hal->dispatch_task(hal->ctx, job, !k->is_on, &spent_nj, &was_int);
 
     uint64_t t_after_us = 0u;
     km_reason_t t2_err = hal->monotonic_time_us(hal->ctx, &t_after_us);
@@ -1159,6 +1167,41 @@ km_reason_t km_recover_journal_with_hal(
         *out_crashed_phase = ph;
     }
     out_kernel->is_on = false;
+    /* RESERVED may be the last durable record even after external dispatch. Never
+       retry such a job without a stronger, separately established outcome witness.
+       Forfeit the full reservation (including any unpersisted scheduler overhead)
+       as a conservative upper bound on the uncertain expenditure. */
+    if (ph == KM_PHASE_RESERVED) {
+        if (out_kernel->reserved_job_id != out_kernel->in_flight_job_id ||
+            out_kernel->active_reservation_nj == 0u) {
+            return KM_REASON_INVALID_INPUT_OR_OVERFLOW;
+        }
+        /* A reservation created through the admission-only API may not yet
+           have a checkpoint. Conservatively keep a non-evictable tombstone
+           rather than allowing the same job ID to be admitted after restart. */
+        if (km_find_checkpoint(out_kernel, out_kernel->in_flight_job_id) == NULL) {
+            if (out_kernel->checkpoint_count >= KM_MAX_CHECKPOINTS) {
+                return KM_REASON_CHECKPOINT_EXHAUSTED;
+            }
+            km_checkpoint_t *tomb = &out_kernel->checkpoints[out_kernel->checkpoint_count++];
+            memset(tomb, 0, sizeof(*tomb));
+            tomb->job_id = out_kernel->in_flight_job_id;
+            tomb->deadline_us = UINT64_MAX;
+            tomb->last_update_us = out_kernel->time_us;
+            tomb->unknown_outcome = true;
+            tomb->failed_closed = true;
+        }
+        uint64_t forfeited = out_kernel->active_reservation_nj;
+        if (forfeited > out_kernel->e_cap_nj) {
+            return KM_REASON_INVALID_INPUT_OR_OVERFLOW;
+        }
+        uint64_t accounted = 0u;
+        if (!km_checked_add_u64(out_kernel->wasted_interrupted_nj, forfeited, &accounted)) {
+            return KM_REASON_INVALID_INPUT_OR_OVERFLOW;
+        }
+        out_kernel->e_cap_nj -= forfeited;
+        out_kernel->wasted_interrupted_nj = accounted;
+    }
     out_kernel->active_reservation_nj = 0u;
     out_kernel->reserved_job_id = 0u;
     out_kernel->reserved_cert_id = 0u;
@@ -1173,7 +1216,7 @@ km_reason_t km_recover_journal_with_hal(
 
     if (ph == KM_PHASE_PRE_RESERVE || ph == KM_PHASE_RESERVED ||
         ph == KM_PHASE_EXECUTED_PAID || ph == KM_PHASE_UNKNOWN_EXEC) {
-        if (ph == KM_PHASE_EXECUTED_PAID || ph == KM_PHASE_UNKNOWN_EXEC) {
+        if (ph == KM_PHASE_RESERVED || ph == KM_PHASE_EXECUTED_PAID || ph == KM_PHASE_UNKNOWN_EXEC) {
             out_kernel->unknown_exec_count++;
         } else {
             out_kernel->brownout_count++;
@@ -1183,7 +1226,7 @@ km_reason_t km_recover_journal_with_hal(
         for (uint32_t i = 0; i < out_kernel->checkpoint_count && i < KM_MAX_CHECKPOINTS; i++) {
             if (out_kernel->checkpoints[i].job_id == out_kernel->in_flight_job_id &&
                 !out_kernel->checkpoints[i].completed) {
-                if (ph == KM_PHASE_EXECUTED_PAID || ph == KM_PHASE_UNKNOWN_EXEC) {
+                if (ph == KM_PHASE_RESERVED || ph == KM_PHASE_EXECUTED_PAID || ph == KM_PHASE_UNKNOWN_EXEC) {
                     /* Dispatch may already have actuated; block silent replay */
                     out_kernel->checkpoints[i].unknown_outcome = true;
                     out_kernel->checkpoints[i].failed_closed = true;

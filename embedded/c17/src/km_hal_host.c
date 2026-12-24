@@ -49,7 +49,7 @@ static km_reason_t host_nvm_write(void *vctx, const km_journal_t *j) {
         return KM_REASON_NVM_WRITE_FAILED;
     }
     if (ctx->journal_file_path[0] == '\0') {
-        return KM_OK;
+        return KM_REASON_NVM_WRITE_FAILED;
     }
     char tmp_path[560];
     snprintf(tmp_path, sizeof(tmp_path), "%s.tmp", ctx->journal_file_path);
@@ -72,20 +72,26 @@ static km_reason_t host_nvm_write(void *vctx, const km_journal_t *j) {
 static km_reason_t host_dispatch_task(
     void *vctx,
     const km_job_t *job,
+    bool startup_required,
     uint64_t *out_spent_nj,
     bool *out_interrupted
 ) {
     km_host_mock_ctx_t *ctx = (km_host_mock_ctx_t *)vctx;
     uint32_t eff_ppm = (ctx->reg_eff_ppm > 0u) ? ctx->reg_eff_ppm : 860000u;
-    uint64_t term_nj = (uint64_t)(((__uint128_t)job->spec.energy_nj * 1000000ULL + eff_ppm - 1u) / eff_ppm);
-    uint64_t pre_nj = job->spec.execution_overhead_nj + job->spec.startup_cost_nj;
-    uint64_t tot_nj = term_nj + pre_nj;
+    if (eff_ppm > 1000000u) return KM_REASON_INVALID_INPUT_OR_OVERFLOW;
+    __uint128_t term_nj = ((__uint128_t)job->spec.energy_nj * 1000000ULL + eff_ppm - 1u) / eff_ppm;
+    __uint128_t total = term_nj + job->spec.execution_overhead_nj +
+                        (startup_required ? job->spec.startup_cost_nj : 0u);
+    if (total > UINT64_MAX) return KM_REASON_INVALID_INPUT_OR_OVERFLOW;
+    uint64_t tot_nj = (uint64_t)total;
     if (ctx->inject_clock_delta_us < 0) {
-        uint64_t back = (uint64_t)(-ctx->inject_clock_delta_us);
+        uint64_t back = (uint64_t)(-(ctx->inject_clock_delta_us + 1)) + 1u;
         ctx->now_us = (ctx->now_us > back) ? (ctx->now_us - back) : 0u;
     } else if (ctx->inject_clock_delta_us > 0) {
+        if (ctx->now_us > UINT64_MAX - (uint64_t)ctx->inject_clock_delta_us) return KM_REASON_INVALID_INPUT_OR_OVERFLOW;
         ctx->now_us += (uint64_t)ctx->inject_clock_delta_us;
     } else {
+        if (ctx->now_us > UINT64_MAX - job->spec.duration_us) return KM_REASON_INVALID_INPUT_OR_OVERFLOW;
         ctx->now_us += job->spec.duration_us;
     }
     if (ctx->inject_dispatch_hal_error) {
@@ -105,7 +111,7 @@ static km_reason_t host_dispatch_task(
     }
     if (ctx->inject_midburst_brownout) {
         uint32_t pct = (ctx->brownout_waste_pct > 0u && ctx->brownout_waste_pct <= 100u) ? ctx->brownout_waste_pct : 50u;
-        *out_spent_nj = (tot_nj * pct) / 100u;
+        *out_spent_nj = (uint64_t)(((__uint128_t)tot_nj * pct) / 100u);
         *out_interrupted = true;
     } else {
         *out_spent_nj = tot_nj;
