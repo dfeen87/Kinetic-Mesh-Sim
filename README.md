@@ -1,29 +1,46 @@
 # Kinetic-Mesh-Sim
 
-**V5 Digital Twin, Portable C17 Certified Runtime, Laboratory Integration & Interactive Design Studio for a 5-Layer Distributed Human-Motion Energy System**
+**Distributed Human-Motion Energy Harvesting | Computational Modeling, Design Optimization, Embedded Power Assurance & Governed Wearable Research**
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 
-**Philippians 4:13** — *"I can do all things through Christ who strengthens me."* - **Philippians 4:13** 
+**Philippians 4:13** — *"I can do all things through Christ who strengthens me."*
 
-> **Source Paper Citation:**
+> **Original concept article:**
 > Don Michael Feeney, Jr. ([ORCID: 0009-0003-1350-4160](https://orcid.org/0009-0003-1350-4160), GitHub: [`dfeen87`](https://github.com/dfeen87)),
 > **"A Concept for Nike: A Distributed Human-Motion Energy System,"** June 30, 2026.
 > Read the original paper on LinkedIn Pulse:
 > **[https://www.linkedin.com/pulse/concept-nike-distributed-human-motion-energy-system-feeney-jr--futpe/](https://www.linkedin.com/pulse/concept-nike-distributed-human-motion-energy-system-feeney-jr--futpe/)**
 
+## Research manuscript and evidence
+
+**[Read the research manuscript (PAPER.pdf)](PAPER.pdf)** — *Distributed Human-Motion Energy Harvesting: Computational Modeling, Design Optimization, and Embedded Power Assurance for Wearable Systems*, Don Michael Feeney Jr.
+
+Kinetic-Mesh-Sim is a source-available research platform for investigating how distributed wearable harvesters, energy storage and embedded computation interact under time-varying inputs and constrained power. The package is **v0.6.0**, incorporating the optional Phase 6A–6F noncritical civilian wearable research extension. The original v0.5.0 computational archive and native ABI 5.1 remain frozen.
+
+| Research finding | Bounded evidence |
+| --- | --- |
+| Finite precharged design study | 26.5 g three-zone candidate: 96/96 sampled realizations passed; 22 g comparator: 78/96. |
+| Strict harvest-only qualification | `NO_FEASIBLE_DESIGN` in the stated study; finite precharged success is not energy neutrality. |
+| Matched 10 s admission replay | 78/85 simulated jobs completed in each Python/C17 admission path; shared circuit executor, not independent physical validation. |
+| Phase 6 advisory screen | 480 enumerated eligibility cases; two positive recommendations, zero eligibility-oracle discrepancies. |
+| Compound-failure comparison | 3,072 independent reset snapshots; zero eligibility-oracle discrepancies and zero observed core semantic/state changes; no job dispatch. |
+| Local host optimization | Three paired runs, byte-identical scientific outputs; observed median ratio about 12.09×, not an MCU/GPU benchmark. |
+
+The [paper checkpoint](https://github.com/dfeen87/Kinetic-Mesh-Sim/tree/dbf53be27e006d681fe5117252f3813b7c449f9a) contains the manuscript and the [corrected Phase 6 research checkpoint](https://github.com/dfeen87/Kinetic-Mesh-Sim/tree/d993b997d0ae9a7fbaedeeac3249ac5c49b60541) preserves the exact qualified v0.5.0 research files. See [v0.6.0 version and evidence reconciliation](docs/V0_6_0_RELEASE_PREPARATION.md) for verification instructions and the explicit metadata migration.
+
 > **Independent Research & Provenance Disclaimer:**
-> This repository is an independent systems-engineering research concept and executable V4.1 simulation model, source-available under the PolyForm Noncommercial License 1.0.0 (noncommercial research, education, and personal use permitted; commercial rights reserved). It is **not** affiliated with, sponsored by, or endorsed by Nike, Inc. Every physical parameter carries explicit provenance metadata (`assumed` vs. `literature_range` vs. `measured` — currently **0 empirical bench measurements**). Nothing in this repository represents fabricated lab test claims.
+> This repository is an independent systems-engineering research platform and executable synthetic simulation model, source-available under the PolyForm Noncommercial License 1.0.0 (noncommercial research, education, and personal use permitted; commercial rights reserved). It is **not** affiliated with, sponsored by, or endorsed by Nike, Inc. The original 42-parameter registry carries explicit provenance metadata (`assumed` vs. `literature_range` vs. `measured` — currently **0 empirical bench measurements**). All reported engineering findings are scoped to synthetic models and host observations; physical hardware validation remains outstanding.
 
 ---
 
-## Overview & V2 Hardening Guarantees
+## Five-layer simulation and bounded computational qualification
 
-Human-motion energy harvesters generate **small, intermittent, milliwatt-scale electrical power**. **Kinetic-Mesh-Sim** implements the full **5-layer distributed athletic energy network** from the source paper while enforcing strict physical qualification:
+Human-motion energy harvesting is intermittent and conversion-limited. **Kinetic-Mesh-Sim** implements a modeled **five-layer distributed athletic energy network** from the original concept, with numerical conservation checks and bounded computational qualification:
 
 1. **Strict Energy Conservation (Zero Silent Clamping):** Every pipeline checkpoint and full simulation run validates `verify_conservation()`, raising `EnergyConservationError` on any over-unity stage (`output > input + EPS`, `EPS = 1e-12`), negative energy, or `NaN`/`Inf`.
-2. **Closed PMU Accounting (3 Explicit Buckets):** Direct sensor bypass (`useful_bypass_j`) and retained end-of-session storage (`stored_delta_j`) are never misclassified as storage loss. Every Joule reconciles via:
+2. **Closed PMU Accounting (Explicit Ledger Terms):** Direct sensor bypass (`useful_bypass_j`) and retained end-of-session storage (`stored_delta_j`) are never misclassified as storage loss. Every Joule reconciles via:
    `input_to_pmu_j == stored_delta_j + useful_bypass_j + storage_loss_j + offload_delivered_j`.
 3. **Strict Fault Qualification & RFC 8259 JSON:** Unknown conductive bus names raise `ValueError`. Dual-bus severing emits finite metrics (`suit_delivered_j = 0.0`, `fault_state = "ISOLATED_TOTAL_BUS_LOSS"`) and exports via `json.dumps(..., allow_nan=False)`.
 4. **Discrete Time-Stepped & Pulse-Resolved Electrical Qualification:**
@@ -31,11 +48,11 @@ Human-motion energy harvesters generate **small, intermittent, milliwatt-scale e
    - **Pulse-Resolved Circuit Engine ([pulse.py](src/kinetic_mesh/pulse.py) & [reference_solver.py](src/kinetic_mesh/reference_solver.py)):** Models capacitor voltage $V_{\text{oc}}(E)$, hardware cutoff `v_min_cutoff_v`, cancellation-free ESR voltage sag ($I R_{\text{esr}}$), PMIC current limits ($I_{\max}$), regulator efficiency ($\eta_{\text{reg}}$), leakage in end-of-step prediction, and individual active/idle burst schedules (e.g., BLE beacon: `15 mW` for `4 ms` every `1 s` + `3 uW` idle). Distinguishes `QUALIFIED`, `QUALIFIED_WITH_WARMUP`, `PARTIAL_WINDOW`, `DEGRADED`, and `INSUFFICIENT`, tracks partial end-of-session packets separately without mislabeling truncation as warmup, splits grid cells causally at harvest/burst edges, and cross-checks against independent analytical/RK4 reference solvers.
 5. **No Force Double-Counting & Bounded Mechanical Work:** Ground-reaction forces (`heel_impact_force_n`, `forefoot_push_force_n`) and upper-limb forces are partitioned strictly with unity sums (`1.00`), bounded below `athlete_mechanical_work_budget_j`.
 
-For a complete walkthrough of all 13 sections in the paper, see [`docs/CONCEPT_REFERENCE.md`](docs/CONCEPT_REFERENCE.md). For full circuit equations, closed-ledger invariants, and the required bench validation protocol, see [`docs/MATHEMATICAL_MODEL.md`](docs/MATHEMATICAL_MODEL.md).
+For a walkthrough of the original concept article, see [`docs/CONCEPT_REFERENCE.md`](docs/CONCEPT_REFERENCE.md). For full circuit equations, closed-ledger invariants, and the required bench validation protocol, see [`docs/MATHEMATICAL_MODEL.md`](docs/MATHEMATICAL_MODEL.md).
 
 ---
 
-## 5-Layer Energy Flow Architecture (Section 7)
+## Five-layer energy flow architecture (original concept, Section 7)
 
 ### Canonical Pipeline (ASCII)
 
@@ -85,8 +102,9 @@ Requires **Python >= 3.10**:
 git clone https://github.com/dfeen87/Kinetic-Mesh-Sim.git
 cd Kinetic-Mesh-Sim
 
-pip install -e .
-# or: pip install -r requirements.txt
+python -m pip install -e .
+# Required for native C17 / V5 walkthrough:
+make -C embedded/c17 all
 ```
 
 ### 2. Run the CLI Simulator
@@ -120,7 +138,7 @@ kinetic-mesh-studio
 
 ---
 
-## V5 Embedded Runtime, Lab Integration & Local Design Studio (`v0.5.0`)
+## Frozen V5 embedded runtime, lab integration & local Design Studio (`v0.5.0` study)
 
 Run from a source checkout using an editable install (`python -m pip install -e .`); the Studio fixtures, YAML profiles, and native build sources are repository resources. Standalone wheel distribution is not qualified. Requires a C17 compiler supporting the 128-bit unsigned integer extension, plus Make.
 
@@ -157,7 +175,7 @@ Open the generated HTML locally in a browser. The static report is read-only,
 does not run a server, makes no network requests, and will not overwrite an
 existing output. An archived example is in
 [`research/phase6f/studio_report.html`](research/phase6f/studio_report.html).
-See [Phase 6F qualification](docs/PHASE6F_AEROSPACE_QUALIFICATION.md) for
+See the historical [Phase 6F qualification](docs/PHASE6F_AEROSPACE_QUALIFICATION.md) for
 reproduction, limitations, traceability, and the original-core test disposition. The subsequent
 [release hardening audit](docs/PHASE6F_HARDENING.md) closes the observed
 manifest-coverage, report-consistency and nested-fixture alias gaps.
@@ -182,21 +200,28 @@ manifest-coverage, report-consistency and nested-fixture alias gaps.
 3. **Virtual Durability Laboratory ([durability.py](src/kinetic_mesh/durability.py)):** Separates wash cycles, sweat exposure hours, flex counts, and impact strikes across 5 subsystems, modeling correlated encapsulation-wear/sweat-fouling coupling, distinguishing individual component EOL (`< 70%` health) from system-level loss of function, and comparing unrepaired aging against modular repair/replacement policies.
 4. **Vectorized CRN Design Exploration ([sweep.py](src/kinetic_mesh/sweep.py)):** Evaluates $(N_{\text{designs}} \times M_{\text{scenarios}})$ matrices in seeded float64 vectorized NumPy with Common Random Numbers (`seed`), optional CuPy/PyTorch runtime probe (reporting GPU acceleration strictly only when executed), `p10/p90` & `lower_tail_feasibility_rate` ranking, and independent scalar CPU cross-validation across boundary and compound-fault cases.
 
-### 3. Run Tests
+## Verification and reproducibility
+
+Run from an editable source checkout:
 
 ```bash
-pytest
+python -m pip install -e .
+make -C embedded/c17 all
+python -m pytest -q
+python research/release_v060/verify_release.py --replay
 ```
+
+The release verifier checks the full declared release-evidence closure against the pinned 6F manifest and replays the deterministic scientific payload using the current package. It does not rerun wall-clock observations. To reproduce the original historical qualification without metadata differences, checkout the exact corrected Phase 6 checkpoint in a **separate checkout** with its own editable installation; run the historical `research/phase6f/qualify.py` (full Git history required) and `verify_manifest.py`. Historical study and runtime version identifiers are retained intentionally.
 
 ---
 
 ## Parameter Provenance Summary
 
-Every physical constant is registered in [`src/kinetic_mesh/provenance.py`](src/kinetic_mesh/provenance.py) and exported under `parameter_provenance` in JSON output:
+The original 42-parameter provenance inventory is registered in [`src/kinetic_mesh/provenance.py`](src/kinetic_mesh/provenance.py) and exported under `parameter_provenance` in JSON output:
 
 | Subsystem | Key Parameters | Provenance Type | Notes / Uncertainty |
 | :--- | :--- | :---: | :--- |
-| **Triboelectric (TENG)** | Contact work density (`2.4e-5 J/cycle*cm^2`), moisture decay (`2.8`) | `assumed` | Keeps drag imperceptible pending swatch rig tests |
+| **Triboelectric (TENG)** | Contact work density (`2.4e-5 J/cycle*cm^2`), moisture decay (`2.8`) | `assumed` | Assumed contact-work proxy; drag and comfort are not measured |
 | **Triboelectric (TENG)** | Mechano-electrical conversion (`4.5%` ideal) | `literature_range` | `0.01 .. 0.12` typical low-strain textile TENG |
 | **Piezoelectric (PVDF)** | Midsole compliance (`6.2e-8 m/N`) & force partition | `assumed` | Non-overlapping calcaneus->knee->hip split |
 | **Piezoelectric (PVDF)** | Flexible PVDF conversion (`3.3% .. 4.4%`) | `literature_range` | `0.015 .. 0.08` film/nanofiber effective range |
@@ -204,7 +229,7 @@ Every physical constant is registered in [`src/kinetic_mesh/provenance.py`](src/
 | **Storage & PMU** | Supercap (`0.22 F`), solid-state cell (`38 mWh`), leakage (`12 uW`) | `assumed` | Midsole-sized hybrid buffer & bypass FET (`95%`) |
 | **Transfer Board** | Direct (`91%`) vs. inductive (`68%`), DC-DC (`89%`) | `assumed` / `literature_range` | Empirical bench calibration count: `0` |
 | **V4 Runtime & Calibration** | Cert overhead (`1 uJ`), reserve floor (`1.2 mJ`), TENG/ESR priors | `assumed` / `literature_range` | `counts["measured"] = 0` across all `42` entries |
-| **V5 Embedded C17** | Fixed-point LSB (`1 nJ`), MCU timing/energy benchmark | `assumed` / `UNAVAILABLE` | Host arm64 mock only (`km_hal_host.c`) |
+| **V5 Embedded C17** | Fixed-point LSB (`1 nJ`), MCU timing/energy benchmark | `assumed` / `UNAVAILABLE` | Host-only mock (`km_hal_host.c`); no target-MCU benchmark |
 
 ---
 
@@ -219,7 +244,7 @@ Every physical constant is registered in [`src/kinetic_mesh/provenance.py`](src/
 
 ---
 
-## Expected Realistic Load Targets (Section 6 & 8)
+## Assumed illustrative load targets (original concept, Sections 6 & 8)
 
 | Load Target | Active Draw | Duty Cycle | Avg Power | Temporal Startup / Floor |
 | :--- | :---: | :---: | :---: | :--- |
@@ -242,7 +267,7 @@ Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE) (nonc
 
 Kinetic-Mesh-Sim began as an independent concept exploring how human movement might support distributed energy harvesting and low-power wearable electronics. Its evolution from an initial architectural idea into an executable engineering research platform was made possible in part through the extraordinary capabilities of OpenAI and Google.
 
-I am sincerely grateful to OpenAI for its assistance in exploring the original concept, refining the engineering and mathematical reasoning, independently reviewing the implementation, identifying important failure boundaries, and strengthening the final scientific qualification. I also extend my gratitude to Google for its engineering and AI-assisted development tools, which helped translate these ideas into working software, simulations, and reproducible computational experiments.
+I am sincerely grateful to OpenAI for its assistance in exploring the original concept, refining the engineering and mathematical reasoning, adversarially reviewing the implementation, identifying important failure boundaries, and strengthening the final scientific qualification. I also extend my gratitude to Google for its engineering and AI-assisted development tools, which helped translate these ideas into working software, simulations, and reproducible computational experiments.
 
 As an independent researcher and developer, having access to these technologies has made it possible to pursue ambitious engineering questions, challenge my assumptions, and transform ideas into research artifacts that others can inspect and build upon. That opportunity means a great deal to me.
 

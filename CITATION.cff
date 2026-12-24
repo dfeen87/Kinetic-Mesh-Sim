@@ -7,7 +7,7 @@ authors:
     given-names: Don Michael
     name-suffix: Jr.
     orcid: "https://orcid.org/0009-0003-1350-4160"
-version: "0.5.0"
+version: "0.6.0"
 repository-code: "https://github.com/dfeen87/Kinetic-Mesh-Sim"
 url: "https://github.com/dfeen87/Kinetic-Mesh-Sim"
 license: "PolyForm-Noncommercial-1.0.0"
@@ -17,7 +17,8 @@ abstract: >-
   pulse-resolved electrical simulation, energy-aware embedded computing,
   athlete-first design optimization, virtual durability analysis,
   calibration-aware parameter inference, a host-qualified C17 research runtime,
-  laboratory-data ingestion, and a local engineering design studio. Its findings
+  laboratory-data ingestion, a local engineering design studio, and an optional
+  evidence-aware advisory extension for noncritical civilian wearable research. Its findings
   are limited to the stated synthetic models and qualification domains;
   physical hardware performance remains unvalidated.
 keywords:

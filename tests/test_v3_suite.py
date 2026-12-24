@@ -412,7 +412,7 @@ def test_v3_integrated_study_and_cli_outputs(tmp_path: Path, capsys: pytest.Capt
 
 
 def test_license_version_fit_hash_and_infeasible_study_guarantees() -> None:
-    """Verify PolyForm Required Notice, 0.5.0 version parity, zero fit preservation, full config_hash, and infeasible reporting."""
+    """Verify PolyForm Required Notice, 0.6.0 version parity, zero fit preservation, full config_hash, and infeasible reporting."""
     from importlib.metadata import metadata as pkg_metadata, version as pkg_version
     import kinetic_mesh
 
@@ -420,8 +420,8 @@ def test_license_version_fit_hash_and_infeasible_study_guarantees() -> None:
     lic_lines = (REPO_ROOT / "LICENSE").read_text(encoding="utf-8").splitlines()
     assert lic_lines.count("Required Notice: Copyright (c) 2026 Don Michael Feeney Jr.") == 1
     assert lic_lines[0] == "# PolyForm Noncommercial License 1.0.0"
-    assert kinetic_mesh.__version__ == "0.5.0"
-    assert pkg_version("kinetic-mesh-sim") == "0.5.0"
+    assert kinetic_mesh.__version__ == "0.6.0"
+    assert pkg_version("kinetic-mesh-sim") == "0.6.0"
     assert pkg_metadata("kinetic-mesh-sim").get("License") == "PolyForm-Noncommercial-1.0.0"
 
     # 2. Optimizer preserves garment_fit_factor == 0.0 (no 0.72 upward clamp!) and low fit proportional scaling
