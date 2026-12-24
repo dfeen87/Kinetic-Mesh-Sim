@@ -1,0 +1,5 @@
+record_id,split,timestamp_s,capacitance_f,v_oc_v,v_term_v,load_current_ma,load_power_mw,burst_duration_s,reg_efficiency,observed_burst_success,uncertainty_v,uncertainty_eff,clipping_flag
+st_0,calibration,1.0,0.05,3.2,3.1825,5.481,15.0,0.004,0.86,true,0.01,0.015,false
+st_1,calibration,3.0,0.05,4.0,3.9794,6.428,22.0,0.004,0.86,true,0.01,0.015,false
+st_2,calibration,5.0,0.05,3.6,3.5948,1.617,5.0,0.006,0.86,true,0.01,0.015,false
+st_3,validation,11.0,0.05,3.5,3.4808,6.013,18.0,0.004,0.86,true,0.01,0.015,false

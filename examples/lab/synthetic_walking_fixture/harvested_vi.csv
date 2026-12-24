@@ -1,0 +1,15 @@
+record_id,split,timestamp_s,dt_s,channel,v_open_v,v_load_v,i_load_ma,energy_j,uncertainty_j,clipping_flag
+ht_0,calibration,0.5,1.0,teng_mesh,18.5,4.2,23.256,0.097675,0.004,false
+hp_0,calibration,0.5,1.0,piezo_shoe,11.0,3.1,23.6552,0.073331,0.004,false
+ht_1,calibration,2.5,1.0,teng_mesh,18.5,4.2,22.2698,0.093533,0.004,false
+hp_1,calibration,2.5,1.0,piezo_shoe,11.0,3.1,25.44,0.078864,0.004,false
+ht_2,calibration,4.5,1.0,teng_mesh,18.5,4.2,21.9895,0.092356,0.004,false
+hp_2,calibration,4.5,1.0,piezo_shoe,11.0,3.1,26.6726,0.082685,0.004,false
+ht_3,calibration,6.5,1.0,teng_mesh,18.5,4.2,12.5198,0.052583,0.004,false
+hp_3,calibration,6.5,1.0,piezo_shoe,11.0,3.1,28.0632,0.086996,0.004,false
+ht_4,calibration,8.5,1.0,teng_mesh,18.5,4.2,8.0555,0.033833,0.004,false
+hp_4,calibration,8.5,1.0,piezo_shoe,11.0,3.1,28.7335,0.089074,0.004,false
+ht_5,validation,10.5,1.0,teng_mesh,18.5,4.2,25.9945,0.109177,0.004,false
+hp_5,validation,10.5,1.0,piezo_shoe,11.0,3.1,31.1194,0.09647,0.004,false
+ht_6,validation,12.5,1.0,teng_mesh,18.5,4.2,6.4719,0.027182,0.004,false
+hp_6,validation,12.5,1.0,piezo_shoe,11.0,3.1,32.7784,0.101613,0.004,false

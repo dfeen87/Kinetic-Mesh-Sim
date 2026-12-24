@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kinetic-Mesh-Sim V5 — Local Design Studio</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --panel-alt: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --teal: #14b8a6;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --green: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 13.5px; line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(90deg, #0f172a, #172554);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: 0.3px; }
+  .sub { font-size: 11.5px; color: var(--muted); }
+  .badge {
+    padding: 5px 11px; border-radius: 6px; font-weight: 700; font-size: 12px;
+    border: 1px solid var(--border); background: var(--panel-alt);
+  }
+  .badge-warn { background: #451a03; color: #fcd34d; border-color: #d97706; }
+  .badge-fail { background: #450a0a; color: #fca5a5; border-color: #ef4444; }
+  .badge-ok   { background: #052e16; color: #86efac; border-color: #16a34a; }
+  .notice-bar {
+    background: #172033; border-bottom: 1px solid #334155; padding: 7px 20px;
+    font-size: 12px; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .layout { display: grid; grid-template-columns: 330px 1fr; min-height: calc(100vh - 96px); }
+  aside {
+    background: var(--panel); border-right: 1px solid var(--border);
+    padding: 14px; overflow-y: auto; max-height: calc(100vh - 96px);
+  }
+  main { padding: 16px 20px; overflow-y: auto; max-height: calc(100vh - 96px); }
+  h2 { font-size: 14px; margin: 14px 0 8px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+  .ctrl { margin-bottom: 10px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+  .ctrl select, .ctrl input[type="number"], .ctrl input[type="text"] {
+    width: 100%; background: var(--panel-alt); border: 1px solid var(--border);
+    color: var(--text); border-radius: 5px; padding: 5px 8px; font-size: 12.5px;
+  }
+  .ctrl input[type="range"] { width: 100%; accent-color: var(--accent); }
+  .zone-grid { display: grid; grid-template-columns: 1fr; gap: 4px; max-height: 190px; overflow-y: auto; padding: 6px; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; }
+  .zone-item { display: flex; align-items: center; gap: 6px; font-size: 11.5px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  button {
+    background: #0284c7; color: #fff; border: none; border-radius: 6px;
+    padding: 7px 12px; font-weight: 600; font-size: 12.5px; cursor: pointer;
+  }
+  button.sec { background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); }
+  button:hover { opacity: 0.92; }
+  nav.tabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  nav.tabs button { background: var(--panel); border: 1px solid var(--border); color: var(--muted); }
+  nav.tabs button.active { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+  .kpi-title { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+  .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; margin-bottom: 14px; }
+  canvas { width: 100%; height: 220px; background: #0f172a; border-radius: 6px; border: 1px solid #1e293b; display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+  th, td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { color: var(--accent); font-weight: 600; }
+  .hidden { display: none; }
+  .error-box { background: #450a0a; border: 1px solid #ef4444; color: #fecaca; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+  pre { background: #0f172a; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 11.5px; border: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Kinetic-Mesh-Sim V5 — Local Design Studio</h1>
+    <div class="sub">PolyForm Noncommercial 1.0.0 | Shared Python V4.1 &amp; C17 V5 Backend | No Cloud / No Auth</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:10px;">
+    <span id="cfgHashBadge" class="badge">hash: ---</span>
+    <span id="qualBadge" class="badge badge-warn">Loading...</span>
+  </div>
+</header>
+<div class="notice-bar">
+  <span id="noticeText">Uncalibrated engineering workbench (`measured = 0`). Never treat bounded/precharge results as approved hardware qualification.</span>
+  <span>C17 Host: <strong id="c17HostInfo">---</strong> | MCU Benchmark: <strong>UNAVAILABLE</strong></span>
+</div>
+
+<div class="layout">
+  <aside aria-label="Simulation Controls">
+    <div class="btn-row">
+      <button id="runBtn" onclick="runAnalysis()" style="flex:1;">Run Shared Engine</button>
+    </div>
+
+    <h2>1. Motion &amp; Environment</h2>
+    <div class="ctrl"><label>Activity Profile</label><select id="config_name"></select></div>
+    <div class="ctrl"><label>Duration (s) <span id="lbl_dur">60</span></label><input id="duration_s" type="range" min="10" max="1800" step="10" value="60" oninput="lbl_dur.textContent=this.value"/></div>
+    <div class="ctrl"><label>Humidity RH <span id="lbl_rh">0.45</span></label><input id="humidity_rh" type="range" min="0.1" max="0.98" step="0.02" value="0.45" oninput="lbl_rh.textContent=this.value"/></div>
+    <div class="ctrl"><label>Sweat Level <span id="lbl_sw">0.15</span></label><input id="sweat_level" type="range" min="0.0" max="0.98" step="0.02" value="0.15" oninput="lbl_sw.textContent=this.value"/></div>
+    <div class="ctrl"><label>Wash Cycles <span id="lbl_wash">5</span></label><input id="wash_cycles" type="range" min="0" max="100" step="1" value="5" oninput="lbl_wash.textContent=this.value"/></div>
+
+    <h2>2. Anatomical Zones (13)</h2>
+    <div class="btn-row">
+      <button class="sec" onclick="setZones('shoe3')">Shoe 3</button>
+      <button class="sec" onclick="setZones('full13')">All 13</button>
+    </div>
+    <div id="zoneList" class="zone-grid"></div>
+
+    <h2>3. Materials, Storage &amp; Contract</h2>
+    <div class="ctrl"><label>TENG Pair</label><select id="teng_pair"></select></div>
+    <div class="ctrl"><label>Piezo Material</label><select id="piezo_material"></select></div>
+    <div class="ctrl"><label>Bus Material</label><select id="bus_material"></select></div>
+    <div class="ctrl"><label>Offload Mode</label><select id="offload_mode"></select></div>
+    <div class="ctrl"><label>Buffer Cap (mF) <span id="lbl_cap">8</span></label><input id="cap_mf" type="range" min="1" max="220" step="1" value="8" oninput="lbl_cap.textContent=this.value"/></div>
+    <div class="ctrl"><label>ESR (ohm) <span id="lbl_esr">2.5</span></label><input id="esr_ohm" type="range" min="0.5" max="20" step="0.5" value="2.5" oninput="lbl_esr.textContent=this.value"/></div>
+    <div class="ctrl"><label>Initial SoC <span id="lbl_soc">0.25</span></label><input id="initial_soc" type="range" min="0.0" max="1.0" step="0.05" value="0.25" oninput="lbl_soc.textContent=this.value"/></div>
+    <div class="ctrl"><label>Target Wearable (mW)</label><input id="target_wearable_mw" type="number" step="0.005" value="0.135"/></div>
+    <div class="ctrl"><label><input id="require_harvest_sustainable" type="checkbox"/> Require Net-Zero Cold-Start Harvest Sustainability</label></div>
+    <div class="ctrl"><label><input id="crack_left_bus" type="checkbox"/> Fault: Sever Left Leg Bus</label></div>
+    <div class="ctrl"><label><input id="crack_right_bus" type="checkbox"/> Fault: Sever Right Leg Bus</label></div>
+    <div class="ctrl"><label>Calibration Fixture</label>
+      <select id="calibration_kind">
+        <option value="narrow_dry_unidentifiable">narrow_dry_unidentifiable</option>
+        <option value="rich_multi_stress">rich_multi_stress</option>
+      </select>
+    </div>
+    <div class="ctrl"><label>Seed</label><input id="seed" type="number" value="42"/></div>
+    <h2>4. Embedded Task Workload</h2>
+    <div id="taskList" class="zone-grid"></div>
+  </aside>
+
+  <main>
+    <div id="errBox" class="error-box hidden"></div>
+    <nav class="tabs" role="tablist">
+      <button class="active" onclick="showTab('overview', this)">Overview &amp; Waveforms</button>
+      <button onclick="showTab('runtime', this)">Python vs C17 Runtime</button>
+      <button onclick="showTab('compare', this)">Nominal vs Uncertainty Pareto</button>
+      <button onclick="showTab('durability', this)">Durability Curves</button>
+      <button onclick="showTab('lab', this)">Lab Import &amp; Protocols</button>
+      <button onclick="showTab('export', this)">Reproducible Export</button>
+    </nav>
+
+    <section id="tab_overview">
+      <div class="kpi-grid">
+        <div class="card"><div class="kpi-title">Selected Wearable Output</div><div id="kpiWearMw" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">Selected Subset Mass</div><div id="kpiMass" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">BLE Burst Status</div><div id="kpiBle" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">Min Terminal Voltage</div><div id="kpiVmin" class="kpi-val">---</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="card"><strong>5-Layer Energy Waterfall (Full Mesh, mJ)</strong><canvas id="cvWaterfall"></canvas></div>
+        <div class="card"><strong>Pulse-Resolved Terminal Voltage &amp; OCV (V)</strong><canvas id="cvVoltage"></canvas></div>
+      </div>
+      <div class="card"><strong>Stage-by-Stage Closed Conservation Ledger</strong><table id="tblWaterfall"></table></div>
+    </section>
+
+    <section id="tab_runtime" class="hidden">
+      <div class="kpi-grid">
+        <div class="card"><div class="kpi-title">Python Completed</div><div id="kpiPyComp" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">C17 Completed</div><div id="kpiC17Comp" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">C17 Mean Admission (Host)</div><div id="kpiC17Ns" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">C17 RAM / Binary</div><div id="kpiC17Mem" class="kpi-val">---</div></div>
+      </div>
+      <div class="card" style="margin-bottom:14px;">
+        <strong>Python V4.1 vs Portable C17 Fixed-Point Replay Comparison (Same Seed &amp; Trace)</strong>
+        <table id="tblDiff"></table>
+      </div>
+      <div class="card">
+        <strong>Sample Admission Certificates (Machine-Readable Authority Trace)</strong>
+        <table id="tblCerts"></table>
+      </div>
+    </section>
+
+    <section id="tab_compare" class="hidden">
+      <div class="grid-2">
+        <div class="card">
+          <strong>Matched Comparison: Nominal MLE Optimum vs. Uncertainty-Qualified</strong>
+          <div id="optInspectBox" style="margin-top:8px;"></div>
+        </div>
+        <div class="card">
+          <strong>Coupled Pareto Frontier (Mass g vs Wearable mW)</strong>
+          <canvas id="cvPareto"></canvas>
+        </div>
+      </div>
+      <div class="card"><strong>Pareto Frontier Candidates</strong><table id="tblPareto"></table></div>
+    </section>
+
+    <section id="tab_durability" class="hidden">
+      <div class="kpi-grid">
+        <div class="card"><div class="kpi-title">1st Component EOL</div><div id="kpiCompEol" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">System &lt;70% Cycle</div><div id="kpiSysEol" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">Unrepaired Useful (J)</div><div id="kpiDurUnrep" class="kpi-val">---</div></div>
+        <div class="card"><div class="kpi-title">Modular Repair Useful (J)</div><div id="kpiDurRep" class="kpi-val">---</div></div>
+      </div>
+      <div class="card"><strong>Progressive Subsystem Health Curves (% Retention)</strong><canvas id="cvDurability"></canvas></div>
+    </section>
+
+    <section id="tab_lab" class="hidden">
+      <div class="card" style="margin-bottom:14px;">
+        <strong>Import Laboratory Dataset Bundle (Immutable Validation &amp; HIL Replay)</strong>
+        <div class="btn-row">
+          <button onclick="importLab('synthetic_walking_fixture')">Import Clean Synthetic Fixture</button>
+          <button class="sec" onclick="importLab('faulted_clipping_fixture')">Test Faulted Clipping Fixture (Expect Reject)</button>
+        </div>
+        <div class="ctrl" style="display:flex;gap:6px;align-items:center;margin-top:6px;">
+          <input id="customBundlePath" type="text" placeholder="Optional local bundle directory path (e.g., examples/lab/synthetic_walking_fixture)"/>
+          <button class="sec" onclick="importCustomLabPath()">Import Path</button>
+        </div>
+        <div id="labResultBox"><div class="sub">Select a fixture or custom bundle to inspect immutable hashes, held-out validation, and HIL replay.</div></div>
+      </div>
+      <div class="card">
+        <strong>Proposed Laboratory Qualification Templates (PROPOSED_PROTOCOL_NOT_EXECUTED)</strong>
+        <table id="tblTemplates"></table>
+      </div>
+    </section>
+
+    <section id="tab_export" class="hidden">
+      <div class="card">
+        <strong>Reproducible Export (Strict RFC 8259 JSON / CSV / Qualification Summary)</strong>
+        <div class="btn-row">
+          <button onclick="exportReport('summary')">Generate Markdown Summary</button>
+          <button class="sec" onclick="exportReport('csv')">Generate CSV Table</button>
+          <button class="sec" onclick="exportReport('json')">Generate Strict JSON</button>
+        </div>
+        <pre id="exportPreview">Click a button above to generate and preview/download a reproducible export.</pre>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+let BOOT = null;
+let LAST_ANALYSIS = null;
+
+function showTab(name, btn) {
+  document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('tab_' + name).classList.remove('hidden');
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function showError(msg) {
+  const b = document.getElementById('errBox');
+  if (!msg) { b.classList.add('hidden'); b.textContent = ''; return; }
+  b.classList.remove('hidden');
+  b.textContent = msg;
+}
+
+function setZones(preset) {
+  document.querySelectorAll('.zone-cb').forEach(cb => {
+    cb.checked = (preset === 'full13') ? true : cb.dataset.loc === 'shoe';
+  });
+}
+
+function populateSelect(id, opts, val) {
+  const el = document.getElementById(id);
+  el.innerHTML = opts.map(o => `<option value="${o}">${o}</option>`).join('');
+  if (val !== undefined) el.value = val;
+}
+
+function gatherParams() {
+  const zones = Array.from(document.querySelectorAll('.zone-cb:checked')).map(cb => cb.value);
+  const tids = Array.from(document.querySelectorAll('.task-cb:checked')).map(cb => cb.value);
+  return {
+    config_name: document.getElementById('config_name').value,
+    duration_s: parseFloat(document.getElementById('duration_s').value),
+    humidity_rh: parseFloat(document.getElementById('humidity_rh').value),
+    sweat_level: parseFloat(document.getElementById('sweat_level').value),
+    wash_cycles: parseInt(document.getElementById('wash_cycles').value, 10),
+    selected_zones: zones,
+    selected_task_ids: tids,
+    teng_pair: document.getElementById('teng_pair').value,
+    piezo_material: document.getElementById('piezo_material').value,
+    bus_material: document.getElementById('bus_material').value,
+    offload_mode: document.getElementById('offload_mode').value,
+    capacitance_f: parseFloat(document.getElementById('cap_mf').value) * 1e-3,
+    esr_ohm: parseFloat(document.getElementById('esr_ohm').value),
+    initial_soc: parseFloat(document.getElementById('initial_soc').value),
+    target_wearable_mw: parseFloat(document.getElementById('target_wearable_mw').value),
+    require_harvest_sustainable: document.getElementById('require_harvest_sustainable').checked,
+    crack_left_bus: document.getElementById('crack_left_bus').checked,
+    crack_right_bus: document.getElementById('crack_right_bus').checked,
+    calibration_kind: document.getElementById('calibration_kind').value,
+    seed: parseInt(document.getElementById('seed').value, 10) || 42,
+    durability_cycles: 60,
+  };
+}
+
+function drawBars(canvasId, labels, vals, color) {
+  const c = document.getElementById(canvasId);
+  const ctx = c.getContext('2d');
+  c.width = c.clientWidth || 500; c.height = 220;
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (!vals.length) return;
+  const maxV = Math.max(0.01, ...vals) * 1.15;
+  const padL = 44, padB = 34, w = c.width - padL - 16, h = c.height - padB - 18;
+  const bw = Math.max(12, w / vals.length * 0.62);
+  const step = w / vals.length;
+  ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(padL, 12); ctx.lineTo(padL, padB + h); ctx.lineTo(c.width - 10, padB + h); ctx.stroke();
+  vals.forEach((v, i) => {
+    const bh = (v / maxV) * h;
+    const x = padL + i * step + (step - bw) / 2;
+    const y = 12 + h - bh;
+    ctx.fillStyle = color; ctx.fillRect(x, y, bw, bh);
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(v.toFixed(1), x + bw / 2, Math.max(10, y - 3));
+    ctx.fillText(labels[i].slice(0, 9), x + bw / 2, 12 + h + 14);
+  });
+}
+
+function drawLines(canvasId, xs, series) {
+  const c = document.getElementById(canvasId);
+  const ctx = c.getContext('2d');
+  c.width = c.clientWidth || 500; c.height = 220;
+  ctx.clearRect(0, 0, c.width, c.height);
+  if (!xs.length) return;
+  const allY = series.flatMap(s => s.data);
+  const minY = Math.min(...allY), maxY = Math.max(minY + 0.05, ...allY);
+  const padL = 42, padB = 24, w = c.width - padL - 14, h = c.height - padB - 18;
+  const xMin = xs[0], xSpan = Math.max(1e-6, xs[xs.length - 1] - xMin);
+  ctx.strokeStyle = '#334155'; ctx.beginPath(); ctx.moveTo(padL, 10); ctx.lineTo(padL, 10 + h); ctx.lineTo(padL + w, 10 + h); ctx.stroke();
+  series.forEach((s, si) => {
+    ctx.strokeStyle = s.color; ctx.lineWidth = 2; ctx.beginPath();
+    s.data.forEach((yv, i) => {
+      const px = padL + ((xs[i] - xMin) / xSpan) * w;
+      const py = 10 + h - ((yv - minY) / (maxY - minY)) * h;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.fillStyle = s.color; ctx.font = '11px sans-serif';
+    ctx.fillText(s.label, padL + 8 + si * 110, 22);
+  });
+  ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
+  ctx.fillText(minY.toFixed(2), 4, 10 + h);
+  ctx.fillText(maxY.toFixed(2), 4, 16);
+}
+
+function renderAnalysis(d) {
+  LAST_ANALYSIS = d;
+  document.getElementById('cfgHashBadge').textContent = 'hash: ' + d.config_hash;
+  const qb = document.getElementById('qualBadge');
+  qb.textContent = d.qualification_badge;
+  qb.className = 'badge ' + (
+    d.qualification_badge === 'NO_FEASIBLE_DESIGN' || d.qualification_badge === 'INSUFFICIENT_EVIDENCE'
+      ? 'badge-fail'
+      : (d.qualification_badge === 'BOUNDED_FINITE_HARVEST_SUSTAINABLE' ? 'badge-ok' : 'badge-warn')
+  );
+
+  // Overview KPIs
+  document.getElementById('kpiWearMw').textContent = d.selected_subset.wearable_avg_mw.toFixed(4) + ' mW';
+  document.getElementById('kpiMass').textContent = d.selected_subset.total_mass_g.toFixed(1) + ' g';
+  document.getElementById('kpiBle').textContent = d.pulse_qualification.classification;
+  document.getElementById('kpiVmin').textContent = d.pulse_qualification.min_v_term_v.toFixed(3) + ' V';
+
+  drawBars('cvWaterfall', d.waterfall_full_mesh.map(r => r.stage), d.waterfall_full_mesh.map(r => r.output_mj), '#38bdf8');
+  drawLines('cvVoltage', d.pulse_qualification.trace_times_s, [
+    {label: 'V_oc (V)', data: d.pulse_qualification.trace_v_oc_v, color: '#38bdf8'},
+    {label: 'V_term (V)', data: d.pulse_qualification.trace_v_term_v, color: '#14b8a6'},
+  ]);
+  document.getElementById('tblWaterfall').innerHTML =
+    '<tr><th>Stage</th><th>Out (mJ)</th><th>Bypass (mJ)</th><th>Retained (mJ)</th><th>Loss (mJ)</th></tr>' +
+    d.waterfall_full_mesh.map(r => `<tr><td>${r.stage}</td><td>${r.output_mj}</td><td>${r.bypass_mj}</td><td>${r.retained_mj}</td><td>${r.loss_mj}</td></tr>`).join('');
+
+  // Runtime Differential
+  const diff = d.runtime_comparison.differential;
+  const py = diff.python_reference, c17 = diff.c17_portable_runtime;
+  document.getElementById('kpiPyComp').textContent = py.completed + ' / ' + diff.total_arrivals;
+  document.getElementById('kpiC17Comp').textContent = c17.completed + ' / ' + diff.total_arrivals;
+  document.getElementById('kpiC17Ns').textContent = c17.mean_admission_ns + ' ns';
+  const fp = BOOT.c17_footprint;
+  document.getElementById('kpiC17Mem').textContent = fp.ram_sizeof_kernel_state_bytes + ' B / ' + Math.round(fp.shlib_file_bytes / 1024) + ' KB';
+
+  document.getElementById('tblDiff').innerHTML =
+    '<tr><th>Runtime</th><th>Completed</th><th>Brownouts</th><th>Weighted Work (J)</th><th>Final Cap (J)</th><th>Wall (ms)</th></tr>' +
+    `<tr><td>Python V4.1 Reference</td><td>${py.completed}</td><td>${py.brownout_count}</td><td>${py.weighted_useful_work_j}</td><td>${py.final_buffer_energy_j}</td><td>${py.wall_clock_ms}</td></tr>` +
+    `<tr><td>C17 V5 Fixed-Point (${fp.host_platform})</td><td>${c17.completed}</td><td>${c17.brownout_count}</td><td>${c17.weighted_useful_work_j}</td><td>${c17.final_buffer_energy_j}</td><td>${c17.replay_wall_clock_ms}</td></tr>`;
+
+  document.getElementById('tblCerts').innerHTML =
+    '<tr><th>ID</th><th>Task</th><th>Decision</th><th>Issued (s)</th><th>Reserved (mJ)</th><th>Reasons</th></tr>' +
+    d.runtime_comparison.sample_certificates.map(c =>
+      `<tr><td>${c.certificate_id.slice(0, 10)}</td><td>${c.task_id}</td><td>${c.decision}</td><td>${c.issued_at_s.toFixed(3)}</td><td>${(c.reserved_energy_j * 1000).toFixed(4)}</td><td>${(c.reason_codes || []).join(',')}</td></tr>`
+    ).join('');
+
+  // Matched Comparison & Pareto
+  const opt = d.optimization_under_uncertainty;
+  const nom = opt.nominal_optimum, nu = opt.nominal_under_uncertainty_eval, rec = opt.recommended_uncertainty_aware;
+  document.getElementById('optInspectBox').innerHTML = `
+    <p><strong>Solver Status:</strong> ${opt.status} | <strong>Checked Realizations:</strong> ${opt.total_realizations_checked}</p>
+    <p><strong>Guarantee Scope:</strong> <code>${opt.guarantee_scope}</code></p>
+    <p><strong>Nominal Optimum:</strong> ${nom ? nom.zone_ids.join(', ') + ' (' + nom.total_mass_g + 'g, ' + nom.worst_case_wearable_avg_mw.toFixed(4) + ' mW)' : 'None'}</p>
+    <p><strong>Nominal @ Uncertainty:</strong> ${nu ? (nu.passes_workload_contract ? 'PASS' : 'FAIL (' + nu.realizations_failed + '/' + nu.realizations_evaluated + ': ' + nu.failure_reason + ')') : 'N/A'}</p>
+    <p><strong>Uncertainty-Qualified:</strong> ${rec ? rec.zone_ids.join(', ') + ' (' + rec.total_mass_g + 'g, ' + rec.realizations_passed + '/' + rec.realizations_evaluated + ' [' + rec.sustainability_classification + '])' : 'NONE (Refused honestly)'}</p>
+  `;
+  drawBars('cvPareto', d.pareto_points.map(p => p.n_zones + 'z/' + p.mass_g + 'g'), d.pareto_points.map(p => p.wearable_mw), '#14b8a6');
+  document.getElementById('tblPareto').innerHTML =
+    '<tr><th>Zones</th><th>Count</th><th>Mass (g)</th><th>Stiffness Proxy</th><th>Worst Wearable (mW)</th></tr>' +
+    d.pareto_points.map(p => `<tr><td>${p.zone_ids.join(', ')}</td><td>${p.n_zones}</td><td>${p.mass_g}</td><td>${p.stiffness_proxy}</td><td>${p.wearable_mw}</td></tr>`).join('');
+
+  // Durability
+  const dur = d.durability;
+  document.getElementById('kpiCompEol').textContent = dur.first_eol_component + ' @ c' + (dur.first_eol_cycle ?? 'N/A');
+  document.getElementById('kpiSysEol').textContent = 'Cycle ' + (dur.system_eol_cycle ?? 'N/A');
+  document.getElementById('kpiDurUnrep').textContent = dur.unrepaired_energy_j + ' J';
+  document.getElementById('kpiDurRep').textContent = dur.modular_repair_energy_j + ' J';
+  drawLines('cvDurability', dur.cycle_axis, [
+    {label: 'Encap %', data: dur.encap_health, color: '#ef4444'},
+    {label: 'Bus %', data: dur.bus_health, color: '#38bdf8'},
+    {label: 'Coupler %', data: dur.coupler_health, color: '#f59e0b'},
+    {label: 'Piezo %', data: dur.piezo_health, color: '#22c55e'},
+  ]);
+}
+
+async function runAnalysis() {
+  showError('');
+  const res = await fetch('/api/analyze', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(gatherParams())
+  });
+  const data = await res.json();
+  if (!res.ok) { showError(data.error_type + ': ' + data.error); return; }
+  renderAnalysis(data);
+}
+
+async function _runLabImportPayload(payload) {
+  showError('');
+  const box = document.getElementById('labResultBox');
+  const res = await fetch('/api/lab/import', {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    box.innerHTML = `<div class="error-box"><strong>STRICT LAB VALIDATION REJECTED:</strong> ${data.error_type}: ${data.error}</div>`;
+    return;
+  }
+  const diff = data.differential_replay;
+  const discs = (data.held_out_validation.per_record_discrepancies || []).map(r =>
+    `<tr><td>${r.record_id}</td><td>${r.kind}</td><td>${r.observed}</td><td>${r.nominal_pred}</td><td>${JSON.stringify(r.admissible_interval)}</td><td>${r.covered_by_admissible}</td><td>${r.out_of_domain}</td></tr>`
+  ).join('');
+  box.innerHTML = `
+    <p><strong>Dataset:</strong> ${data.dataset_id} | <strong>Class:</strong> ${data.data_classification} | <strong>Lineage Hash:</strong> ${data.bundle_lineage_hash} | <strong>Physical HW Integrated:</strong> ${data.physical_hardware_integrated}</p>
+    <p><strong>Calibration Rank:</strong> ${data.admissible_set.effective_rank}/${data.admissible_set.total_parameters} | <strong>Held-Out Coverage:</strong> ${data.held_out_validation.admissible_interval_coverage_rate} | <strong>OOD pts:</strong> ${data.held_out_validation.out_of_domain_points}</p>
+    <p><strong>HIL Replay (Observed vs Python vs C17):</strong> Python=${diff.python_reference.completed}, C17=${diff.c17_portable_runtime.completed} (Delta=${diff.differential_comparison.completed_delta_c17_minus_python}), Observed Fixture Tasks=${data.observed_vs_simulated_tasks.observed_completed_count}/${data.observed_vs_simulated_tasks.observed_task_rows}</p>
+    <table><tr><th>Record</th><th>Metric</th><th>Observed</th><th>Predicted</th><th>Admissible Interval</th><th>Covered</th><th>OOD</th></tr>${discs}</table>
+  `;
+}
+
+async function importLab(fixtureId) { return _runLabImportPayload({fixture_id: fixtureId}); }
+async function importCustomLabPath() {
+  const p = document.getElementById('customBundlePath').value.trim();
+  if (!p) { showError('Provide a local bundle directory path.'); return; }
+  return _runLabImportPayload({bundle_path: p});
+}
+
+async function exportReport(fmt) {
+  if (!LAST_ANALYSIS) return;
+  const res = await fetch('/api/export', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({format: fmt, analysis: LAST_ANALYSIS})
+  });
+  const data = await res.json();
+  document.getElementById('exportPreview').textContent = data.content.slice(0, 6000);
+  const blob = new Blob([data.content], {type: data.mime_type});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = data.filename; a.click();
+}
+
+async function init() {
+  const res = await fetch('/api/bootstrap');
+  BOOT = await res.json();
+  const d = BOOT.default_request;
+  populateSelect('config_name', BOOT.configs, d.config_name);
+  populateSelect('teng_pair', BOOT.materials.teng_pair, d.teng_pair);
+  populateSelect('piezo_material', BOOT.materials.piezo_material, d.piezo_material);
+  populateSelect('bus_material', BOOT.materials.bus_material, d.bus_material);
+  populateSelect('offload_mode', BOOT.materials.offload_mode, d.offload_mode);
+
+  const zset = new Set(d.selected_zones);
+  document.getElementById('zoneList').innerHTML = BOOT.zones.map(z =>
+    `<label class="zone-item"><input class="zone-cb" type="checkbox" value="${z.zone_id}" data-loc="${z.location}" ${zset.has(z.zone_id) ? 'checked' : ''}/> ${z.zone_id} (${z.mass_g}g)</label>`
+  ).join('');
+
+  const tset = new Set(d.selected_task_ids);
+  document.getElementById('taskList').innerHTML = BOOT.tasks.map(t =>
+    `<label class="zone-item"><input class="task-cb" type="checkbox" value="${t.task_id}" ${tset.has(t.task_id) ? 'checked' : ''}/> ${t.task_id} [p${t.priority}, ${t.category}]</label>`
+  ).join('');
+
+  document.getElementById('c17HostInfo').textContent = `${BOOT.c17_footprint.host_ns_per_admission} ns/adm (${BOOT.c17_footprint.host_platform})`;
+  document.getElementById('tblTemplates').innerHTML =
+    '<tr><th>ID</th><th>Protocol</th><th>Status</th><th>Target Parameters</th></tr>' +
+    BOOT.lab_protocol_templates.map(t => `<tr><td>${t.template_id}</td><td>${t.title}</td><td>${t.protocol_status}</td><td>${t.target_parameters.join(', ')}</td></tr>`).join('');
+
+  await runAnalysis();
+}
+init();
+</script>
+</body>
+</html>

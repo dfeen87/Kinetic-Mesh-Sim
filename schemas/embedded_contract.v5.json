@@ -1,0 +1,68 @@
+{
+  "schema_version": "v5.contract.1.0",
+  "contract_magic_hex": "0x4B4D5635",
+  "contract_major": 5,
+  "contract_minor": 0,
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "compiler_requirements": "ISO C17 with 128-bit unsigned integer extension (__uint128_t); non-universal across constrained 8/16/32-bit MCU compilers without explicit u128 library support.",
+  "authority_digest_disclaimer": "FNV-1a authority_digest is a non-cryptographic structural integrity tag checking accidental API/caller tampering; it does not defend against malicious modification of trusted memory.",
+  "units": {
+    "energy": "nJ (uint64_t nanojoules, 1 J = 1e9 nJ)",
+    "voltage": "uV (uint32_t microvolts, 1 V = 1e6 uV)",
+    "current": "uA (uint32_t microamps, 1 A = 1e6 uA)",
+    "resistance": "mOhm (uint32_t milliohms, 1 ohm = 1000 mOhm)",
+    "capacitance": "uF (uint32_t microfarads, 1 F = 1e6 uF)",
+    "power": "uW (uint32_t microwatts, 1 mW = 1000 uW)",
+    "time": "us (uint64_t microseconds, 1 s = 1e6 us)",
+    "efficiency": "ppm (uint32_t parts-per-million, 1.0 = 1000000)"
+  },
+  "conservative_rounding_policy": {
+    "energy_demand_overhead_loss": "ceiling (ceil division / multiplication toward worst case)",
+    "available_energy_voltage_oc_low": "floor (floor sqrt / floor division toward worst case)",
+    "peak_current_and_sag": "ceiling on numerator / floor on denominator sqrt"
+  },
+  "decisions": {
+    "0": "INSUFFICIENT_EVIDENCE",
+    "1": "ALLOW",
+    "2": "DEFER",
+    "3": "SHED"
+  },
+  "modes": {
+    "0": "NOMINAL",
+    "1": "DEGRADED_BROWNOUT_RECOVERY"
+  },
+  "journal_phases": {
+    "0": "IDLE",
+    "1": "PRE_RESERVE",
+    "2": "RESERVED",
+    "3": "EXECUTED_PAID",
+    "4": "COMMITTED_COMPLETE",
+    "5": "UNKNOWN_EXEC"
+  },
+  "reason_codes": {
+    "PASS_ALL_CERTIFIED_GUARDS": 0,
+    "ERR_UNKNOWN_SCHEMA_VERSION": 1,
+    "ERR_INVALID_INPUT_OR_OVERFLOW": 2,
+    "ERR_MISSING_OR_INCOMPLETE_BOUNDS": 3,
+    "ERR_JOB_NOT_YET_RELEASED": 4,
+    "ERR_DEADLINE_EXPIRED": 5,
+    "ERR_RETRY_BUDGET_OR_COMPLETED": 6,
+    "ERR_ACTIVE_RESERVATION_CONTENTION": 7,
+    "ERR_DEGRADED_LOW_PRIORITY_BLOCKED": 8,
+    "ERR_BELOW_V_START": 9,
+    "ERR_PEAK_CURRENT_OR_DISC": 10,
+    "ERR_TERMINAL_VOLTAGE_SAG": 11,
+    "ERR_INSUFFICIENT_ENERGY_ABOVE_RESERVE": 12,
+    "ERR_FORGED_OR_TAMPERED_CERT": 13,
+    "ERR_DUPLICATE_OR_REPLAYED_CERT": 14,
+    "ERR_TASK_OR_BOUNDS_MISMATCH": 15,
+    "ERR_STALE_STATE_VERSION": 16,
+    "ERR_EXPIRED_TTL": 17,
+    "ERR_OVERHEAD_UNPAYABLE_FAIL_CLOSED": 18,
+    "ERR_NVM_WRITE_FAILED": 19,
+    "ERR_CHECKPOINT_EXHAUSTED": 20,
+    "ERR_HAL_ACCOUNTING_VIOLATION": 21,
+    "ERR_UNKNOWN_EXECUTION": 22,
+    "ERR_HAL_CLOCK_REGRESSION": 23
+  }
+}

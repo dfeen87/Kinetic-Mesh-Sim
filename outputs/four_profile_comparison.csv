@@ -1,0 +1,73 @@
+profile,bypass_to_sense,wearable_avg_mw,board_win_avg_mw,target_name,rail,avg_model_feasible,avg_required_mw,avg_available_mw,pulse_classification,successful_bursts,active_window_successful_bursts,active_window_scheduled_bursts,partial_end_bursts,missed_bursts,cold_start_missed_bursts,operational_missed_bursts,interrupted_bursts,active_window_burst_success_rate,min_terminal_voltage_v,max_voltage_sag_v,peak_discharge_current_ma,brownout_count,startup_failures
+walking,False,0.0,7.3197,BLE Beacon Bursts (1 Hz),wearable,False,0.063,0.0,INSUFFICIENT,0,0,1800,0,1800,1800,0,0,0.0,0.0,0.0,0.0,0,1800
+walking,False,0.0,7.3197,Environmental Sensor Polling,wearable,False,0.052,0.0,INSUFFICIENT,0,0,360,0,360,360,0,0,0.0,0.0,0.0,0.0,0,360
+walking,False,0.0,7.3197,IMU Motion Data Logging,wearable,False,0.4265,0.0,INSUFFICIENT,0,0,45000,0,45000,45000,0,0,0.0,0.0,0.0,0.0,0,45000
+walking,False,0.0,7.3197,Indicator LED (Pulsed 5%),wearable,False,0.3,0.0,INSUFFICIENT,0,0,1800,0,1800,1800,0,0,0.0,0.0,0.0,0.0,0,1800
+walking,False,0.0,7.3197,Combined Telemetry Stack,wearable,False,0.54,0.0,INSUFFICIENT,0,0,3600,0,3600,3600,0,0,0.0,0.0,0.0,0.0,0,3600
+walking,False,0.0,7.3197,Board Asset/ID BLE Beacon,board,True,0.063,7.3197,DEGRADED,100,100,120,0,1820,1820,0,0,0.8333,2.39,0.0042,7.013,0,1820
+walking,False,0.0,7.3197,Board Environmental Node,board,True,0.052,7.3197,DEGRADED,20,20,24,0,364,364,0,0,0.8333,2.1968,0.0007,1.164,0,364
+walking,False,0.0,7.3197,Board Indicator LED (Continuous),board,True,2.5,7.3197,DEGRADED,101,101,120,0,1819,1819,0,0,0.8417,2.3525,0.0007,1.194,0,1819
+walking,False,0.0,7.3197,Board Accessory Trickle (10 mW),board,False,10.0,7.3197,DEGRADED,65,65,120,0,1850,1820,30,5,0.5417,1.9991,0.0034,5.618,5,1850
+walking,True,0.1863,5.4592,BLE Beacon Bursts (1 Hz),wearable,True,0.063,0.1863,QUALIFIED_WITH_WARMUP,1721,1721,1800,0,79,79,0,0,0.9561,2.2784,0.0187,7.481,0,79
+walking,True,0.1863,5.4592,Environmental Sensor Polling,wearable,True,0.052,0.1863,QUALIFIED_WITH_WARMUP,346,346,360,0,14,14,0,0,0.9611,2.1679,0.0032,1.291,0,14
+walking,True,0.1863,5.4592,IMU Motion Data Logging,wearable,False,0.4265,0.1863,DEGRADED,14357,14357,45000,0,30589,1654,28935,54,0.319,1.8497,0.0018,0.737,60,30583
+walking,True,0.1863,5.4592,Indicator LED (Pulsed 5%),wearable,False,0.3,0.1863,DEGRADED,854,854,1800,0,899,79,820,47,0.4744,2.096,0.0081,3.247,47,899
+walking,True,0.1863,5.4592,Combined Telemetry Stack,wearable,False,0.54,0.1863,DEGRADED,731,731,3600,0,2826,172,2654,43,0.2031,1.9964,0.0075,3.017,44,2825
+walking,True,0.1863,5.4592,Board Asset/ID BLE Beacon,board,True,0.063,5.4592,DEGRADED,93,93,120,0,1827,1827,0,0,0.775,2.39,0.0042,6.991,0,1827
+walking,True,0.1863,5.4592,Board Environmental Node,board,True,0.052,5.4592,DEGRADED,19,19,24,0,365,365,0,0,0.7917,2.1968,0.0007,1.206,0,365
+walking,True,0.1863,5.4592,Board Indicator LED (Continuous),board,True,2.5,5.4592,DEGRADED,95,95,120,0,1825,1825,0,0,0.7917,2.3298,0.0007,1.206,0,1825
+walking,True,0.1863,5.4592,Board Accessory Trickle (10 mW),board,False,10.0,5.4592,DEGRADED,42,42,120,0,1872,1827,45,6,0.35,1.9986,0.0034,5.618,6,1872
+sprinting,False,0.0,28.0654,BLE Beacon Bursts (1 Hz),wearable,False,0.063,0.0,INSUFFICIENT,0,0,600,0,600,600,0,0,0.0,0.0,0.0,0.0,0,600
+sprinting,False,0.0,28.0654,Environmental Sensor Polling,wearable,False,0.052,0.0,INSUFFICIENT,0,0,120,0,120,120,0,0,0.0,0.0,0.0,0.0,0,120
+sprinting,False,0.0,28.0654,IMU Motion Data Logging,wearable,False,0.4265,0.0,INSUFFICIENT,0,0,15000,0,15000,15000,0,0,0.0,0.0,0.0,0.0,0,15000
+sprinting,False,0.0,28.0654,Indicator LED (Pulsed 5%),wearable,False,0.3,0.0,INSUFFICIENT,0,0,600,0,600,600,0,0,0.0,0.0,0.0,0.0,0,600
+sprinting,False,0.0,28.0654,Combined Telemetry Stack,wearable,False,0.54,0.0,INSUFFICIENT,0,0,1200,0,1200,1200,0,0,0.0,0.0,0.0,0.0,0,1200
+sprinting,False,0.0,28.0654,Board Asset/ID BLE Beacon,board,True,0.063,28.0654,QUALIFIED_WITH_WARMUP,114,114,120,0,606,606,0,0,0.95,2.39,0.0039,6.529,0,606
+sprinting,False,0.0,28.0654,Board Environmental Node,board,True,0.052,28.0654,QUALIFIED_WITH_WARMUP,23,23,24,0,121,121,0,0,0.9583,2.1968,0.0007,1.188,0,121
+sprinting,False,0.0,28.0654,Board Indicator LED (Continuous),board,True,2.5,28.0654,QUALIFIED_WITH_WARMUP,115,115,120,0,605,605,0,0,0.9583,2.3646,0.0007,1.188,0,605
+sprinting,False,0.0,28.0654,Board Accessory Trickle (10 mW),board,True,10.0,28.0654,QUALIFIED_WITH_WARMUP,114,114,120,0,606,606,0,0,0.95,2.5806,0.0026,4.354,0,606
+sprinting,True,0.38,26.9889,BLE Beacon Bursts (1 Hz),wearable,True,0.063,0.38,QUALIFIED_WITH_WARMUP,562,562,600,0,38,38,0,0,0.9367,2.2762,0.0187,7.489,0,38
+sprinting,True,0.38,26.9889,Environmental Sensor Polling,wearable,True,0.052,0.38,QUALIFIED_WITH_WARMUP,113,113,120,0,7,7,0,0,0.9417,2.1679,0.0032,1.264,0,7
+sprinting,True,0.38,26.9889,IMU Motion Data Logging,wearable,False,0.4265,0.38,DEGRADED,10508,10508,15000,0,4476,805,3671,16,0.7005,1.8497,0.0018,0.737,16,4476
+sprinting,True,0.38,26.9889,Indicator LED (Pulsed 5%),wearable,True,0.3,0.38,QUALIFIED_WITH_WARMUP,562,562,600,0,38,38,0,0,0.9367,2.3478,0.0073,2.904,0,38
+sprinting,True,0.38,26.9889,Combined Telemetry Stack,wearable,False,0.54,0.38,DEGRADED,573,573,1200,0,608,83,525,19,0.4775,1.9966,0.0075,3.017,19,608
+sprinting,True,0.38,26.9889,Board Asset/ID BLE Beacon,board,True,0.063,26.9889,QUALIFIED_WITH_WARMUP,114,114,120,0,606,606,0,0,0.95,2.39,0.004,6.659,0,606
+sprinting,True,0.38,26.9889,Board Environmental Node,board,True,0.052,26.9889,QUALIFIED_WITH_WARMUP,23,23,24,0,121,121,0,0,0.9583,2.1968,0.0007,1.211,0,121
+sprinting,True,0.38,26.9889,Board Indicator LED (Continuous),board,True,2.5,26.9889,QUALIFIED_WITH_WARMUP,115,115,120,0,605,605,0,0,0.9583,2.3186,0.0007,1.211,0,605
+sprinting,True,0.38,26.9889,Board Accessory Trickle (10 mW),board,True,10.0,26.9889,QUALIFIED_WITH_WARMUP,114,114,120,0,606,606,0,0,0.95,2.53,0.0027,4.441,0,606
+basketball_cut,False,0.0,36.9058,BLE Beacon Bursts (1 Hz),wearable,False,0.063,0.0,INSUFFICIENT,0,0,1200,0,1200,1200,0,0,0.0,0.0,0.0,0.0,0,1200
+basketball_cut,False,0.0,36.9058,Environmental Sensor Polling,wearable,False,0.052,0.0,INSUFFICIENT,0,0,240,0,240,240,0,0,0.0,0.0,0.0,0.0,0,240
+basketball_cut,False,0.0,36.9058,IMU Motion Data Logging,wearable,False,0.4265,0.0,INSUFFICIENT,0,0,30000,0,30000,30000,0,0,0.0,0.0,0.0,0.0,0,30000
+basketball_cut,False,0.0,36.9058,Indicator LED (Pulsed 5%),wearable,False,0.3,0.0,INSUFFICIENT,0,0,1200,0,1200,1200,0,0,0.0,0.0,0.0,0.0,0,1200
+basketball_cut,False,0.0,36.9058,Combined Telemetry Stack,wearable,False,0.54,0.0,INSUFFICIENT,0,0,2400,0,2400,2400,0,0,0.0,0.0,0.0,0.0,0,2400
+basketball_cut,False,0.0,36.9058,Board Asset/ID BLE Beacon,board,True,0.063,36.9058,QUALIFIED_WITH_WARMUP,116,116,120,0,1204,1204,0,0,0.9667,2.39,0.0042,6.977,0,1204
+basketball_cut,False,0.0,36.9058,Board Environmental Node,board,True,0.052,36.9058,QUALIFIED_WITH_WARMUP,23,23,24,0,241,241,0,0,0.9583,2.1968,0.0006,1.035,0,241
+basketball_cut,False,0.0,36.9058,Board Indicator LED (Continuous),board,True,2.5,36.9058,QUALIFIED_WITH_WARMUP,116,116,120,0,1204,1204,0,0,0.9667,2.4256,0.0007,1.158,0,1204
+basketball_cut,False,0.0,36.9058,Board Accessory Trickle (10 mW),board,True,10.0,36.9058,QUALIFIED_WITH_WARMUP,116,116,120,0,1204,1204,0,0,0.9667,2.4144,0.0028,4.654,0,1204
+basketball_cut,True,0.38,34.809,BLE Beacon Bursts (1 Hz),wearable,True,0.063,0.38,QUALIFIED_WITH_WARMUP,1163,1163,1200,0,37,37,0,0,0.9692,2.2767,0.0187,7.487,0,37
+basketball_cut,True,0.38,34.809,Environmental Sensor Polling,wearable,True,0.052,0.38,QUALIFIED_WITH_WARMUP,233,233,240,0,7,7,0,0,0.9708,2.1679,0.0031,1.243,0,7
+basketball_cut,True,0.38,34.809,IMU Motion Data Logging,wearable,False,0.4265,0.38,DEGRADED,21651,21651,30000,0,8319,775,7544,30,0.7217,1.8497,0.0018,0.737,32,8317
+basketball_cut,True,0.38,34.809,Indicator LED (Pulsed 5%),wearable,True,0.3,0.38,QUALIFIED_WITH_WARMUP,1163,1163,1200,0,37,37,0,0,0.9692,2.3496,0.0073,2.902,0,37
+basketball_cut,True,0.38,34.809,Combined Telemetry Stack,wearable,False,0.54,0.38,DEGRADED,1166,1166,2400,0,1195,79,1116,39,0.4858,1.9962,0.0075,3.017,39,1195
+basketball_cut,True,0.38,34.809,Board Asset/ID BLE Beacon,board,True,0.063,34.809,QUALIFIED_WITH_WARMUP,115,115,120,0,1205,1205,0,0,0.9583,2.39,0.0039,6.42,0,1205
+basketball_cut,True,0.38,34.809,Board Environmental Node,board,True,0.052,34.809,QUALIFIED_WITH_WARMUP,23,23,24,0,241,241,0,0,0.9583,2.1968,0.0006,1.066,0,241
+basketball_cut,True,0.38,34.809,Board Indicator LED (Continuous),board,True,2.5,34.809,QUALIFIED_WITH_WARMUP,116,116,120,0,1204,1204,0,0,0.9667,2.3555,0.0007,1.193,0,1204
+basketball_cut,True,0.38,34.809,Board Accessory Trickle (10 mW),board,True,10.0,34.809,QUALIFIED_WITH_WARMUP,115,115,120,0,1205,1205,0,0,0.9583,2.6241,0.0026,4.282,0,1205
+sweat_degraded,False,0.0,15.8748,BLE Beacon Bursts (1 Hz),wearable,False,0.063,0.0,INSUFFICIENT,0,0,900,0,900,900,0,0,0.0,0.0,0.0,0.0,0,900
+sweat_degraded,False,0.0,15.8748,Environmental Sensor Polling,wearable,False,0.052,0.0,INSUFFICIENT,0,0,180,0,180,180,0,0,0.0,0.0,0.0,0.0,0,180
+sweat_degraded,False,0.0,15.8748,IMU Motion Data Logging,wearable,False,0.4265,0.0,INSUFFICIENT,0,0,22500,0,22500,22500,0,0,0.0,0.0,0.0,0.0,0,22500
+sweat_degraded,False,0.0,15.8748,Indicator LED (Pulsed 5%),wearable,False,0.3,0.0,INSUFFICIENT,0,0,900,0,900,900,0,0,0.0,0.0,0.0,0.0,0,900
+sweat_degraded,False,0.0,15.8748,Combined Telemetry Stack,wearable,False,0.54,0.0,INSUFFICIENT,0,0,1800,0,1800,1800,0,0,0.0,0.0,0.0,0.0,0,1800
+sweat_degraded,False,0.0,15.8748,Board Asset/ID BLE Beacon,board,True,0.063,15.8748,QUALIFIED_WITH_WARMUP,110,110,120,0,910,910,0,0,0.9167,2.39,0.004,6.727,0,910
+sweat_degraded,False,0.0,15.8748,Board Environmental Node,board,True,0.052,15.8748,QUALIFIED_WITH_WARMUP,22,22,24,0,182,182,0,0,0.9167,2.1968,0.0007,1.117,0,182
+sweat_degraded,False,0.0,15.8748,Board Indicator LED (Continuous),board,True,2.5,15.8748,QUALIFIED_WITH_WARMUP,111,111,120,0,909,909,0,0,0.925,2.3856,0.0007,1.177,0,909
+sweat_degraded,False,0.0,15.8748,Board Accessory Trickle (10 mW),board,True,10.0,15.8748,QUALIFIED_WITH_WARMUP,110,110,120,0,910,910,0,0,0.9167,2.5043,0.0027,4.487,0,910
+sweat_degraded,True,0.38,14.4995,BLE Beacon Bursts (1 Hz),wearable,True,0.063,0.38,QUALIFIED_WITH_WARMUP,862,862,900,0,38,38,0,0,0.9578,2.2735,0.0187,7.498,0,38
+sweat_degraded,True,0.38,14.4995,Environmental Sensor Polling,wearable,True,0.052,0.38,QUALIFIED_WITH_WARMUP,173,173,180,0,7,7,0,0,0.9611,2.1679,0.0031,1.255,0,7
+sweat_degraded,True,0.38,14.4995,IMU Motion Data Logging,wearable,False,0.4265,0.38,DEGRADED,16143,16143,22500,0,6335,788,5547,22,0.7175,1.8498,0.0018,0.737,24,6333
+sweat_degraded,True,0.38,14.4995,Indicator LED (Pulsed 5%),wearable,True,0.3,0.38,QUALIFIED_WITH_WARMUP,862,862,900,0,38,38,0,0,0.9578,2.3413,0.0073,2.912,0,38
+sweat_degraded,True,0.38,14.4995,Combined Telemetry Stack,wearable,False,0.54,0.38,DEGRADED,871,871,1800,0,900,83,817,29,0.4839,1.9963,0.0075,3.017,29,900
+sweat_degraded,True,0.38,14.4995,Board Asset/ID BLE Beacon,board,True,0.063,14.4995,QUALIFIED_WITH_WARMUP,110,110,120,0,910,910,0,0,0.9167,2.39,0.0042,7.043,0,910
+sweat_degraded,True,0.38,14.4995,Board Environmental Node,board,True,0.052,14.4995,QUALIFIED_WITH_WARMUP,22,22,24,0,182,182,0,0,0.9167,2.1968,0.0007,1.169,0,182
+sweat_degraded,True,0.38,14.4995,Board Indicator LED (Continuous),board,True,2.5,14.4995,QUALIFIED_WITH_WARMUP,110,110,120,0,910,910,0,0,0.9167,2.4033,0.0007,1.169,0,910
+sweat_degraded,True,0.38,14.4995,Board Accessory Trickle (10 mW),board,True,10.0,14.4995,QUALIFIED_WITH_WARMUP,110,110,120,0,910,910,0,0,0.9167,2.392,0.0028,4.697,0,910

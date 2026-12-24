@@ -1,0 +1,39 @@
+# First-order engineering motion profile: basketball cutting & jumping
+# All parameters represent first-order modeling assumptions prior to bench calibration.
+name: basketball_cut
+description: "Irregular lateral cutting, vertical jumping, and high-variance deceleration impacts"
+duration_s: 1200.0
+random_seed: 42
+
+kinematics:
+  stride_freq_hz: 2.80
+  arm_swing_intensity: 0.78
+  torso_rotation_intensity: 0.85
+  heel_impact_force_n: 1650.0
+  forefoot_push_force_n: 1750.0
+  lateral_cut_intensity: 0.92
+  jump_rate_hz: 0.22
+  impact_variance: 0.42
+
+garment_and_environment:
+  garment_fit_factor: 0.88
+  humidity_rh: 0.55
+  sweat_level: 0.48
+  encapsulation_protection: 0.78
+  wash_cycles: 10
+  flex_cycles: 45000
+
+subsystems:
+  teng_pair: fluoropolymer_nylon
+  piezo_material: pvdf_nanofiber
+  bus_material: graphene_yarn
+  bypass_to_sense: false
+
+faults:
+  disabled_teng_cells: []
+  cracked_buses: []
+  ankle_coupler_disconnected: false
+  ankle_coupler_corrosion_ohm: 0.0
+  board_dirt_level: 0.05
+  board_moisture_level: 0.05
+  alignment_error: 0.06

@@ -1,0 +1,8 @@
+record_id,split,timestamp_s,duration_s,zone_id,force_n,displacement_m,uncertainty_n,uncertainty_m,clipping_flag
+fd_0,calibration,0.5,1.0,heel_and_thigh,780.0,0.0052,12.0,0.0002,false
+fd_1,calibration,2.5,1.0,heel_and_thigh,825.0,0.0052,12.0,0.0002,false
+fd_2,calibration,4.5,1.0,heel_and_thigh,870.0,0.0052,12.0,0.0002,false
+fd_3,calibration,6.5,1.0,heel_and_thigh,915.0,0.0052,12.0,0.0002,false
+fd_4,calibration,8.5,1.0,heel_and_thigh,960.0,0.0052,12.0,0.0002,false
+fd_5,validation,10.5,1.0,heel_and_thigh,1005.0,0.0052,12.0,0.0002,false
+fd_6,validation,12.5,1.0,heel_and_thigh,1050.0,0.0052,12.0,0.0002,false

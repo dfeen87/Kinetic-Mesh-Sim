@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kinetic-mesh-sim"
+version = "0.5.0"
+description = "V5 digital twin, portable C17 certified runtime, laboratory integration, interactive local studio, optimizer, and durability lab for a 5-layer distributed human-motion energy harvesting system"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "PolyForm-Noncommercial-1.0.0"}
+authors = [
+  {name = "Don Michael Feeney, Jr."}
+]
+keywords = [
+  "wearable-energy-harvesting",
+  "triboelectric",
+  "piezoelectric",
+  "digital-twin",
+  "power-budget",
+  "biomechanics",
+  "smart-apparel",
+]
+dependencies = [
+  "numpy>=1.24",
+  "pyyaml>=6.0",
+  "matplotlib>=3.7",
+  "pytest>=7.4",
+]
+
+[project.scripts]
+kinetic-mesh = "kinetic_mesh.cli:main"
+kinetic-mesh-studio = "kinetic_mesh.studio_server:studio_cli_main"
+
+[project.urls]
+Homepage = "https://github.com/dfeen87/Kinetic-Mesh-Sim"
+Repository = "https://github.com/dfeen87/Kinetic-Mesh-Sim"
+Paper = "https://www.linkedin.com/pulse/concept-nike-distributed-human-motion-energy-system-feeney-jr--futpe/"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

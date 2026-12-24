@@ -1,0 +1,984 @@
+{
+  "v5_study_version": "0.5.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "seed": 42,
+  "physical_hardware_integrated": false,
+  "mcu_benchmark_status": "UNAVAILABLE (do NOT infer MCU cycles or wall time from host)",
+  "lab_integration": {
+    "clean_dataset_id": "v5_synthetic_walking_fixture_seed505",
+    "data_classification": "synthetic_noisy",
+    "is_synthetic": true,
+    "bundle_lineage_hash": "1eb92575b8ced8f2",
+    "raw_files_sha256": {
+      "manifest.json": "ea1c15547845292a0b2b1f9af8afc8dcebb8680632dc0ff494a961fa28776cb2",
+      "force_displacement": "09ff978589bc4fee03cf738c5734892fa53ca53fbf0c2d4c04995a64f16c21e5",
+      "harvested_vi": "88314cd4dc5ce1c568e314378fcecfc1285cf20bb456ebad9c26f639ec541c2a",
+      "rail_vi": "a09a4eaac456dcbb7f6ba86470f8a57655f7ef902583230c1b5d13963367ce17",
+      "environmental_exposure": "dc075e1e444b595ff720aa5e6fcf46e4e3b1334a6c61654c6e39ecc015aff47c",
+      "storage_state": "6eb0df4888868cfb561a344aab3565045775c0e99f927adc93020db5ce08bc32",
+      "task_outcomes": "1fa33f915c868b4fa0754f466a94cd506486b9d9f03e3b93a94502b8a6ae44c5"
+    },
+    "faulted_fixture_rejected": "SENSOR_CLIPPING in harvested_vi row=ht_0",
+    "proposed_templates_count": 6,
+    "hil_qualification": {
+      "hil_adapter_mode": "replay_mock_adapter",
+      "physical_hardware_integrated": false,
+      "dataset_id": "v5_synthetic_walking_fixture_seed505",
+      "data_classification": "synthetic_noisy",
+      "is_synthetic": true,
+      "bundle_lineage_hash": "1eb92575b8ced8f2",
+      "raw_files_sha256": {
+        "manifest.json": "ea1c15547845292a0b2b1f9af8afc8dcebb8680632dc0ff494a961fa28776cb2",
+        "force_displacement": "09ff978589bc4fee03cf738c5734892fa53ca53fbf0c2d4c04995a64f16c21e5",
+        "harvested_vi": "88314cd4dc5ce1c568e314378fcecfc1285cf20bb456ebad9c26f639ec541c2a",
+        "rail_vi": "a09a4eaac456dcbb7f6ba86470f8a57655f7ef902583230c1b5d13963367ce17",
+        "environmental_exposure": "dc075e1e444b595ff720aa5e6fcf46e4e3b1334a6c61654c6e39ecc015aff47c",
+        "storage_state": "6eb0df4888868cfb561a344aab3565045775c0e99f927adc93020db5ce08bc32",
+        "task_outcomes": "1fa33f915c868b4fa0754f466a94cd506486b9d9f03e3b93a94502b8a6ae44c5"
+      },
+      "admissible_set": {
+        "config_hash": "80ce286dde4a472e",
+        "calibration_data_hash": "6e4f2a3d1ec6b45fe25c5b4b7f677d79051cb818c623971ea5ce0150cb7ac69b",
+        "dataset_id": "v5_synthetic_walking_fixture_seed505",
+        "data_source_type": "synthetic_noisy",
+        "seed": 42,
+        "nominal_fit": {
+          "teng_conv_eff": 0.05191433139601074,
+          "moisture_coeff": 3.560903751295175,
+          "piezo_conv_eff": 0.04039301247541294,
+          "bus_ohm_per_m": 1.5000000000000002,
+          "esr_ohm": 3.200247964767758,
+          "regulator_eff": 0.8599999999996311,
+          "encap_wash_decay": 0.010974620997589838
+        },
+        "parameter_intervals": {
+          "teng_conv_eff": {
+            "min": 0.050588,
+            "nominal": 0.051914,
+            "max": 0.053154,
+            "prior_width_fraction": 0.0233,
+            "identifiability": "well_identified"
+          },
+          "moisture_coeff": {
+            "min": 3.431973,
+            "nominal": 3.560904,
+            "max": 3.6737,
+            "prior_width_fraction": 0.0465,
+            "identifiability": "well_identified"
+          },
+          "piezo_conv_eff": {
+            "min": 0.038855,
+            "nominal": 0.040393,
+            "max": 0.041683,
+            "prior_width_fraction": 0.0363,
+            "identifiability": "well_identified"
+          },
+          "bus_ohm_per_m": {
+            "min": 1.5,
+            "nominal": 1.5,
+            "max": 25.0,
+            "prior_width_fraction": 1.0,
+            "identifiability": "non_identifiable"
+          },
+          "esr_ohm": {
+            "min": 2.809327,
+            "nominal": 3.200248,
+            "max": 3.525528,
+            "prior_width_fraction": 0.0362,
+            "identifiability": "well_identified"
+          },
+          "regulator_eff": {
+            "min": 0.857167,
+            "nominal": 0.86,
+            "max": 0.863031,
+            "prior_width_fraction": 0.0178,
+            "identifiability": "well_identified"
+          },
+          "encap_wash_decay": {
+            "min": 0.010653,
+            "nominal": 0.010975,
+            "max": 0.011243,
+            "prior_width_fraction": 0.0203,
+            "identifiability": "well_identified"
+          }
+        },
+        "admissible_count": 48,
+        "accepted_candidate_count": 311,
+        "rejected_candidate_count": 289,
+        "solver_success": true,
+        "solver_status_code": 2,
+        "solver_message": "`ftol` termination condition is satisfied.",
+        "nominal_max_z_sigma": 0.5137,
+        "nominal_mean_chi2": 0.0452,
+        "jacobian_condition_number": 59.862,
+        "effective_rank": 6,
+        "total_parameters": 7,
+        "singular_values": [
+          131.2256,
+          94.04,
+          38.7413,
+          38.1236,
+          17.1217,
+          17.1103,
+          2.1921
+        ],
+        "correlated_pairs": [],
+        "non_identifiable_parameters": [
+          "bus_ohm_per_m"
+        ],
+        "sensitivity_norms": {
+          "teng_conv_eff": 112.0554,
+          "moisture_coeff": 34.1603,
+          "piezo_conv_eff": 112.3537,
+          "bus_ohm_per_m": 3.1221,
+          "esr_ohm": 17.1186,
+          "regulator_eff": 38.1199,
+          "encap_wash_decay": 38.8084
+        },
+        "calibration_residuals_rms_sigma": 0.2126,
+        "calibration_domain": {
+          "humidity_rh": [
+            0.38,
+            0.86
+          ],
+          "sweat_level": [
+            0.12,
+            0.82
+          ],
+          "wash_cycles": [
+            0.0,
+            35.0
+          ],
+          "load_power_mw": [
+            5.0,
+            22.0
+          ]
+        },
+        "equivalent_fit_examples": [
+          {
+            "rms_sigma": 0.2126,
+            "params": {
+              "teng_conv_eff": 0.05191433139601074,
+              "moisture_coeff": 3.560903751295175,
+              "piezo_conv_eff": 0.04039301247541294,
+              "bus_ohm_per_m": 1.5000000000000002,
+              "esr_ohm": 3.200247964767758,
+              "regulator_eff": 0.8599999999996311,
+              "encap_wash_decay": 0.010974620997589838
+            }
+          },
+          {
+            "rms_sigma": 0.2246,
+            "params": {
+              "teng_conv_eff": 0.05149170784406538,
+              "moisture_coeff": 3.5029970196306635,
+              "piezo_conv_eff": 0.04038332919163851,
+              "bus_ohm_per_m": 1.5,
+              "esr_ohm": 3.380133049324407,
+              "regulator_eff": 0.8610240677660556,
+              "encap_wash_decay": 0.01116493031677615
+            }
+          },
+          {
+            "rms_sigma": 0.2494,
+            "params": {
+              "teng_conv_eff": 0.051461359582482,
+              "moisture_coeff": 3.5666653865578755,
+              "piezo_conv_eff": 0.04019719653065125,
+              "bus_ohm_per_m": 1.5,
+              "esr_ohm": 3.0614910785979004,
+              "regulator_eff": 0.8594607964244515,
+              "encap_wash_decay": 0.01100228414679881
+            }
+          },
+          {
+            "rms_sigma": 0.3654,
+            "params": {
+              "teng_conv_eff": 0.05252851986554305,
+              "moisture_coeff": 3.503550755719277,
+              "piezo_conv_eff": 0.041051749733779744,
+              "bus_ohm_per_m": 16.972099766391583,
+              "esr_ohm": 3.238318240501712,
+              "regulator_eff": 0.8619597039628445,
+              "encap_wash_decay": 0.011242661269997239
+            }
+          }
+        ],
+        "sufficiency_status": "SUFFICIENT_FOR_BOUNDED_INFERENCE",
+        "full_set_bounds_certified": false,
+        "extrema_scope_note": "Sampled parameter extrema [min, max] from finite accepted candidates; NOT certified full continuous-set bounds.",
+        "notes": [
+          "Data provenance: synthetic_noisy (is_synthetic=True).",
+          "Calibrated exclusively on split='calibration' (5 harv, 3 stor, 5 deg).",
+          "Sampled extrema across 311/600 accepted candidates (48 retained); NOT certified full continuous-set bounds.",
+          "Jacobian condition number=59.9, effective rank=6/7; flagged non_identifiable=['bus_ohm_per_m']."
+        ]
+      },
+      "held_out_validation": {
+        "dataset_id": "v5_synthetic_walking_fixture_seed505",
+        "admissible_set_hash": "80ce286dde4a472e",
+        "held_out_data_hash": "30ed0632f483e980feae1cf8431f245bedc95744c801bc9926b9f058b69724df",
+        "n_validation_harvester": 2,
+        "n_validation_storage": 1,
+        "n_validation_degradation": 2,
+        "harvester_nominal_rmse_j": 0.00067,
+        "storage_voltage_nominal_rmse_v": 4.3e-05,
+        "burst_outcome_accuracy": 1.0,
+        "degradation_nominal_rmse": 0.000463,
+        "admissible_interval_coverage_rate": 1.0,
+        "nominal_point_coverage_rate": 1.0,
+        "out_of_domain_points": 1,
+        "out_of_domain_warnings": [
+          "Out-of-domain harvester validation 'lab_h_6': RH=0.90, sweat=0.88, wash=45"
+        ],
+        "per_record_discrepancies": [
+          {
+            "record_id": "lab_h_5",
+            "kind": "harvester_bus_j",
+            "observed": 0.148429,
+            "nominal_pred": 0.148272,
+            "admissible_interval": [
+              0.134984,
+              0.156404
+            ],
+            "covered_by_admissible": true,
+            "out_of_domain": false
+          },
+          {
+            "record_id": "lab_h_6",
+            "kind": "harvester_bus_j",
+            "observed": 0.093139,
+            "nominal_pred": 0.094073,
+            "admissible_interval": [
+              0.081767,
+              0.102362
+            ],
+            "covered_by_admissible": true,
+            "out_of_domain": true
+          },
+          {
+            "record_id": "st_3",
+            "kind": "storage_v_term_v",
+            "observed": 3.4808,
+            "nominal_pred": 3.480757,
+            "admissible_interval": [
+              3.458757,
+              3.503134
+            ],
+            "covered_by_admissible": true,
+            "out_of_domain": false
+          }
+        ]
+      },
+      "prospective_experiments_ranked": [
+        {
+          "rank": 1,
+          "experiment_id": "accelerated_wash_encap_assay",
+          "title": "ISO 6330 Wash-Cycle Encapsulation Aging Assay (0..60 washes)",
+          "target_parameters": [
+            "encap_wash_decay",
+            "bus_ohm_per_m"
+          ],
+          "expected_parameter_variance_reduction_pct": 89.5,
+          "expected_decision_output_std_reduction_pct": 44.69,
+          "expected_decision_uncertainty_score": 60.37,
+          "rationale": "Constrains long-horizon encapsulation hydrolysis and conductive yarn resistance drift."
+        },
+        {
+          "rank": 2,
+          "experiment_id": "saline_humidity_teng_sweep",
+          "title": "Controlled Salinity & Humidity Chamber TENG Sweep (RH 30% -> 92%)",
+          "target_parameters": [
+            "teng_conv_eff",
+            "moisture_coeff"
+          ],
+          "expected_parameter_variance_reduction_pct": 0.24,
+          "expected_decision_output_std_reduction_pct": 0.0,
+          "expected_decision_uncertainty_score": 0.08,
+          "rationale": "Breaks collinearity between baseline TENG yield and moisture attenuation exponential across sweat states."
+        },
+        {
+          "rank": 3,
+          "experiment_id": "multi_current_esr_pulse_test",
+          "title": "Multi-Current Pulse Discharge & PMIC Efficiency Sweep (2..30 mA)",
+          "target_parameters": [
+            "esr_ohm",
+            "regulator_eff"
+          ],
+          "expected_parameter_variance_reduction_pct": 0.15,
+          "expected_decision_output_std_reduction_pct": 0.0,
+          "expected_decision_uncertainty_score": 0.05,
+          "rationale": "Separates series ESR ohmic voltage sag from buck/boost regulator conversion inefficiency under BLE loads."
+        },
+        {
+          "rank": 4,
+          "experiment_id": "biomechanical_impact_piezo_cal",
+          "title": "Instrumented Gait Plate PVDF Force-Sweep Calibration (500..2200 N)",
+          "target_parameters": [
+            "piezo_conv_eff"
+          ],
+          "expected_parameter_variance_reduction_pct": 0.12,
+          "expected_decision_output_std_reduction_pct": 0.0,
+          "expected_decision_uncertainty_score": 0.04,
+          "rationale": "Directly bounds footwear PVDF piezoelectric electromechanical efficiency."
+        }
+      ],
+      "differential_replay": {
+        "duration_s": 10.0,
+        "total_arrivals": 70,
+        "python_reference": {
+          "completed": 70,
+          "deadlines_met": 70,
+          "shed": 0,
+          "interrupted": 0,
+          "brownout_count": 0,
+          "weighted_useful_work_j": 0.008232,
+          "final_buffer_energy_j": 0.099623592,
+          "useful_by_category_j": {
+            "sensing": 0.00108,
+            "inference": 0.0,
+            "wireless": 0.0006,
+            "logging": 0.00096,
+            "indicator": 0.0
+          },
+          "certificate_counts": {
+            "ALLOW": 70,
+            "DEFER": 0,
+            "SHED": 0,
+            "INSUFFICIENT_EVIDENCE": 0
+          },
+          "wall_clock_ms": 10.156
+        },
+        "c17_portable_runtime": {
+          "completed": 70,
+          "deadlines_met": 70,
+          "shed": 0,
+          "interrupted": 0,
+          "brownout_count": 0,
+          "weighted_useful_work_j": 0.008232,
+          "final_buffer_energy_j": 0.099623592,
+          "useful_by_category_j": {
+            "sensing": 0.00108,
+            "inference": 0.0,
+            "wireless": 0.0006,
+            "logging": 0.00096,
+            "indicator": 0.0
+          },
+          "certificate_counts": {
+            "INSUFFICIENT_EVIDENCE": 0,
+            "ALLOW": 70,
+            "DEFER": 0,
+            "SHED": 0
+          },
+          "admission_calls": 70,
+          "mean_admission_ns": 1655.3,
+          "replay_wall_clock_ms": 3.703,
+          "conservation_residual_j": -4.3298697960381105e-15
+        },
+        "differential_comparison": {
+          "completed_delta_c17_minus_python": 0,
+          "brownout_delta_c17_minus_python": 0,
+          "weighted_work_delta_j": 0.0,
+          "c17_at_least_as_safe_brownouts": true,
+          "c17_never_exceeds_python_optimism": true,
+          "fixed_point_rounding_policy": "demand_ceil_supply_floor_exact_u128"
+        },
+        "mcu_benchmark_status": "UNAVAILABLE (host arm64/x86_64 execution only)"
+      },
+      "observed_vs_simulated_tasks": {
+        "observed_task_rows": 3,
+        "observed_completed_count": 3,
+        "python_completed": 70,
+        "c17_completed": 70,
+        "note": "Observed records remain immutable; discrepancies reflect difference between benchmark fixture schedule and live HIL replay window."
+      }
+    }
+  },
+  "v4_1_uncertainty_study_summary": {
+    "config_hash": "a91e4b1f8a861457",
+    "solver_status": "FEASIBLE",
+    "recommended_uncertainty_aware": {
+      "zone_ids": [
+        "piezo:heel",
+        "piezo:lateral_forefoot",
+        "piezo:metatarsal_head"
+      ],
+      "n_zones": 3,
+      "total_mass_g": 26.5,
+      "stiffness_proxy_score": 3.6,
+      "thermal_burden_proxy_score": 1.5,
+      "routing_topology_label": "shoe_internal_only",
+      "worst_case_wearable_energy_j": 0.24384972180550035,
+      "worst_case_wearable_avg_mw": 0.13547206766972242,
+      "critical_tasks_arrived": 140,
+      "critical_deadlines_met": 140,
+      "critical_deadline_hit_rate": 1.0,
+      "brownout_count": 0,
+      "insufficient_evidence_certs": 0,
+      "passes_workload_contract": true,
+      "failure_reason": "feasible_contract_met",
+      "realizations_evaluated": 96,
+      "realizations_passed": 96,
+      "realizations_failed": 0,
+      "operational_scenarios_evaluated": 2,
+      "admissible_vectors_evaluated": 48,
+      "initial_buffer_soc": 0.5,
+      "initial_usable_energy_j": 0.02315,
+      "buffer_capacitance_f": 0.005,
+      "observation_horizon_s": 20.0,
+      "worst_case_harvested_wearable_j": 0.002709,
+      "worst_case_final_buffer_energy_j": 0.02113,
+      "worst_case_net_buffer_delta_j": -0.01012,
+      "short_horizon_buffer_funded": true,
+      "harvest_sustainable": false,
+      "cold_start_deadline_hit_rate": 0.0,
+      "sustainability_classification": "SHORT_HORIZON_INITIAL_CHARGE_DRAINED",
+      "scenario_level_counts": {
+        "humid_sweat_aged35": {
+          "evaluated": 48,
+          "passed": 48,
+          "failed": 0,
+          "worst_deadline_hit_rate": 1.0,
+          "max_brownouts": 0
+        },
+        "dry_fresh_exercise": {
+          "evaluated": 48,
+          "passed": 48,
+          "failed": 0,
+          "worst_deadline_hit_rate": 1.0,
+          "max_brownouts": 0
+        }
+      }
+    },
+    "nominal_under_uncertainty_eval": {
+      "zone_ids": [
+        "piezo:heel",
+        "piezo:metatarsal_head"
+      ],
+      "n_zones": 2,
+      "total_mass_g": 22.0,
+      "stiffness_proxy_score": 2.4,
+      "thermal_burden_proxy_score": 1.1,
+      "routing_topology_label": "shoe_internal_only",
+      "worst_case_wearable_energy_j": 0.23723751130464338,
+      "worst_case_wearable_avg_mw": 0.13179861739146856,
+      "critical_tasks_arrived": 140,
+      "critical_deadlines_met": 140,
+      "critical_deadline_hit_rate": 1.0,
+      "brownout_count": 0,
+      "insufficient_evidence_certs": 0,
+      "passes_workload_contract": false,
+      "failure_reason": "humid_sweat_aged35:wearable_mw=0.1318<0.1350; dry_fresh_exercise:wearable_mw=0.1318<0.1350; humid_sweat_aged35:wearable_mw=0.1338<0.1350; dry_fresh_exercise:wearable_mw=0.1338<0.1350",
+      "realizations_evaluated": 96,
+      "realizations_passed": 78,
+      "realizations_failed": 18,
+      "operational_scenarios_evaluated": 2,
+      "admissible_vectors_evaluated": 48,
+      "initial_buffer_soc": 0.5,
+      "initial_usable_energy_j": 0.02315,
+      "buffer_capacitance_f": 0.005,
+      "observation_horizon_s": 20.0,
+      "worst_case_harvested_wearable_j": 0.002636,
+      "worst_case_final_buffer_energy_j": 0.021056,
+      "worst_case_net_buffer_delta_j": -0.010194,
+      "short_horizon_buffer_funded": true,
+      "harvest_sustainable": false,
+      "cold_start_deadline_hit_rate": 0.0,
+      "sustainability_classification": "INSUFFICIENT_FOR_CONTRACT",
+      "scenario_level_counts": {
+        "humid_sweat_aged35": {
+          "evaluated": 48,
+          "passed": 39,
+          "failed": 9,
+          "worst_deadline_hit_rate": 1.0,
+          "max_brownouts": 0
+        },
+        "dry_fresh_exercise": {
+          "evaluated": 48,
+          "passed": 39,
+          "failed": 9,
+          "worst_deadline_hit_rate": 1.0,
+          "max_brownouts": 0
+        }
+      }
+    },
+    "strict_harvest_sustainable_status": "NO_FEASIBLE_DESIGN"
+  },
+  "portable_c17_runtime": {
+    "host_footprint_and_latency": {
+      "host_platform": "Darwin-arm64",
+      "compiler": "cc -std=c17 -O2 -Wall -Wextra -Werror -pedantic",
+      "host_ns_per_admission": 581.8,
+      "benchmark_iterations": 50000,
+      "shlib_file_bytes": 34992,
+      "host_binary_file_bytes": 35224,
+      "size_command_output": "__TEXT\t__DATA\t__OBJC\tothers\tdec\thex\n16384\t0\t0\t32768\t49152\tc000",
+      "ram_sizeof_kernel_state_bytes": 3232,
+      "ram_sizeof_cert_bytes": 136,
+      "ram_sizeof_bounds_bytes": 96,
+      "hal_mode": "HOST_ONLY_MOCK_HAL",
+      "mcu_timing_benchmark": "UNAVAILABLE (do NOT infer MCU cycles or wall time from host)",
+      "mcu_energy_benchmark": "UNAVAILABLE (physical bench measurement required)"
+    },
+    "differential_10s_replay": {
+      "duration_s": 10.0,
+      "total_arrivals": 85,
+      "python_reference": {
+        "completed": 78,
+        "deadlines_met": 78,
+        "shed": 7,
+        "interrupted": 0,
+        "brownout_count": 0,
+        "weighted_useful_work_j": 0.009087,
+        "final_buffer_energy_j": 0.011785034,
+        "useful_by_category_j": {
+          "sensing": 0.00108,
+          "inference": 0.00036,
+          "wireless": 0.0006,
+          "logging": 0.00096,
+          "indicator": 0.0009
+        },
+        "certificate_counts": {
+          "ALLOW": 78,
+          "DEFER": 29,
+          "SHED": 7,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "wall_clock_ms": 14.002
+      },
+      "c17_portable_runtime": {
+        "completed": 78,
+        "deadlines_met": 78,
+        "shed": 7,
+        "interrupted": 0,
+        "brownout_count": 0,
+        "weighted_useful_work_j": 0.009087,
+        "final_buffer_energy_j": 0.011785034,
+        "useful_by_category_j": {
+          "sensing": 0.00108,
+          "inference": 0.00036,
+          "wireless": 0.0006,
+          "logging": 0.00096,
+          "indicator": 0.0009
+        },
+        "certificate_counts": {
+          "INSUFFICIENT_EVIDENCE": 0,
+          "ALLOW": 78,
+          "DEFER": 29,
+          "SHED": 7
+        },
+        "admission_calls": 114,
+        "mean_admission_ns": 2245.67,
+        "replay_wall_clock_ms": 4.917,
+        "conservation_residual_j": 2.3245294578089215e-16
+      },
+      "differential_comparison": {
+        "completed_delta_c17_minus_python": 0,
+        "brownout_delta_c17_minus_python": 0,
+        "weighted_work_delta_j": 0.0,
+        "c17_at_least_as_safe_brownouts": true,
+        "c17_never_exceeds_python_optimism": true,
+        "fixed_point_rounding_policy": "demand_ceil_supply_floor_exact_u128"
+      },
+      "mcu_benchmark_status": "UNAVAILABLE (host arm64/x86_64 execution only)"
+    }
+  },
+  "studio_verification": {
+    "qualification_badge": "SHORT_HORIZON_INITIAL_CHARGE_DRAINED",
+    "studio_config_hash": "36187f285b7f1e19",
+    "exported_files": [
+      "kinetic_mesh_v5_study_36187f285b7f1e19.json",
+      "kinetic_mesh_v5_metrics_36187f285b7f1e19.csv",
+      "kinetic_mesh_v5_summary_36187f285b7f1e19.md"
+    ]
+  },
+  "parameter_provenance": {
+    "counts": {
+      "assumed": 27,
+      "literature_range": 15,
+      "measured": 0
+    },
+    "total_parameters": 42,
+    "bench_calibration_status": "uncalibrated_v3_engineering_model",
+    "parameters": [
+      {
+        "parameter_id": "teng.base_mech_work_j_per_cycle_cm2",
+        "subsystem": "triboelectric",
+        "value": 2.4e-05,
+        "unit": "J/(cycle*cm^2)",
+        "source_type": "assumed",
+        "uncertainty_range": "0.5e-5 .. 6.0e-5",
+        "note": "First-order textile contact-separation work density keeping drag imperceptible."
+      },
+      {
+        "parameter_id": "teng.base_conversion_eff",
+        "subsystem": "triboelectric",
+        "value": 0.045,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.01 .. 0.12",
+        "note": "Representative low-strain wearable textile TENG mechano-electrical conversion range."
+      },
+      {
+        "parameter_id": "teng.moisture_attenuation_coeff",
+        "subsystem": "triboelectric",
+        "value": 2.8,
+        "unit": "dimensionless",
+        "source_type": "assumed",
+        "uncertainty_range": "1.5 .. 5.0",
+        "note": "First-order exponential charge leakage sensitivity to unencapsulated moisture/sweat."
+      },
+      {
+        "parameter_id": "piezo.pvdf_conversion_eff_range",
+        "subsystem": "piezoelectric",
+        "value": 0.04,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.015 .. 0.08",
+        "note": "Flexible PVDF film/nanofiber effective strain-to-electrical conversion under gait load."
+      },
+      {
+        "parameter_id": "piezo.heel_compliance_stroke_coeff",
+        "subsystem": "piezoelectric",
+        "value": 4.2e-08,
+        "unit": "m/N",
+        "source_type": "assumed",
+        "uncertainty_range": "2.0e-8 .. 8.0e-8",
+        "note": "First-order compliant midsole insert deflection per Newton of allocated heel load."
+      },
+      {
+        "parameter_id": "routing.teng_rectifier_base_eff",
+        "subsystem": "routing",
+        "value": 0.72,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.50 .. 0.85",
+        "note": "High-voltage/low-current TENG rectification and impedance matching efficiency."
+      },
+      {
+        "parameter_id": "routing.piezo_rectifier_base_eff",
+        "subsystem": "routing",
+        "value": 0.8,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.65 .. 0.90",
+        "note": "Capacitive PVDF synchronous/active bridge rectification efficiency."
+      },
+      {
+        "parameter_id": "routing.silver_nanowire_resistance_per_m",
+        "subsystem": "routing",
+        "value": 4.5,
+        "unit": "ohm/m",
+        "source_type": "literature_range",
+        "uncertainty_range": "1.0 .. 15.0",
+        "note": "Representative wearable AgNW textile bus trace linear resistance before fatigue."
+      },
+      {
+        "parameter_id": "routing.graphene_yarn_resistance_per_m",
+        "subsystem": "routing",
+        "value": 11.0,
+        "unit": "ohm/m",
+        "source_type": "literature_range",
+        "uncertainty_range": "5.0 .. 30.0",
+        "note": "Representative graphene-infused conductive yarn resistance with higher wash stability."
+      },
+      {
+        "parameter_id": "routing.ankle_coupler_base_eff",
+        "subsystem": "routing",
+        "value": 0.96,
+        "unit": "ratio",
+        "source_type": "assumed",
+        "uncertainty_range": "0.88 .. 0.98",
+        "note": "Clean magnetic ankle/collar coupler contact transfer efficiency."
+      },
+      {
+        "parameter_id": "storage.supercap_capacitance_f",
+        "subsystem": "storage",
+        "value": 0.22,
+        "unit": "F",
+        "source_type": "assumed",
+        "uncertainty_range": "0.05 .. 1.0",
+        "note": "Low-profile midsole supercapacitor burst buffer (~2.39 J usable between 1.8 V and 5.0 V)."
+      },
+      {
+        "parameter_id": "storage.supercap_acceptance_eff",
+        "subsystem": "storage",
+        "value": 0.93,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.85 .. 0.97",
+        "note": "Pulse-charging acceptance efficiency into low-ESR supercapacitor buffer."
+      },
+      {
+        "parameter_id": "storage.microbattery_capacity_mwh",
+        "subsystem": "storage",
+        "value": 38.0,
+        "unit": "mWh",
+        "source_type": "assumed",
+        "uncertainty_range": "15.0 .. 80.0",
+        "note": "Nominal 10 mAh @ 3.8 V flexible solid-state micro-battery storage cell."
+      },
+      {
+        "parameter_id": "storage.microbattery_roundtrip_eff",
+        "subsystem": "storage",
+        "value": 0.8277,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.75 .. 0.90",
+        "note": "Product of solid-state charge (0.89) and discharge (0.93) efficiencies."
+      },
+      {
+        "parameter_id": "storage.pmu_quiescent_leakage_mw",
+        "subsystem": "storage",
+        "value": 0.012,
+        "unit": "mW",
+        "source_type": "assumed",
+        "uncertainty_range": "0.003 .. 0.030",
+        "note": "Combined ultra-low-power PMU quiescent current and buffer self-discharge."
+      },
+      {
+        "parameter_id": "storage.bypass_pass_eff",
+        "subsystem": "storage",
+        "value": 0.95,
+        "unit": "ratio",
+        "source_type": "assumed",
+        "uncertainty_range": "0.90 .. 0.98",
+        "note": "Direct bypass pass-FET / LDO efficiency feeding immediate on-shoe sensors."
+      },
+      {
+        "parameter_id": "offload.direct_base_coupling_eff",
+        "subsystem": "offload",
+        "value": 0.91,
+        "unit": "ratio",
+        "source_type": "assumed",
+        "uncertainty_range": "0.80 .. 0.96",
+        "note": "Clean dry direct-contact shoe-to-board pad transfer efficiency."
+      },
+      {
+        "parameter_id": "offload.inductive_base_coupling_eff",
+        "subsystem": "offload",
+        "value": 0.68,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.50 .. 0.78",
+        "note": "Sealed resonant inductive coil transfer efficiency across shoe-sole gap."
+      },
+      {
+        "parameter_id": "offload.dcdc_regulator_eff",
+        "subsystem": "offload",
+        "value": 0.89,
+        "unit": "ratio",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.80 .. 0.94",
+        "note": "Low-power buck/boost DC-DC regulated rail conversion efficiency."
+      },
+      {
+        "parameter_id": "pulse.wearable_buffer_capacitance_f",
+        "subsystem": "pulse_buffer",
+        "value": 0.005,
+        "unit": "F",
+        "source_type": "assumed",
+        "uncertainty_range": "0.0005 .. 0.050",
+        "note": "On-shoe bypass capacitor bank sized for cold start during athletic sessions."
+      },
+      {
+        "parameter_id": "pulse.wearable_buffer_esr_ohm",
+        "subsystem": "pulse_buffer",
+        "value": 2.5,
+        "unit": "ohm",
+        "source_type": "assumed",
+        "uncertainty_range": "0.1 .. 15.0",
+        "note": "Effective ESR of flexible/low-profile wearable bypass capacitor + trace."
+      },
+      {
+        "parameter_id": "pulse.wearable_max_discharge_current_ma",
+        "subsystem": "pulse_buffer",
+        "value": 25.0,
+        "unit": "mA",
+        "source_type": "assumed",
+        "uncertainty_range": "5.0 .. 50.0",
+        "note": "Maximum safe instantaneous discharge current limit on wearable PMIC rail."
+      },
+      {
+        "parameter_id": "pulse.board_buffer_capacitance_f",
+        "subsystem": "pulse_buffer",
+        "value": 0.05,
+        "unit": "F",
+        "source_type": "assumed",
+        "uncertainty_range": "0.010 .. 0.500",
+        "note": "Ground transfer board intake supercapacitor buffer."
+      },
+      {
+        "parameter_id": "pulse.board_buffer_esr_ohm",
+        "subsystem": "pulse_buffer",
+        "value": 0.6,
+        "unit": "ohm",
+        "source_type": "assumed",
+        "uncertainty_range": "0.05 .. 2.0",
+        "note": "Low-ESR supercapacitor on stationary ground transfer board."
+      },
+      {
+        "parameter_id": "pulse.ble_burst_power_mw",
+        "subsystem": "load_model",
+        "value": 15.0,
+        "unit": "mW",
+        "source_type": "literature_range",
+        "uncertainty_range": "9.0 .. 25.0",
+        "note": "Illustrative BLE TX/RX advertising burst draw (~4 ms @ 1 Hz = 0.06 mJ/burst)."
+      },
+      {
+        "parameter_id": "pulse.ble_idle_power_mw",
+        "subsystem": "load_model",
+        "value": 0.003,
+        "unit": "mW",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.001 .. 0.010",
+        "note": "Representative BLE RTC deep-sleep retention power between 1 Hz advertising bursts."
+      },
+      {
+        "parameter_id": "scheduler.imu_task_energy_j",
+        "subsystem": "scheduler",
+        "value": 2.7e-05,
+        "unit": "J",
+        "source_type": "literature_range",
+        "uncertainty_range": "1.5e-5 .. 5.0e-5",
+        "note": "Periodic 4.5 mW * 6 ms wearable IMU capture energy per task arrival."
+      },
+      {
+        "parameter_id": "scheduler.local_inference_energy_j",
+        "subsystem": "scheduler",
+        "value": 0.00018,
+        "unit": "J",
+        "source_type": "assumed",
+        "uncertainty_range": "0.8e-4 .. 4.0e-4",
+        "note": "Illustrative MCU step/cut feature extraction burst energy (12 mW * 15 ms)."
+      },
+      {
+        "parameter_id": "scheduler.task_dispatch_overhead_j",
+        "subsystem": "scheduler",
+        "value": 4e-06,
+        "unit": "J",
+        "source_type": "assumed",
+        "uncertainty_range": "1.0e-6 .. 1.5e-5",
+        "note": "Assumed PMIC/clock wakeup overhead per non-preemptible task dispatch."
+      },
+      {
+        "parameter_id": "optimizer.ankle_coupler_mass_g",
+        "subsystem": "optimizer",
+        "value": 7.5,
+        "unit": "g",
+        "source_type": "assumed",
+        "uncertainty_range": "4.0 .. 14.0",
+        "note": "Magnetic collar coupler + strain-relief hardware mass required whenever suit zones are active."
+      },
+      {
+        "parameter_id": "optimizer.full_hybrid_storage_mass_g",
+        "subsystem": "optimizer",
+        "value": 22.0,
+        "unit": "g",
+        "source_type": "assumed",
+        "uncertainty_range": "14.0 .. 35.0",
+        "note": "0.22 F EDLC + solid-state micro-battery + PMIC board mass estimate."
+      },
+      {
+        "parameter_id": "optimizer.stiffness_thermal_comfort_proxy",
+        "subsystem": "optimizer",
+        "value": 1.8,
+        "unit": "proxy_weight",
+        "source_type": "assumed",
+        "uncertainty_range": "uncalibrated_proxy",
+        "note": "Modeled proxy weighting stiffness & thermal burden; NOT human-subjects comfort measurement."
+      },
+      {
+        "parameter_id": "durability.encap_wash_decay_per_cycle",
+        "subsystem": "durability",
+        "value": 0.0085,
+        "unit": "1/wash_cycle",
+        "source_type": "assumed",
+        "uncertainty_range": "0.003 .. 0.020",
+        "note": "Synthetic encapsulation wear coefficient prior to ISO 6330 wash durability testing."
+      },
+      {
+        "parameter_id": "durability.ankle_corrosion_ohm_per_sweat_hr",
+        "subsystem": "durability",
+        "value": 0.62,
+        "unit": "ohm/hr",
+        "source_type": "assumed",
+        "uncertainty_range": "0.15 .. 1.80",
+        "note": "Synthetic ionic sweat contact resistance drift rate prior to salt-spray corrosion bench test."
+      },
+      {
+        "parameter_id": "durability.piezo_impact_decay_per_100k",
+        "subsystem": "durability",
+        "value": 0.022,
+        "unit": "1/100k_impacts",
+        "source_type": "assumed",
+        "uncertainty_range": "0.008 .. 0.060",
+        "note": "Synthetic PVDF cyclic impact fade coefficient prior to mechanical fatigue testing."
+      },
+      {
+        "parameter_id": "durability.modular_coupler_replacement_cost_usd",
+        "subsystem": "durability",
+        "value": 12.0,
+        "unit": "USD",
+        "source_type": "assumed",
+        "uncertainty_range": "6.0 .. 25.0",
+        "note": "Illustrative replacement module BOM cost proxy for detachable ankle magnetic coupler."
+      },
+      {
+        "parameter_id": "runtime.scheduler_overhead_j",
+        "subsystem": "certified_runtime",
+        "value": 1e-06,
+        "unit": "J/admission",
+        "source_type": "assumed",
+        "uncertainty_range": "0.2e-6 .. 5.0e-6",
+        "note": "Synthetic per-admission PMIC/MCU scheduling & certificate check energy overhead (1 uJ)."
+      },
+      {
+        "parameter_id": "runtime.reserve_floor_j",
+        "subsystem": "certified_runtime",
+        "value": 0.0012,
+        "unit": "J",
+        "source_type": "assumed",
+        "uncertainty_range": "0.2e-3 .. 3.0e-3",
+        "note": "Modeled energy reserve floor above cutoff reserved for high-priority tasks and brownout prevention."
+      },
+      {
+        "parameter_id": "calibration.prior_teng_eff_span",
+        "subsystem": "calibration",
+        "value": "0.015 .. 0.120",
+        "unit": "fraction",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.015 .. 0.120",
+        "note": "Wide physical prior box for textile TENG conversion efficiency pending bench characterization."
+      },
+      {
+        "parameter_id": "calibration.prior_esr_span",
+        "subsystem": "calibration",
+        "value": "0.2 .. 20.0",
+        "unit": "ohm",
+        "source_type": "literature_range",
+        "uncertainty_range": "0.2 .. 20.0",
+        "note": "Prior box for wearable hybrid supercapacitor/trace ESR across aged dry-out and fresh states."
+      },
+      {
+        "parameter_id": "embedded_c17.fixed_point_energy_lsb",
+        "subsystem": "embedded_runtime",
+        "value": 1.0,
+        "unit": "nJ",
+        "source_type": "assumed",
+        "uncertainty_range": "exact u64/u128 fixed-point unit",
+        "note": "Portable C17 fixed-point energy resolution with demand ceil / supply floor rounding policy."
+      },
+      {
+        "parameter_id": "embedded_c17.mcu_hardware_benchmark",
+        "subsystem": "embedded_runtime",
+        "value": "UNAVAILABLE",
+        "unit": "ms / uJ",
+        "source_type": "assumed",
+        "uncertainty_range": "host arm64 mock only",
+        "note": "MCU wall-clock timing & sleep/active energy remain unmeasured pending physical target deployment."
+      }
+    ]
+  }
+}

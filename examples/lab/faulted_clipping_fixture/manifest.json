@@ -1,0 +1,39 @@
+{
+  "schema_version": "v5.lab_bundle.1.0",
+  "dataset_id": "v5_faulted_clipping_and_drift_fixture",
+  "data_classification": "synthetic_noisy",
+  "is_synthetic": true,
+  "instrument_id": "synthetic_fixture_generator_v5 (NOT_MEASURED_HARDWARE)",
+  "calibration_date_iso": "2026-12-23",
+  "calibration_certificate_id": "SYNTHETIC_NONE",
+  "operator": "kinetic_mesh.lab_integration.generate_example_lab_fixtures",
+  "sampling_rate_hz": 1000.0,
+  "clock_drift_tolerance_s": 0.0002,
+  "equipment_limits": {
+    "force_n": [
+      0.0,
+      4000.0
+    ],
+    "voltage_v": [
+      0.0,
+      30.0
+    ],
+    "temperature_c": [
+      -10.0,
+      65.0
+    ],
+    "humidity_rh": [
+      0.0,
+      1.0
+    ]
+  },
+  "raw_files": {
+    "force_displacement": "force_displacement.csv",
+    "harvested_vi": "harvested_vi.csv",
+    "rail_vi": "rail_vi.csv",
+    "environmental_exposure": "environmental_exposure.csv",
+    "storage_state": "storage_state.csv",
+    "task_outcomes": "task_outcomes.csv"
+  },
+  "notes": "Synthetic fixture generated with known GT params; never label as physical lab measurement."
+}

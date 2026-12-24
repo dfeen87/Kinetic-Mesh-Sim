@@ -1,0 +1,42 @@
+# First-order engineering failure/degradation profile: high sweat/humidity + modular cell fault
+# All parameters represent first-order modeling assumptions prior to bench calibration.
+name: sweat_degraded
+description: "High-humidity/sweat attenuation, aged encapsulation, and isolated TENG cell fault"
+duration_s: 900.0
+random_seed: 42
+
+kinematics:
+  stride_freq_hz: 3.10
+  arm_swing_intensity: 0.75
+  torso_rotation_intensity: 0.65
+  heel_impact_force_n: 1500.0
+  forefoot_push_force_n: 1420.0
+  lateral_cut_intensity: 0.35
+  jump_rate_hz: 0.05
+  impact_variance: 0.22
+
+garment_and_environment:
+  garment_fit_factor: 0.82
+  humidity_rh: 0.88
+  sweat_level: 0.85
+  encapsulation_protection: 0.30
+  wash_cycles: 45
+  flex_cycles: 180000
+
+subsystems:
+  teng_pair: fluoropolymer_nylon
+  piezo_material: pvdf_film
+  bus_material: silver_nanowire
+  bypass_to_sense: false
+
+faults:
+  disabled_teng_cells:
+    - zone: upper_arms
+      cell_index: 0
+      mode: short
+  cracked_buses: []
+  ankle_coupler_disconnected: false
+  ankle_coupler_corrosion_ohm: 18.0
+  board_dirt_level: 0.12
+  board_moisture_level: 0.28
+  alignment_error: 0.08

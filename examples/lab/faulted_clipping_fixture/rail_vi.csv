@@ -1,0 +1,8 @@
+record_id,split,timestamp_s,dt_s,rail,v_rail_v,i_rail_ma,energy_j,uncertainty_j,clipping_flag
+rv_0,calibration,0.5,1.0,wearable,3.3,37.0006,0.122102,0.004,false
+rv_1,calibration,2.5,1.0,wearable,3.3,37.6758,0.12433,0.004,false
+rv_2,calibration,4.5,1.0,wearable,3.3,38.1218,0.125802,0.004,false
+rv_3,calibration,6.5,1.0,wearable,3.3,30.9027,0.101979,0.004,false
+rv_4,calibration,8.5,1.0,wearable,3.3,27.9224,0.092144,0.004,false
+rv_5,validation,10.5,1.0,wearable,3.3,44.9785,0.148429,0.004,false
+rv_6,validation,12.5,1.0,wearable,3.3,28.2239,0.093139,0.004,false

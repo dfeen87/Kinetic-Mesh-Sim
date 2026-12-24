@@ -1,0 +1,22 @@
+section,metric,value
+meta,config_hash,36187f285b7f1e19
+meta,qualification_badge,SHORT_HORIZON_INITIAL_CHARGE_DRAINED
+selected_subset,zone_ids,"[""piezo:heel"", ""piezo:lateral_forefoot"", ""piezo:metatarsal_head""]"
+selected_subset,n_zones,3
+selected_subset,total_mass_g,42.5
+selected_subset,routing_topology,shoe_internal_only
+selected_subset,wearable_energy_j,0.008113
+selected_subset,wearable_avg_mw,0.1352
+selected_subset,useful_energy_j,0.023829
+selected_subset,stiffness_proxy,3.6
+selected_subset,thermal_proxy,1.5
+selected_subset,fault_state,NOMINAL_SHOE_ONLY
+optimization,status,FEASIBLE
+optimization,realizations_checked,96
+recommended_uncertainty_aware,zones,piezo:heel|piezo:lateral_forefoot|piezo:metatarsal_head|teng:inner_knee
+recommended_uncertainty_aware,mass_g,51.5
+recommended_uncertainty_aware,realizations_passed,96/96
+recommended_uncertainty_aware,sustainability_classification,SHORT_HORIZON_INITIAL_CHARGE_DRAINED
+differential_py,completed,84
+differential_c17,completed,84
+differential_c17,mean_admission_ns,1759.92

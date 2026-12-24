@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Kinetic-Mesh-Sim V5 Laboratory Integration Bundle",
+  "schema_version": "v5.lab_bundle.1.0",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "provenance_rules": {
+    "allowed_classifications": ["synthetic_exact", "synthetic_noisy", "literature_derived", "measured_lab"],
+    "forbidden_combination": "is_synthetic=true cannot declare data_classification='measured_lab'",
+    "immutability": "Raw CSV files remain untouched; derived records preserve SHA-256 hashes of every raw file."
+  },
+  "required_manifest_fields": [
+    "schema_version",
+    "dataset_id",
+    "data_classification",
+    "is_synthetic",
+    "instrument_id",
+    "calibration_date_iso",
+    "calibration_certificate_id",
+    "sampling_rate_hz",
+    "clock_drift_tolerance_s",
+    "equipment_limits",
+    "raw_files"
+  ],
+  "tables": {
+    "force_displacement": {
+      "units": {"force_n": "N", "displacement_m": "m", "timestamp_s": "s", "duration_s": "s"},
+      "columns": ["record_id", "split", "timestamp_s", "duration_s", "zone_id", "force_n", "displacement_m", "uncertainty_n", "uncertainty_m", "clipping_flag"]
+    },
+    "harvested_vi": {
+      "units": {"v_open_v": "V", "v_load_v": "V", "i_load_ma": "mA", "energy_j": "J", "dt_s": "s"},
+      "columns": ["record_id", "split", "timestamp_s", "dt_s", "channel", "v_open_v", "v_load_v", "i_load_ma", "energy_j", "uncertainty_j", "clipping_flag"]
+    },
+    "rail_vi": {
+      "units": {"v_rail_v": "V", "i_rail_ma": "mA", "energy_j": "J", "dt_s": "s"},
+      "columns": ["record_id", "split", "timestamp_s", "dt_s", "rail", "v_rail_v", "i_rail_ma", "energy_j", "uncertainty_j", "clipping_flag"]
+    },
+    "environmental_exposure": {
+      "units": {"temperature_c": "degC", "humidity_rh": "fraction[0..1]", "sweat_level": "fraction[0..1]", "sweat_hours": "hr"},
+      "columns": ["record_id", "split", "timestamp_s", "temperature_c", "humidity_rh", "sweat_level", "wash_cycles", "flex_cycles", "impact_cycles", "sweat_hours", "observed_encap_retention", "uncertainty_retention"]
+    },
+    "storage_state": {
+      "units": {"capacitance_f": "F", "v_oc_v": "V", "v_term_v": "V", "load_current_ma": "mA", "load_power_mw": "mW", "burst_duration_s": "s"},
+      "columns": ["record_id", "split", "timestamp_s", "capacitance_f", "v_oc_v", "v_term_v", "load_current_ma", "load_power_mw", "burst_duration_s", "reg_efficiency", "observed_burst_success", "uncertainty_v", "uncertainty_eff", "clipping_flag"]
+    },
+    "task_outcomes": {
+      "units": {"arrival_s": "s", "deadline_s": "s", "observed_energy_j": "J", "observed_v_min_v": "V"},
+      "columns": ["job_id", "task_id", "category", "arrival_s", "deadline_s", "observed_decision", "observed_completed", "observed_energy_j", "observed_v_min_v"]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+policy,tasks_arrived,tasks_completed,deadlines_met,tasks_shed,tasks_interrupted,brownout_count,useful_energy_mj,priority_weighted_useful_work_mj,wasted_interrupted_mj
+fixed_periodic,510,137,137,0,373,373,7.902,16.3143,0.0
+v3_energy_aware,510,291,291,219,0,0,10.062,32.2299,0.0
+v4_certified,510,227,227,283,0,0,7.218,24.2601,0.0
