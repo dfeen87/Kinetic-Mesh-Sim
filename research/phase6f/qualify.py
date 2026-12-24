@@ -33,6 +33,8 @@ PHASE6A_FILES = (
     "tests/test_aerospace_phase6a.py",
 )
 SCHEMA = "kinetic-mesh.phase6f.qualification.1"
+ORIGINAL_6F = "71f91011aef59f6f2d251bef33d6d6239755bfc2"
+HARDENED_PATHS = {"src/kinetic_mesh/plugins/aerospace_scenarios.py"}
 
 
 def canonical(value) -> bytes:
@@ -108,15 +110,30 @@ def verify_history() -> dict:
         historical.append({"phase":phase,"commit":commit,"verified_entries":len(declared),
                            "manifest_present":manifest_path is not None})
 
+    # Verify deliberate 6F hardening against the old 6F immutable commit
+    # and the newest current manifest, rather than changing previous manifests.
+    current_manifest=json.loads(current_blob("research/phase6f/manifest.json"))
+    hardening_paths=[]
     for path,record in latest.items():
-        require_equal(sha(current_blob(path)),record["digest"],f"latest source {path}")
+        if path in HARDENED_PATHS:
+            require_equal(sha(git_blob(ORIGINAL_6F,path)),record["digest"],
+                          f"original 6F superseded source {path}")
+            replacement=current_manifest["sha256"][path]
+            require_equal(sha(current_blob(path)),replacement,f"current hardened source {path}")
+            if replacement==record["digest"]:
+                raise RuntimeError("Expected hardening replacement not present")
+            hardening_paths.append({"path":path,"historical_phase":record["phase"],
+                                    "checkpoint":ORIGINAL_6F,"replacement":"6F-hardening"})
+        else:
+            require_equal(sha(current_blob(path)),record["digest"],f"latest source {path}")
 
     return {"baseline_commit":BASELINE,"baseline_manifest":base_counts,
             "historical_phases":historical,
             "historical_entries_verified":sum(x["verified_entries"] for x in historical),
             "latest_unique_entries_verified":len(latest),
             "historical_manifest_files_unchanged":4,
-            "superseded_paths":superseded}
+            "superseded_paths":superseded,
+            "hardening_superseded_paths":hardening_paths}
 
 
 def replay() -> dict:

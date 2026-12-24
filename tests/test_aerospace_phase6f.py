@@ -38,6 +38,10 @@ def test_latest_additive_manifest_correspondence():
         m=json.loads((ROOT/f"research/phase{phase}/manifest.json").read_text())
         latest.update(m["sha256"])
     assert len(latest)==18
+    updated="src/kinetic_mesh/plugins/aerospace_scenarios.py"
+    current=json.loads((ROOT/"research/phase6f/manifest.json").read_text())["sha256"]
+    assert current[updated]!=latest[updated]
+    latest[updated]=current[updated]
     for p,digest in latest.items():
         assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==digest
 
@@ -48,6 +52,8 @@ def test_report_traceability_and_nonauthority():
     assert r["history"]["historical_entries_verified"]==26
     assert r["history"]["latest_unique_entries_verified"]==24
     assert len(r["history"]["superseded_paths"])==2
+    assert [x["path"] for x in r["history"]["hardening_superseded_paths"]] == [
+        "src/kinetic_mesh/plugins/aerospace_scenarios.py"]
     assert r["replay"]["phase6d"]["totals"]["evaluated"]==3072
     assert r["replay"]["phase6d"]["oracle_mismatches"]==0
     assert r["replay"]["phase6d"]["state_or_semantic_changes"]==0

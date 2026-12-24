@@ -158,7 +158,9 @@ does not run a server, makes no network requests, and will not overwrite an
 existing output. An archived example is in
 [`research/phase6f/studio_report.html`](research/phase6f/studio_report.html).
 See [Phase 6F qualification](docs/PHASE6F_AEROSPACE_QUALIFICATION.md) for
-reproduction, limitations, traceability, and the original-core test disposition.
+reproduction, limitations, traceability, and the original-core test disposition. The subsequent
+[release hardening audit](docs/PHASE6F_HARDENING.md) closes the observed
+manifest-coverage, report-consistency and nested-fixture alias gaps.
 
 ---
 

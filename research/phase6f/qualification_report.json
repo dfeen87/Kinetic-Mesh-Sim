@@ -6,6 +6,14 @@
       "outputs": 4,
       "source_inputs": 64
     },
+    "hardening_superseded_paths": [
+      {
+        "checkpoint": "71f91011aef59f6f2d251bef33d6d6239755bfc2",
+        "historical_phase": "6B",
+        "path": "src/kinetic_mesh/plugins/aerospace_scenarios.py",
+        "replacement": "6F-hardening"
+      }
+    ],
     "historical_entries_verified": 26,
     "historical_manifest_files_unchanged": 4,
     "historical_phases": [
@@ -208,7 +216,7 @@
       "timing_reexecuted_in_6f": false
     }
   },
-  "report_sha256": "f8ab08a63391da4359ad4dbb5c530db3639e18b0e9589aa543d9d64fcd16d3f8",
+  "report_sha256": "a2a9e43c3ecc252a7b16e4bc142e81f2f6b6b05f15f3bf5831512b60e48c4f14",
   "schema": "kinetic-mesh.phase6f.qualification.1",
   "scope": "OFFLINE_SYNTHETIC_NONCRITICAL_CIVILIAN_WEARABLE_RESEARCH"
 }

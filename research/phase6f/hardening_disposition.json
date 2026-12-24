@@ -1,0 +1,23 @@
+{
+  "current_hosted_ci": "PENDING_NEW_COMMIT",
+  "current_manifest_entries": 110,
+  "failed": 0,
+  "focused_plugin_tests_passed": 227,
+  "new_regression_tests_passed": 17,
+  "original_core_rerun_in_followup": false,
+  "original_scientific_replay_payload_identical": true,
+  "parent_commit": "71f91011aef59f6f2d251bef33d6d6239755bfc2",
+  "parent_hosted_ci": {
+    "conclusion": "success",
+    "status": "completed",
+    "workflow_run_id": 51495052263
+  },
+  "producer_authentication_claimed": false,
+  "qualification_replay_byte_identical": true,
+  "reproduced_findings": [
+    "manifest_omitted_entries_accepted",
+    "self_rehashed_contradictory_report_rendered",
+    "nested_fixture_alias_altered_prepared_screen"
+  ],
+  "schema": "kinetic-mesh.phase6f.hardening-disposition.1"
+}

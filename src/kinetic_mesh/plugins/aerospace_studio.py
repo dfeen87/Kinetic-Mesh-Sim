@@ -106,6 +106,32 @@ def render_html(raw: bytes) -> str:
             sum(_count(v) for v in d["advisory_dispositions"].values())!=count or
             sum(_count(v) for v in d["core_decisions"].values())!=count):
             raise StudioReportError("Inconsistent disposition counts")
+        # A self-consistent SHA-256 does not authenticate content. Still refuse
+        # internally contradictory claims of replay verification.
+        if (_count(c["eligibility_mismatches"]) != 0
+                or _count(d["oracle_mismatches"]) != 0
+                or _count(d["state_or_semantic_changes"]) != 0
+                or e["current_full_reference_prepared_byte_identical"] is not True
+                or e["timing_reexecuted_in_6f"] is not False):
+            raise StudioReportError("Replay status contradicts qualification findings")
+        if (grid_rows == 0 or count == 0
+                or _count(c["oracle_expected_allow"]) != _count(c["observed_recommendations"]["RECOMMEND_ALLOW"])
+                or _count(d["advisory_dispositions"]["RECOMMEND_ALLOW"]) != positives
+                or _count(d["core_decisions"]["ALLOW"]) != core
+                or _count(d["hidden_bias_positive_core_veto"]) > veto
+                or _count(e["recorded_pairs"]) == 0):
+            raise StudioReportError("Replay denominators or positive counts contradict")
+        phases_data = hist["historical_phases"]
+        if (type(phases_data) is not list or [p["phase"] for p in phases_data] != ["6A","6B","6C","6D","6E"]
+                or sum(_count(p["verified_entries"]) for p in phases_data) != _count(hist["historical_entries_verified"])
+                or _count(hist["latest_unique_entries_verified"]) > _count(hist["historical_entries_verified"])):
+            raise StudioReportError("Inconsistent historical phase ledger")
+        zero_control = b["zero_charge_zero_harvest_control"]
+        if (_number(zero_control["initial_buffer_soc"]) != 0
+                or _count(zero_control["fixed_completed"]) != 0
+                or _count(zero_control["adaptive_completed"]) != 0
+                or _count(zero_control["arrived"]) == 0):
+            raise StudioReportError("Zero-energy control contradicts the reported boundary")
         # Actual archival timing values, not present-time measured performance.
         t_ref=_number(e["recorded_host_median_reference_ns"])/1e9
         t_opt=_number(e["recorded_host_median_prepared_ns"])/1e9

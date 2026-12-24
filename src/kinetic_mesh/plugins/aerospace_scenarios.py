@@ -7,7 +7,7 @@ No task is executed and no admission decision is produced.
 from __future__ import annotations
 
 import argparse
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 from types import MappingProxyType
@@ -172,7 +172,11 @@ def generate_scenario(scenario_id: str, *, seed: int = 42,
         raise ValueError("Unsupported synthetic profile")
     seed = _bounded_int("seed", seed, 0, MAX_SEED)
     horizon_ms = _bounded_int("horizon_ms", horizon_ms, 1, MAX_HORIZON_MS)
-    profile = PROFILES[scenario_id]
+    # Own nested value objects as well as the top-level frozen container.
+    # Returned fixtures must not share mutable-by-introspection dataclass
+    # identities with the template registry or another prepared context.
+    profile = replace(PROFILES[scenario_id])
+    tasks = tuple(replace(task) for task in TASKS)
     intervals = []
     for index, start in enumerate(range(0, horizon_ms, SLOT_MS)):
         power = (_block_power_uw(seed, index // BLOCK_SLOTS)
@@ -181,7 +185,7 @@ def generate_scenario(scenario_id: str, *, seed: int = 42,
         intervals.append(Interval(start, min(start + SLOT_MS, horizon_ms), power))
 
     raw = []
-    for task in TASKS:
+    for task in tasks:
         # Model every release strictly before the observation horizon. The core
         # only admits arrivals with a complete deadline window; preserve both
         # populations explicitly, without classifying truncated as failed.
@@ -195,7 +199,7 @@ def generate_scenario(scenario_id: str, *, seed: int = 42,
     )
     return Scenario(SCHEMA, PLUGIN_ID, SCOPE, SOURCE, "NONE",
                     "SIMULATED_INPUT_FIXTURE_ONLY", profile, seed, horizon_ms,
-                    tuple(intervals), TASKS, arrivals)
+                    tuple(intervals), tasks, arrivals)
 
 
 def core_inputs(scenario: Scenario) -> tuple[
