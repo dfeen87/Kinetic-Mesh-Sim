@@ -1,11 +1,11 @@
 # Kinetic-Mesh-Sim
 
-- **Philippians 4:13** — *"I can do all things through Christ who strengthens me."*
-
 **V5 Digital Twin, Portable C17 Certified Runtime, Laboratory Integration & Interactive Design Studio for a 5-Layer Distributed Human-Motion Energy System**
 
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
+
+**Philippians 4:13** — *"I can do all things through Christ who strengthens me."* - **Philippians 4:13** 
 
 > **Source Paper Citation:**
 > Don Michael Feeney, Jr. ([ORCID: 0009-0003-1350-4160](https://orcid.org/0009-0003-1350-4160), GitHub: [`dfeen87`](https://github.com/dfeen87)),
