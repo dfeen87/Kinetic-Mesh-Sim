@@ -1,0 +1,44 @@
+{
+  "baseline_commit": "ac5527ed22f319938d3dcfbedf3b33547d4ffe47",
+  "baseline_comparison_command": "PYTHONPATH=src python -m kinetic_mesh.cli --config configs/<profile>.yaml --duration 2 --offload-duration 2 --json",
+  "comparison_rows": [
+    {
+      "after_sha256": "d2dc424b4a1af5d350950ff4ab82b2185f99a7efaeccff4941ed6ef59d9ddf9b",
+      "before_sha256": "d2dc424b4a1af5d350950ff4ab82b2185f99a7efaeccff4941ed6ef59d9ddf9b",
+      "byte_identical": true,
+      "duration_s": 2.0,
+      "offload_duration_s": 2.0,
+      "profile": "walking"
+    },
+    {
+      "after_sha256": "21cc01e10514eff17a136743e4fe58edbb3358572b02f1f4e30c33623a619a28",
+      "before_sha256": "21cc01e10514eff17a136743e4fe58edbb3358572b02f1f4e30c33623a619a28",
+      "byte_identical": true,
+      "duration_s": 2.0,
+      "offload_duration_s": 2.0,
+      "profile": "sprinting"
+    },
+    {
+      "after_sha256": "e7d9730e8fc2b7caaa4e3bd3f95941b2dea3fd7d8166762ab1aabde6b24a9105",
+      "before_sha256": "e7d9730e8fc2b7caaa4e3bd3f95941b2dea3fd7d8166762ab1aabde6b24a9105",
+      "byte_identical": true,
+      "duration_s": 2.0,
+      "offload_duration_s": 2.0,
+      "profile": "basketball_cut"
+    },
+    {
+      "after_sha256": "16513cd30b5cd5245e4456e66cd35314fe8624336b88dce229de94a3aa9c795e",
+      "before_sha256": "16513cd30b5cd5245e4456e66cd35314fe8624336b88dce229de94a3aa9c795e",
+      "byte_identical": true,
+      "duration_s": 2.0,
+      "offload_duration_s": 2.0,
+      "profile": "sweat_degraded"
+    }
+  ],
+  "focused_tests_failed": 0,
+  "focused_tests_passed": 31,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "schema": "kinetic-mesh.phase6a.baseline-isolation.1",
+  "scope": "Additive Python sidecar on local Linux; not full CI or full-duration baseline requalification; no hardware qualification",
+  "test_command": "PYTHONPATH=src python -m pytest -q tests/test_aerospace_phase6a.py"
+}

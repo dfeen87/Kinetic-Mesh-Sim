@@ -1,0 +1,23 @@
+{
+  "authority": "NONE",
+  "baseline": {
+    "artifact_sha256": "4b1034b29eafef79d6f7b3696dc4227846360d7fbf028df1670436139edf65ed",
+    "initial_buffer_soc": 0.5,
+    "mass_g": 26.5,
+    "observation_horizon_s": 20.0,
+    "realizations_evaluated": 96,
+    "realizations_failed": 0,
+    "realizations_passed": 96,
+    "seed": 42,
+    "strict_harvest_status": "NO_FEASIBLE_DESIGN",
+    "study_version": "0.5.0",
+    "sustainability_classification": "SHORT_HORIZON_INITIAL_CHARGE_DRAINED",
+    "worst_sampled_average_mw": 0.13547206759794406
+  },
+  "contract_version": "1.0.0",
+  "evidence_classification": "SUPPLIED_SYNTHETIC_BASELINE",
+  "plugin_id": "kinetic-mesh-aerospace-assurance",
+  "qualification_status": "PENDING_QUALIFICATION",
+  "record_sha256": "f8d8eaa95ddc7e994a7c5e6b8f9cb743123caee616eddf159011d1951f9aab74",
+  "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry"
+}

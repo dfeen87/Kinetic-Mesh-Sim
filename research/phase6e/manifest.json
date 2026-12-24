@@ -1,0 +1,30 @@
+{
+  "commands": [
+    "PYTHONPATH=src python -m pytest -q tests/test_aerospace_phase6a.py tests/test_aerospace_phase6b.py tests/test_aerospace_phase6c.py tests/test_aerospace_phase6d.py tests/test_aerospace_phase6e.py",
+    "PYTHONPATH=src python research/phase6e/benchmark.py --repetitions 3"
+  ],
+  "parent_commit": "f9d5eab8946045bcea181b84b40d966857105b9e",
+  "qualification": {
+    "all_whole_reports_byte_identical": true,
+    "archived_phase6d_summary_identical": true,
+    "focused_tests_failed": 0,
+    "full_suite_rerun": false,
+    "phase6a_tests_passed": 31,
+    "phase6b_tests_passed": 62,
+    "phase6c_tests_passed": 37,
+    "phase6d_tests_passed": 42,
+    "phase6e_tests_passed": 18,
+    "rows_per_campaign": 3072,
+    "whole_campaign_pairs": 3
+  },
+  "schema": "kinetic-mesh.phase6e.manifest.1",
+  "scope": "Local host observation; timings are variable and not deterministic evidence targets.",
+  "sha256": {
+    "docs/PHASE6E_AEROSPACE_PERFORMANCE.md": "b906ba491d87a55fd3fdd043035aa694896d197d8dcbbc8897f78c6b2fb54f41",
+    "research/phase6e/benchmark.py": "1c4b4145890aa98c3e0afab9aba5e0cb251fd95fc7872195d54a61825898caf9",
+    "research/phase6e/host_performance_observation.json": "b05a415d70df86b204359ad057b97e47a277d0eb783790333bb99110489be7c5",
+    "src/kinetic_mesh/plugins/aerospace_fault_lab.py": "623165875a9374e604f098b823978a2078bc08a5cc1cb667ba381643400d3b54",
+    "src/kinetic_mesh/plugins/aerospace_governance.py": "8e2dfd064f9bde9ac79a1bd52cd4dae12cd15242ae8610d79df2b46bc547796d",
+    "tests/test_aerospace_phase6e.py": "0da47fc6a42446be74b0f39dda0b66d7d869ec5c1de24b299a2aa4b9b7db5cbb"
+  }
+}

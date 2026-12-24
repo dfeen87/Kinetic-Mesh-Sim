@@ -1,0 +1,111 @@
+{
+  "entire_report_sha256": "a35905b231b72fd93edd435baf50d39a88e86c1600a75e38b790ab1b675f8a7e",
+  "median_prepared_ns": 1070609384,
+  "median_ratio_reference_over_prepared": 12.089174084803277,
+  "median_reference_ns": 12942783220,
+  "note": "Timings vary across runs/hosts; no performance threshold or deployment guarantee. All comparisons retain original core certifier calls.",
+  "paired_runs": [
+    {
+      "archived_phase6d_summary_identical": true,
+      "entire_report_byte_identical": true,
+      "order": [
+        "reference",
+        "prepared"
+      ],
+      "pair": 1,
+      "prepared_ns": 1070609384,
+      "reference_ns": 12539999448,
+      "rows": 3072,
+      "rows_sha256": "812105b1168263d6c83638bfca548633ce3c58ad03e67f5f7ac6aa0f56c20679"
+    },
+    {
+      "archived_phase6d_summary_identical": true,
+      "entire_report_byte_identical": true,
+      "order": [
+        "prepared",
+        "reference"
+      ],
+      "pair": 2,
+      "prepared_ns": 1023335306,
+      "reference_ns": 12942783220,
+      "rows": 3072,
+      "rows_sha256": "812105b1168263d6c83638bfca548633ce3c58ad03e67f5f7ac6aa0f56c20679"
+    },
+    {
+      "archived_phase6d_summary_identical": true,
+      "entire_report_byte_identical": true,
+      "order": [
+        "reference",
+        "prepared"
+      ],
+      "pair": 3,
+      "prepared_ns": 1131529760,
+      "reference_ns": 13567742415,
+      "rows": 3072,
+      "rows_sha256": "812105b1168263d6c83638bfca548633ce3c58ad03e67f5f7ac6aa0f56c20679"
+    }
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "profile_subset": {
+    "prepared": {
+      "profile_functions": [
+        {
+          "calls": 1,
+          "cumulative_s": 0.0032379910000000004,
+          "function": "aerospace_governance.py:_validated_scenario",
+          "primitive_calls": 1,
+          "self_s": 4.046e-06
+        },
+        {
+          "calls": 5,
+          "cumulative_s": 0.006703094000000001,
+          "function": "aerospace_scenarios.py:canonical_json",
+          "primitive_calls": 5,
+          "self_s": 3.3984000000000005e-05
+        },
+        {
+          "calls": 384,
+          "cumulative_s": 0.051759259,
+          "function": "certified_runtime.py:certify_admission",
+          "primitive_calls": 384,
+          "self_s": 0.0021924600000000002
+        }
+      ],
+      "profile_total_calls": 257712,
+      "rows": 192,
+      "rows_sha256": "de6bd0ea17ea53031d41bff43c08ef18c4313e1402c6d8db0e840879ea6975cc"
+    },
+    "reference": {
+      "profile_functions": [
+        {
+          "calls": 384,
+          "cumulative_s": 1.374871712,
+          "function": "aerospace_governance.py:_validated_scenario",
+          "primitive_calls": 384,
+          "self_s": 0.002444487
+        },
+        {
+          "calls": 1154,
+          "cumulative_s": 1.77985323,
+          "function": "aerospace_scenarios.py:canonical_json",
+          "primitive_calls": 1154,
+          "self_s": 0.009056867000000001
+        },
+        {
+          "calls": 384,
+          "cumulative_s": 0.08136124,
+          "function": "certified_runtime.py:certify_admission",
+          "primitive_calls": 384,
+          "self_s": 0.005284928
+        }
+      ],
+      "profile_total_calls": 6316455,
+      "rows": 192,
+      "rows_sha256": "de6bd0ea17ea53031d41bff43c08ef18c4313e1402c6d8db0e840879ea6975cc"
+    }
+  },
+  "python": "3.12.16",
+  "schema": "kinetic-mesh.phase6e.host-performance-observation.1",
+  "scope": "LOCAL_HOST_ONLY_SYNTHETIC_RESEARCH_NO_MCU_GPU_OR_HARDWARE_CLAIM",
+  "timing_clock": "perf_counter_ns; gc.collect before each whole-campaign run"
+}

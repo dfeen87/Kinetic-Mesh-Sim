@@ -5,6 +5,8 @@
 [![License: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](pyproject.toml)
 
+**Philippians 4:13** — *"I can do all things through Christ who strengthens me."* - **Philippians 4:13** 
+
 > **Source Paper Citation:**
 > Don Michael Feeney, Jr. ([ORCID: 0009-0003-1350-4160](https://orcid.org/0009-0003-1350-4160), GitHub: [`dfeen87`](https://github.com/dfeen87)),
 > **"A Concept for Nike: A Distributed Human-Motion Energy System,"** June 30, 2026.
@@ -127,6 +129,38 @@ Run from a source checkout using an editable install (`python -m pip install -e 
 1. **Portable C17 Certified Runtime ([embedded/c17/](embedded/c17/Makefile), [embedded_bridge.py](src/kinetic_mesh/embedded_bridge.py)):** Implements [`schemas/embedded_contract.v5.json`](schemas/embedded_contract.v5.json) in checked `uint64_t`/`__uint128_t` integer units (`nJ`, `uV`, `uA`, `mOhm`, `uF`, `us`), HAL abstraction ([km_hal.h](embedded/c17/include/km_hal.h) + host mock), host-mock journal recovery and host-only admission benchmarks. The differential replay compares native admission against Python V4.1 while using the shared Python circuit executor; it does not qualify full native dispatch or physical hardware. See [the Phase 5.1 qualification checkpoint](docs/V5_1_QUALIFICATION.md).
 2. **Laboratory Integration & HIL Replay ([lab_integration.py](src/kinetic_mesh/lab_integration.py)):** Validates `v5.lab_bundle.1.0` bundles with immutable SHA-256 raw file digests (`synthetic_walking_fixture`, negative `faulted_clipping_fixture`), rejecting missing rows, duplicates, clock drift, sensor clipping, NaNs, alignment gaps, and contradictory provenance; links directly to calibration and dual-runtime HIL replay alongside 6 `PROPOSED_PROTOCOL_NOT_EXECUTED` bench templates.
 3. **Interactive Local Design Studio ([studio_server.py](src/kinetic_mesh/studio_server.py), [studio_ui.html](src/kinetic_mesh/studio_ui.html)):** Lightweight local HTTP + single-page HTML workbench routing all physics, waveforms, matched nominal-vs-uncertainty Pareto checks, durability curves, lab imports, and RFC 8259 JSON / CSV / Markdown exports through the shared engine without duplicating simulation logic.
+
+---
+
+## Optional Kinetic Mesh Aerospace Assurance — Phase 6A–6F research extension
+
+**Offline synthetic civilian noncritical wearable research only.** This opt-in
+companion leaves the original simulator, runtime authority and default
+Engineering Studio unchanged. It is inspired by AILEE's evidence/authority
+separation without coupling to AILEE or controlling any hardware. No aerospace
+certification, flight-control, life-support, clinical or device-performance claims.
+
+- Generate four matched synthetic supply fixtures and three local, noncritical task templates.
+- Inspect evidence-aware advisory recommendations (every record has `authority=NONE`).
+- Reproduce the 3,072 independent reset-snapshot compound-failure comparison.
+- View the archived host optimization and final historical manifest reconciliation.
+
+```bash
+python -m kinetic_mesh.plugins.aerospace_assurance --describe
+python -m kinetic_mesh.plugins.aerospace_scenarios --scenario intermittent_wearable
+python -m kinetic_mesh.plugins.aerospace_governance --demo
+python -m kinetic_mesh.plugins.aerospace_fault_lab --summary
+python -m kinetic_mesh.plugins.aerospace_studio --report research/phase6f/qualification_report.json --output aerospace-report.html
+```
+
+Open the generated HTML locally in a browser. The static report is read-only,
+does not run a server, makes no network requests, and will not overwrite an
+existing output. An archived example is in
+[`research/phase6f/studio_report.html`](research/phase6f/studio_report.html).
+See [Phase 6F qualification](docs/PHASE6F_AEROSPACE_QUALIFICATION.md) for
+reproduction, limitations, traceability, and the original-core test disposition. The subsequent
+[release hardening audit](docs/PHASE6F_HARDENING.md) closes the observed
+manifest-coverage, report-consistency and nested-fixture alias gaps.
 
 ---
 
