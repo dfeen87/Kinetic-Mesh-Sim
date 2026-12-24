@@ -1,0 +1,165 @@
+{
+  "authority": "NONE",
+  "buffer": {
+    "capacitance_f": 0.005,
+    "esr_ohm": 2.5,
+    "leakage_power_mw": 0.005,
+    "max_discharge_current_ma": 25.0,
+    "regulator_efficiency": 0.88,
+    "v_max_v": 5.0,
+    "v_min_cutoff_v": 1.8
+  },
+  "horizon_ms": 20000,
+  "initial_buffer_soc": 0.25,
+  "note": "Fixture validation and unchanged-core integration only; no aerospace or governance qualification.",
+  "precharged_already_awake": false,
+  "scenarios": [
+    {
+      "existing_core_integration_smoke": {
+        "energy_aware": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": -3.2959746043559335e-16,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.0027960000000000033
+        },
+        "fixed_periodic": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": -3.2959746043559335e-16,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.0027960000000000033
+        }
+      },
+      "input_budget": {
+        "complete_deadline_window_jobs": 55,
+        "released_jobs": 55,
+        "slot_ms": 250,
+        "sum_active_requested_energy_excludes_overhead": true,
+        "sum_active_requested_energy_nj": 830000,
+        "supplied_harvest_energy_nj": 2796000,
+        "window_truncated_jobs": 0
+      },
+      "interval_rows": 80,
+      "profile": "steady_wearable",
+      "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce"
+    },
+    {
+      "existing_core_integration_smoke": {
+        "energy_aware": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": -3.365363543395006e-16,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.002795999999999999
+        },
+        "fixed_periodic": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": -3.365363543395006e-16,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.002795999999999999
+        }
+      },
+      "input_budget": {
+        "complete_deadline_window_jobs": 55,
+        "released_jobs": 55,
+        "slot_ms": 250,
+        "sum_active_requested_energy_excludes_overhead": true,
+        "sum_active_requested_energy_nj": 830000,
+        "supplied_harvest_energy_nj": 2796000,
+        "window_truncated_jobs": 0
+      },
+      "interval_rows": 80,
+      "profile": "intermittent_wearable",
+      "scenario_sha256": "e2fe6de7457abb32979c097b7c4129b9af59a0a5a6d549b13df7f1d9e3d5d6d1"
+    },
+    {
+      "existing_core_integration_smoke": {
+        "energy_aware": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": -1.5959455978986625e-16,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.0016757500000000034
+        },
+        "fixed_periodic": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": -1.5959455978986625e-16,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.0016757500000000034
+        }
+      },
+      "input_budget": {
+        "complete_deadline_window_jobs": 55,
+        "released_jobs": 55,
+        "slot_ms": 250,
+        "sum_active_requested_energy_excludes_overhead": true,
+        "sum_active_requested_energy_nj": 830000,
+        "supplied_harvest_energy_nj": 1675750,
+        "window_truncated_jobs": 0
+      },
+      "interval_rows": 80,
+      "profile": "attenuated_wearable",
+      "scenario_sha256": "fa1f8acc6e67891e79cb9e9d2ddfa003dec548f1cd4537c7a288600352853fc9"
+    },
+    {
+      "existing_core_integration_smoke": {
+        "energy_aware": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": 4.163336342344337e-17,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.0
+        },
+        "fixed_periodic": {
+          "arrived": 55,
+          "brownouts": 0,
+          "completed": 55,
+          "conservation_residual_j": 4.163336342344337e-17,
+          "interrupted": 0,
+          "shed": 0,
+          "total_harvested_j": 0.0
+        }
+      },
+      "input_budget": {
+        "complete_deadline_window_jobs": 55,
+        "released_jobs": 55,
+        "slot_ms": 250,
+        "sum_active_requested_energy_excludes_overhead": true,
+        "sum_active_requested_energy_nj": 830000,
+        "supplied_harvest_energy_nj": 0,
+        "window_truncated_jobs": 0
+      },
+      "interval_rows": 80,
+      "profile": "rest_zero_harvest",
+      "scenario_sha256": "21bac53a3301436a19c86352b400b2d9a08b1f5be17a9a328ee7e12492e1ebab"
+    }
+  ],
+  "schema": "kinetic-mesh.phase6b.synthetic-input-evidence.1",
+  "scope": "OFFLINE_SYNTHETIC_NONCRITICAL_WEARABLE_ONLY",
+  "seed": 42,
+  "zero_charge_zero_harvest_control": {
+    "adaptive_completed": 0,
+    "adaptive_conservation_residual_j": 0.0,
+    "arrived": 55,
+    "fixed_completed": 0,
+    "fixed_conservation_residual_j": 0.0,
+    "initial_buffer_soc": 0.0
+  }
+}
