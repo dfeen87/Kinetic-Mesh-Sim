@@ -21,7 +21,7 @@ from kinetic_mesh.models import DEFAULT_WEARABLE_BUFFER
 from kinetic_mesh.scheduler import _CircuitExecutor, _JobArrival
 from kinetic_mesh.plugins.aerospace_assurance import SCOPE
 from kinetic_mesh.plugins.aerospace_governance import (
-    assess, synthetic_evidence,
+    assess, synthetic_evidence, prepare_advisory,
 )
 from kinetic_mesh.plugins.aerospace_scenarios import PROFILES, core_inputs, generate_scenario
 
@@ -98,15 +98,15 @@ def _prefix_energy(scene, t_ms: int) -> int:
                for i in scene.intervals if i.start_ms < t_ms)
 
 
-def _fault_evidence(scene, *, t_ms, energy_nj, fault_names, hidden_bias):
+def _fault_evidence(evidence_factory, *, t_ms, energy_nj, fault_names, hidden_bias):
     # A hidden common-mode bias is an explicit synthetic counterexample:
     # both sources are wrong yet claim different roots; the oracle alone
     # knows the bias. No empirical fault probability is implied.
     center = energy_nj + (HIDDEN_COMMON_BIAS_NJ if hidden_bias else 0)
     lo, hi = max(0, center - REPORT_MARGIN_NJ), center + REPORT_MARGIN_NJ
     sample = t_ms - 251 if "STALE_SAMPLE" in fault_names else t_ms
-    first, second = synthetic_evidence(scene, observed_at_ms=sample,
-                                       lower_nj=lo, upper_nj=hi)
+    first, second = evidence_factory(observed_at_ms=sample,
+                                     lower_nj=lo, upper_nj=hi)
     if "SHARED_DECLARED_ROOT" in fault_names:
         second = replace(second, dependency_roots=first.dependency_roots)
     if "UNHEALTHY_SECOND" in fault_names:
@@ -120,7 +120,10 @@ def _fault_evidence(scene, *, t_ms, energy_nj, fault_names, hidden_bias):
 
 
 def run_campaign(*, seed: int = 42, profiles: Sequence[str] = tuple(PROFILES),
-                 fault_masks: Sequence[int] = tuple(range(2**len(FAULTS)))) -> dict:
+                 fault_masks: Sequence[int] = tuple(range(2**len(FAULTS))),
+                 use_prepared: bool = True) -> dict:
+    if type(use_prepared) is not bool:
+        raise ValueError("use_prepared must be boolean")
     if (type(profiles) not in (tuple,list) or not profiles
             or any(type(p) is not str or p not in PROFILES for p in profiles)
             or len(set(profiles)) != len(profiles)):
@@ -134,6 +137,14 @@ def run_campaign(*, seed: int = 42, profiles: Sequence[str] = tuple(PROFILES),
     for profile in profiles:
         scene = generate_scenario(profile, seed=seed, horizon_ms=20_000)
         _, specs = core_inputs(scene)
+        if use_prepared:
+            prepared = prepare_advisory(scene)
+            evidence_factory = prepared.synthetic_evidence
+            advisory_evaluator = prepared.assess
+        else:
+            # Reference path regenerates and validates on each invocation.
+            evidence_factory = lambda **kwargs: synthetic_evidence(scene, **kwargs)
+            advisory_evaluator = lambda **kwargs: assess(scene, **kwargs)
         # One representative complete-window arrival per task type after 500ms.
         jobs = [next(j for j in scene.arrivals
                      if j.task_id == spec.task_id and j.release_ms >= 500
@@ -148,7 +159,7 @@ def run_campaign(*, seed: int = 42, profiles: Sequence[str] = tuple(PROFILES),
             initial_nj = CAPACITY_NJ//2 if charge_regime == "PRECHARGED_SNAPSHOT" else 0
             energy_nj = min(CAPACITY_NJ, initial_nj+prefix)
             fault_names = tuple(f for index,f in enumerate(FAULTS) if mask & (1<<index))
-            evidence = _fault_evidence(scene,t_ms=t_ms,energy_nj=energy_nj,
+            evidence = _fault_evidence(evidence_factory,t_ms=t_ms,energy_nj=energy_nj,
                                        fault_names=fault_names,hidden_bias=hidden_bias)
 
             # Core-only reference, fresh isolated state; capture semantic
@@ -158,7 +169,7 @@ def run_campaign(*, seed: int = 42, profiles: Sequence[str] = tuple(PROFILES),
             core_before = _core_semantics(certify_admission(kernel,core_job))
             if _state_digest(kernel) != before_digest:
                 raise AssertionError("Core certification changed snapshot state")
-            advisory = assess(scene, job_id=job.job_id, evaluation_ms=t_ms, evidence=evidence)
+            advisory = advisory_evaluator(job_id=job.job_id, evaluation_ms=t_ms, evidence=evidence)
             core_after = _core_semantics(certify_admission(kernel,core_job))
             if _state_digest(kernel) != before_digest or core_after != core_before:
                 raise AssertionError("Semantic core decision/state changed in shadow comparison")
@@ -259,9 +270,10 @@ def main(argv: Sequence[str] | None=None) -> int:
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed",type=int,default=42)
     parser.add_argument("--summary",action="store_true",help="Omit detailed rows")
+    parser.add_argument("--reference",action="store_true",help="Revalidate static scenario per row (unoptimized reference)")
     args=parser.parse_args(argv)
     try:
-        report=run_campaign(seed=args.seed)
+        report=run_campaign(seed=args.seed,use_prepared=not args.reference)
         if args.summary:
             report.pop("rows")
         print(json.dumps(report,sort_keys=True,indent=2,allow_nan=False))

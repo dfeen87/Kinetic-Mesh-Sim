@@ -11,7 +11,7 @@ from dataclasses import asdict, dataclass, replace
 import hashlib
 import json
 import re
-from typing import Sequence
+from typing import Callable, Sequence
 
 from kinetic_mesh.plugins.aerospace_assurance import PLUGIN_ID, SCOPE
 from kinetic_mesh.plugins.aerospace_scenarios import Scenario, generate_scenario
@@ -157,6 +157,17 @@ def assess(
     execution. No behavior in this function is a physical safety guarantee.
     """
     scene = _validated_scenario(scenario)
+    return _assess_validated(
+        scene, hashlib.sha256(scene.canonical_json()).hexdigest(),
+        job_id=job_id, evaluation_ms=evaluation_ms, evidence=evidence,
+    )
+
+
+def _assess_validated(
+    scene: Scenario, scenario_hash: str, *, job_id: int, evaluation_ms: int,
+    evidence: Sequence[EnergyEvidence],
+) -> AdvisoryRecord:
+    """Private evaluator; only regenerated canonical contexts reach this path."""
     if not _strict_int(job_id, 0, len(scene.arrivals)-1):
         raise ValueError("Unknown job_id")
     if not _strict_int(evaluation_ms, 0, scene.horizon_ms):
@@ -165,7 +176,6 @@ def assess(
     task = next(t for t in scene.tasks if t.task_id == job.task_id)
     latest = job.absolute_deadline_ms - task.active_ms
     minimum = task.active_energy_nj + task.startup_nj + task.overhead_nj
-    scenario_hash = hashlib.sha256(scene.canonical_json()).hexdigest()
     observations, invalid, count = _validate_observations(
         evidence, scenario_hash, scene.horizon_ms)
 
@@ -223,13 +233,55 @@ def synthetic_evidence(scenario: Scenario, *, observed_at_ms: int,
                        lower_nj: int, upper_nj: int) -> tuple[EnergyEvidence, EnergyEvidence]:
     """Create explicitly synthetic declaration fixtures, not measure energy."""
     scene = _validated_scenario(scenario)
-    sha = hashlib.sha256(scene.canonical_json()).hexdigest()
+    return _synthetic_evidence_for_hash(
+        hashlib.sha256(scene.canonical_json()).hexdigest(),
+        observed_at_ms=observed_at_ms, lower_nj=lower_nj, upper_nj=upper_nj,
+    )
+
+
+def _synthetic_evidence_for_hash(
+    sha: str, *, observed_at_ms: int, lower_nj: int, upper_nj: int,
+) -> tuple[EnergyEvidence, EnergyEvidence]:
     return (
         EnergyEvidence(sha, SOURCES[0], ("declared_buffer_root",), observed_at_ms,
                        lower_nj, upper_nj, True),
         EnergyEvidence(sha, SOURCES[1], ("declared_ledger_root",), observed_at_ms,
                        lower_nj, upper_nj, True),
     )
+
+
+@dataclass(frozen=True, slots=True)
+class PreparedAdvisory:
+    """Bound pure callbacks; not an authority token or a result cache."""
+    assess: Callable[..., AdvisoryRecord]
+    synthetic_evidence: Callable[..., tuple[EnergyEvidence, EnergyEvidence]]
+
+
+def prepare_advisory(scenario: Scenario) -> PreparedAdvisory:
+    """Validate and regenerate once for multiple assessments of one fixture.
+
+    The closure owns a newly generated frozen canonical scenario, not the
+    caller's object. Only static scenario data/digest are retained. Every call
+    still validates job identity, time, observation binding, freshness, health,
+    dependency roots and uncertainty, and recomputes the recommendation.
+    No certificate, eligibility decision, or mutable runtime state is cached.
+    This is an optimization for trusted in-process research code, not a
+    security boundary against Python introspection or monkeypatching.
+    """
+    scene = _validated_scenario(scenario)
+    sha = hashlib.sha256(scene.canonical_json()).hexdigest()
+
+    def evaluate(*, job_id: int, evaluation_ms: int,
+                 evidence: Sequence[EnergyEvidence]) -> AdvisoryRecord:
+        return _assess_validated(scene, sha, job_id=job_id,
+                                 evaluation_ms=evaluation_ms, evidence=evidence)
+
+    def fixture(*, observed_at_ms: int, lower_nj: int,
+                upper_nj: int) -> tuple[EnergyEvidence, EnergyEvidence]:
+        return _synthetic_evidence_for_hash(sha, observed_at_ms=observed_at_ms,
+                                           lower_nj=lower_nj, upper_nj=upper_nj)
+
+    return PreparedAdvisory(evaluate, fixture)
 
 
 def demo() -> dict:
