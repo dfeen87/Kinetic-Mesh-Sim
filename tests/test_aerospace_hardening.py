@@ -76,8 +76,14 @@ def inventory_root(tmp_path):
     return tmp_path
 
 
-def test_valid_current_snapshot_exact_closed_inventory():
-    assert verify()["current_files_verified"]==110
+def test_valid_current_release_exact_closed_inventory():
+    # All historical entries and the explicit release overlay are checked.
+    # The original verifier remains unchanged at its pinned checkpoint.
+    release_verify=runpy.run_path(str(ROOT/"research/release_v060/verify_release.py"))["verify"]
+    result=release_verify(ROOT)
+    assert result["status"]=="MATCH"
+    assert result["historical_entries_reconciled"]==110
+    assert result["current_files_verified"]==116
 
 
 @pytest.mark.parametrize("mutation",["missing","extra","one_file"])

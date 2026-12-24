@@ -162,7 +162,7 @@ from kinetic_mesh.visualize import (
     plot_v4_identifiability_and_validation,
 )
 
-__version__ = "0.5.0"
+__version__ = "0.6.0"
 
 __all__ = [
     "ANATOMICAL_ZONES",
