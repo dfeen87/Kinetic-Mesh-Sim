@@ -1,0 +1,30 @@
+name: Research qualification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: qualification-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install project and test dependencies
+        run: python -m pip install -e .
+      - name: Strict native build
+        run: make -C embedded/c17 all
+      - name: Run regression suite
+        run: python -m pytest -q
+      - name: Host admission sanitizer smoke check
+        run: make -C embedded/c17 asan
