@@ -17,6 +17,8 @@
 
 **[Read the research manuscript (PAPER.pdf)](PAPER.pdf)** — *Distributed Human-Motion Energy Harvesting: Computational Modeling, Design Optimization, and Embedded Power Assurance for Wearable Systems*, Don Michael Feeney Jr.
 
+**Paper DOI:** [10.5281/zenodo.25587947](https://doi.org/10.5281/zenodo.25587947) (Zenodo).
+
 Kinetic-Mesh-Sim is a source-available research platform for investigating how distributed wearable harvesters, energy storage and embedded computation interact under time-varying inputs and constrained power. The package is **v0.6.0**, incorporating the optional Phase 6A–6F noncritical civilian wearable research extension. The original v0.5.0 computational archive and native ABI 5.1 remain frozen.
 
 | Research finding | Bounded evidence |

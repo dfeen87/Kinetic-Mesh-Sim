@@ -5,10 +5,10 @@
   "schema": "kinetic-mesh.release-overlay.1",
   "sha256": {
     ".github/workflows/qualification.yml": "f89ae05375eafd38cee91d4e6e73ad25c551473f427a10fc8823e6698ccec451",
-    "CITATION.cff": "8b47ae5a580abd8fbc6d04b8b1c4e24e1a8db09589249ab07aa1091f592a4e37",
+    "CITATION.cff": "92ea0dbd4e4549090cf2c39646d68c496c31af0634719334bfc447d4a984b114",
     "LICENSE": "d26449c6b3b8020f66435fe36e816a54725911b8fd01f7dfc7855a9e6a5121e2",
     "PAPER.pdf": "adcfca62b99ec454e7a01f8b32e8c0be38400cb52c609634989d46b1b97d5962",
-    "README.md": "ee863589208991391194c57c8514641e97cc440c18c85fb6cb739d9dc950e6f4",
+    "README.md": "a29a82b9cf317c2689c7229912234180fabf68a8aedbbf636f1742446f06da1c",
     "configs/basketball_cut.yaml": "154bdcf91880b94792703c465e078ee58b6576575809863cad746aebc30585ab",
     "configs/sprinting.yaml": "7ad957bd2267d3e75c5c92943b6d62d8ecadead5ef9e928c00f2b87535575ba1",
     "configs/sweat_degraded.yaml": "00a3a4fe04d57d00b3e46d4fe7a2f1f12be4ea34183d74ef06cc7758850b156d",
@@ -123,11 +123,11 @@
   },
   "superseded": {
     "CITATION.cff": {
-      "after": "8b47ae5a580abd8fbc6d04b8b1c4e24e1a8db09589249ab07aa1091f592a4e37",
+      "after": "92ea0dbd4e4549090cf2c39646d68c496c31af0634719334bfc447d4a984b114",
       "before": "09838181386ccb5d75c7ead66b260b7652ec90126ede61975ee2d8cd9e2965ce"
     },
     "README.md": {
-      "after": "ee863589208991391194c57c8514641e97cc440c18c85fb6cb739d9dc950e6f4",
+      "after": "a29a82b9cf317c2689c7229912234180fabf68a8aedbbf636f1742446f06da1c",
       "before": "8a7d9450631ac0c82f82a69be7bf3de89f9eeb4219ebdefd74c6d5b3ee7d8783"
     },
     "pyproject.toml": {

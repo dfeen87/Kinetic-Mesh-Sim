@@ -30,3 +30,14 @@ keywords:
   - digital twins
   - design optimization
   - scientific computing
+references:
+  - type: report
+    title: "Distributed Human-Motion Energy Harvesting: Computational Modeling, Design Optimization, and Embedded Power Assurance for Wearable Systems"
+    authors:
+      - family-names: Feeney
+        given-names: Don Michael
+        name-suffix: Jr.
+        orcid: "https://orcid.org/0009-0003-1350-4160"
+    year: 2026
+    doi: "10.5281/zenodo.25587947"
+    url: "https://doi.org/10.5281/zenodo.25587947"
