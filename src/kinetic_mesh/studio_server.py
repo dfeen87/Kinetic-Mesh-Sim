@@ -14,6 +14,9 @@ import hashlib
 import http.server
 import io
 import json
+import math
+import secrets
+from collections import OrderedDict
 import threading
 import urllib.parse
 import webbrowser
@@ -65,6 +68,85 @@ EXAMPLES_LAB_DIR = REPO_ROOT / "examples" / "lab"
 UI_HTML_PATH = Path(__file__).resolve().parent / "studio_ui.html"
 
 ALLOWED_CONFIGS = ("walking", "sprinting", "basketball_cut", "sweat_degraded")
+
+
+
+# Keep the HTTP workbench local and bound memory used by request and result storage.
+MAX_JSON_BODY_BYTES = 256 * 1024
+# Legacy clients replay the complete server-returned optimization trace.
+MAX_LEGACY_EXPORT_BODY_BYTES = 4 * 1024 * 1024
+MAX_STORED_RESULTS = 8
+
+_NUMBER_BOUNDS = {
+    "duration_s": (2, 3600), "stride_freq_hz": (0, 20),
+    "humidity_rh": (0, 1), "sweat_level": (0, 1), "garment_fit_factor": (0, 1),
+    "capacitance_f": (0.0001, 10), "v_max_v": (0.001, 100),
+    "v_min_cutoff_v": (0, 100), "esr_ohm": (0, 10000),
+    "max_discharge_current_ma": (1, 10000), "regulator_efficiency": (0.1, 1),
+    "initial_soc": (0, 1), "target_wearable_mw": (0, 100000),
+}
+_INTEGER_BOUNDS = {"wash_cycles": (0, 1000000), "flex_cycles": (0, 1000000000),
+                   "seed": (0, 2**32 - 1), "durability_cycles": (10, 200)}
+_BOOLEAN_FIELDS = {"bypass_to_sense", "crack_left_bus", "crack_right_bus",
+                   "disconnect_ankle", "require_harvest_sustainable"}
+_ENUM_FIELDS = {
+    "config_name": ALLOWED_CONFIGS, "offload_mode": ("direct", "inductive"),
+    "teng_pair": ("fluoropolymer_nylon", "ptfe_silk", "pdms_cotton"),
+    "piezo_material": ("pvdf_film", "pvdf_trfe_nanofiber"),
+    "bus_material": ("silver_nanowire", "graphene_yarn", "cnt_yarn"),
+    "calibration_kind": ("narrow_dry_unidentifiable", "rich_multi_stress"),
+}
+_SELECTION_FIELDS = {"selected_zones": ALL_ZONE_IDS,
+                     "selected_task_ids": tuple(t.task_id for t in DEFAULT_V4_WORKLOAD)}
+
+
+def _validate_analysis_params(params: Dict[str, Any]) -> None:
+    if not isinstance(params, dict):
+        raise ValueError("Analysis parameters must be a JSON object")
+    for key, value in params.items():
+        if key in _NUMBER_BOUNDS:
+            lo, hi = _NUMBER_BOUNDS[key]
+            if type(value) not in (int, float) or not lo <= value <= hi or not math.isfinite(value):
+                raise ValueError(f"{key} must be a finite number in [{lo}, {hi}]")
+        elif key in _INTEGER_BOUNDS:
+            lo, hi = _INTEGER_BOUNDS[key]
+            if type(value) is not int or not lo <= value <= hi:
+                raise ValueError(f"{key} must be an integer in [{lo}, {hi}]")
+        elif key in _BOOLEAN_FIELDS:
+            if type(value) is not bool:
+                raise ValueError(f"{key} must be a boolean")
+        elif key in _ENUM_FIELDS:
+            if not isinstance(value, str) or value not in _ENUM_FIELDS[key]:
+                raise ValueError(f"Invalid {key}")
+        elif key in _SELECTION_FIELDS:
+            if not isinstance(value, list) or not value or any(
+                not isinstance(item, str) or item not in _SELECTION_FIELDS[key] for item in value
+            ) or len(set(value)) != len(value):
+                raise ValueError(f"{key} must be a nonempty array of unique supported identifiers")
+        else:
+            raise ValueError(f"Unknown analysis field: {key}")
+    if params.get("v_min_cutoff_v", 1.8) >= params.get("v_max_v", 5.0):
+        raise ValueError("v_min_cutoff_v must be less than v_max_v")
+
+
+def _reject_json_constant(value: str) -> None:
+    raise ValueError(f"Non-JSON numeric constant: {value}")
+
+
+def _unique_json_object(pairs: List[Tuple[str, Any]]) -> Dict[str, Any]:
+    obj: Dict[str, Any] = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError("Duplicate JSON object key")
+        obj[key] = value
+    return obj
+
+
+def _finite_json_float(value: str) -> float:
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError("JSON number is outside finite range")
+    return result
 
 
 def get_studio_bootstrap() -> Dict[str, Any]:
@@ -129,6 +211,7 @@ def get_studio_bootstrap() -> Dict[str, Any]:
 
 def run_studio_analysis(params: Dict[str, Any]) -> Dict[str, Any]:
     """Execute complete shared-engine analysis from Studio controls (strict finite JSON)."""
+    _validate_analysis_params(params)
     cfg_name = str(params.get("config_name", "walking"))
     if cfg_name not in ALLOWED_CONFIGS:
         raise ValueError(f"Unsupported config_name '{cfg_name}'")
@@ -183,7 +266,7 @@ def run_studio_analysis(params: Dict[str, Any]) -> Dict[str, Any]:
     # Full-garment baseline physical pipeline & coupled zone selection
     full_sim = run_simulation(profile, offload_mode=offload_mode, faults=faults, dt_s=0.1)  # type: ignore[arg-type]
 
-    selected_zones = tuple(params.get("selected_zones") or list(ALL_ZONE_IDS))
+    selected_zones = tuple(params.get("selected_zones", list(ALL_ZONE_IDS)))
     for z in selected_zones:
         if z not in ANATOMICAL_ZONES:
             raise ValueError(f"Unknown zone '{z}'")
@@ -227,10 +310,8 @@ def run_studio_analysis(params: Dict[str, Any]) -> Dict[str, Any]:
     )
 
     # Task admission timeline + Python vs C17 differential comparison
-    sel_task_ids = list(params.get("selected_task_ids") or ["imu_sample", "ble_beacon", "flash_log"])
+    sel_task_ids = list(params.get("selected_task_ids", ["imu_sample", "ble_beacon", "flash_log"]))
     tasks = [t for t in DEFAULT_V4_WORKLOAD if t.task_id in sel_task_ids]
-    if not tasks:
-        tasks = list(DEFAULT_V4_WORKLOAD[:1])
     bounds = CertificationBounds.from_buffer(buf)
     cert_rep = run_certified_runtime(
         tasks=tasks,
@@ -320,6 +401,18 @@ def run_studio_analysis(params: Dict[str, Any]) -> Dict[str, Any]:
         "studio_version": "0.5.0",
         "config_hash": cfg_hash,
         "qualification_badge": badge,
+        "qualification_scope": {
+            "badge_applies_to": "optimizer_recommendation_only_not_selected_subset",
+            "selected_runtime": {"duration_s": pulse_dur, "initial_soc": init_soc,
+                                 "buffer": asdict(buf), "task_ids": [t.task_id for t in tasks]},
+            "recommended_runtime": {
+                "duration_s": min(10.0, duration_s), "initial_soc": 0.50,
+                "cold_start_probe_soc": 0.0, "candidate_zones": list(ALL_ZONE_IDS),
+                "buffer": "Optimizer-selected capacitance, calibrated ESR/efficiency, "
+                          "standard wearable voltage/current/leakage; not selected buffer controls",
+            },
+            "waterfall_and_durability": "full_mesh_baseline_not_selected_subset",
+        },
         "uncalibrated_notice": "Model uses assumed/literature parameters & synthetic fixtures (`measured=0`). NOT physical hardware certification.",
         "selected_subset": {
             "zone_ids": list(cand_cur.zone_ids),
@@ -393,6 +486,10 @@ def import_and_replay_lab_fixture(req: Dict[str, Any]) -> Dict[str, Any]:
     if not (EXAMPLES_LAB_DIR / "synthetic_walking_fixture" / "manifest.json").exists():
         generate_example_lab_fixtures(EXAMPLES_LAB_DIR)
 
+    if not isinstance(req, dict) or set(req) not in ({"fixture_id"}, {"bundle_path"}) or any(
+        not isinstance(value, str) or not value.strip() for value in req.values()
+    ):
+        raise LabValidationError("Provide exactly one nonempty string fixture_id or bundle_path")
     if "fixture_id" in req and req["fixture_id"]:
         fid = str(req["fixture_id"])
         if fid not in ("synthetic_walking_fixture", "faulted_clipping_fixture"):
@@ -422,7 +519,8 @@ def export_studio_bundle(analysis: Dict[str, Any], fmt: str = "summary") -> Tupl
         w = csv.writer(buf)
         w.writerow(["section", "metric", "value"])
         w.writerow(["meta", "config_hash", cfg_h])
-        w.writerow(["meta", "qualification_badge", analysis.get("qualification_badge")])
+        w.writerow(["meta", "qualification_badge_optimizer_only", analysis.get("qualification_badge")])
+        w.writerow(["meta", "qualification_scope", json.dumps(analysis.get("qualification_scope", {}), allow_nan=False)])
         sel = analysis.get("selected_subset", {})
         for k, v in sel.items():
             w.writerow(["selected_subset", k, json.dumps(v) if isinstance(v, list) else v])
@@ -451,8 +549,9 @@ def export_studio_bundle(analysis: Dict[str, Any], fmt: str = "summary") -> Tupl
     lines = [
         f"# Kinetic-Mesh-Sim V5 Engineering Summary (`{cfg_h}`)",
         "",
-        f"- **Qualification Status:** `{analysis.get('qualification_badge')}`",
+        f"- **Optimizer Recommendation Qualification Status (not selected subset):** `{analysis.get('qualification_badge')}`",
         f"- **Notice:** {analysis.get('uncalibrated_notice')}",
+        f"- **Analysis scope:** `{json.dumps(analysis.get('qualification_scope', {}), allow_nan=False)}`",
         f"- **Selected Zones:** `{analysis['selected_subset']['zone_ids']}` (`{analysis['selected_subset']['total_mass_g']} g`, wearable `{analysis['selected_subset']['wearable_avg_mw']} mW`)",
         f"- **Optimization Status:** `{opt.get('status')}` (Checked finite realizations: `{opt.get('total_realizations_checked')}`)",
         f"- **Nominal Optimum:** `{nom['zone_ids'] if nom else None}` (Fails under uncertainty: `{opt.get('nominal_optimum_fails_under_uncertainty')}`)",
@@ -460,6 +559,45 @@ def export_studio_bundle(analysis: Dict[str, Any], fmt: str = "summary") -> Tupl
         f"- **Differential Replay (Python vs C17):** `delta_completed={diff.get('differential_comparison', {}).get('completed_delta_c17_minus_python')}`, `C17 mean admission={diff.get('c17_portable_runtime', {}).get('mean_admission_ns')} ns`, `MCU=UNAVAILABLE`",
     ]
     return (f"kinetic_mesh_v5_summary_{cfg_h}.md", "text/markdown", "\n".join(lines))
+
+
+class StudioHTTPServer(http.server.ThreadingHTTPServer):
+    def __init__(self, address: Tuple[str, int]) -> None:
+        super().__init__(address, StudioHTTPHandler)
+        self.results: OrderedDict[str, str] = OrderedDict()
+        self.results_lock = threading.Lock()
+
+    def store_result(self, analysis: Dict[str, Any]) -> Dict[str, Any]:
+        result = {**analysis, "result_id": secrets.token_urlsafe(24)}
+        encoded = json.dumps(result, sort_keys=True, allow_nan=False)
+        with self.results_lock:
+            self.results[result["result_id"]] = encoded
+            while len(self.results) > MAX_STORED_RESULTS:
+                self.results.popitem(last=False)
+        return result
+
+    def resolve_result(self, body: Dict[str, Any]) -> Dict[str, Any]:
+        # Legacy clients may submit the exact returned result (including its ID).
+        # The exported evidence always comes from server storage, never the request.
+        if "analysis" in body and set(body) <= {"format", "analysis"}:
+            submitted = body["analysis"]
+            if not isinstance(submitted, dict):
+                raise ValueError("analysis must be a server-generated result")
+            rid = submitted.get("result_id")
+        elif set(body) <= {"format", "result_id"}:
+            submitted = None
+            rid = body.get("result_id")
+        else:
+            raise ValueError("Export requires a server-generated result_id")
+        if not isinstance(rid, str):
+            raise ValueError("Export requires a server-generated result_id")
+        with self.results_lock:
+            encoded = self.results.get(rid)
+        if encoded is None:
+            raise ValueError("Unknown or expired result_id; rerun analysis")
+        if submitted is not None and json.dumps(submitted, sort_keys=True, allow_nan=False) != encoded:
+            raise ValueError("Edited analysis cannot be exported as qualified evidence")
+        return json.loads(encoded)
 
 
 class StudioHTTPHandler(http.server.BaseHTTPRequestHandler):
@@ -477,14 +615,41 @@ class StudioHTTPHandler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(raw)
 
-    def _read_json_body(self) -> Dict[str, Any]:
-        ln = int(self.headers.get("Content-Length", "0"))
-        if ln <= 0:
-            return {}
+    def _valid_local_request(self) -> bool:
+        host = f"127.0.0.1:{self.server.server_address[1]}"
+        # A missing Origin is allowed for local CLI clients; browser cross-origin is not.
+        ok = (self.client_address[0] == "127.0.0.1" and
+              self.headers.get_all("Host", []) == [host] and
+              self.headers.get_all("Origin", []) in ([], [f"http://{host}"]) and
+              self.headers.get("Sec-Fetch-Site", "same-origin") in ("same-origin", "none"))
+        if not ok:
+            self._send_json(403, {"error": "Studio accepts only same-origin loopback requests"})
+        return ok
+
+    def _read_json_body(self, max_bytes: int = MAX_JSON_BODY_BYTES) -> Dict[str, Any]:
+        if self.headers.get("Transfer-Encoding") is not None:
+            raise ValueError("Transfer-Encoding unsupported")
+        if self.headers.get_content_type() != "application/json":
+            raise ValueError("Content-Type application/json required")
+        lengths = self.headers.get_all("Content-Length", [])
+        if len(lengths) != 1 or not lengths[0].isascii() or not lengths[0].isdigit():
+            raise ValueError("One valid Content-Length required")
+        ln = int(lengths[0])
+        if not 0 < ln <= max_bytes:
+            raise ValueError("JSON body length outside supported bound")
+        self.connection.settimeout(10)
         raw = self.rfile.read(ln)
-        return json.loads(raw.decode("utf-8"))
+        if len(raw) != ln:
+            raise ValueError("Incomplete JSON body")
+        obj = json.loads(raw.decode("utf-8"), parse_constant=_reject_json_constant,
+                         parse_float=_finite_json_float, object_pairs_hook=_unique_json_object)
+        if not isinstance(obj, dict):
+            raise ValueError("Request must be a JSON object")
+        return obj
 
     def do_GET(self) -> None:
+        if not self._valid_local_request():
+            return
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path in ("/", "/index.html"):
             html = UI_HTML_PATH.read_bytes()
@@ -500,25 +665,29 @@ class StudioHTTPHandler(http.server.BaseHTTPRequestHandler):
         self._send_json(404, {"error": f"Unknown endpoint {parsed.path}"})
 
     def do_POST(self) -> None:
+        if not self._valid_local_request():
+            return
         parsed = urllib.parse.urlparse(self.path)
         try:
-            body = self._read_json_body()
+            body = self._read_json_body(MAX_LEGACY_EXPORT_BODY_BYTES if parsed.path == "/api/export" else MAX_JSON_BODY_BYTES)
             if parsed.path == "/api/analyze":
                 res = run_studio_analysis(body)
-                self._send_json(200, res)
+                self._send_json(200, self.server.store_result(res))
                 return
             if parsed.path == "/api/lab/import":
                 res = import_and_replay_lab_fixture(body)
                 self._send_json(200, res)
                 return
             if parsed.path == "/api/export":
-                fmt = str(body.get("format", "summary"))
-                analysis = body.get("analysis") or run_studio_analysis(body.get("params", {}))
+                fmt = body.get("format", "summary")
+                if fmt not in ("summary", "csv", "json"):
+                    raise ValueError("Unsupported export format")
+                analysis = self.server.resolve_result(body)
                 fname, mime, content = export_studio_bundle(analysis, fmt=fmt)
                 self._send_json(200, {"filename": fname, "mime_type": mime, "content": content})
                 return
             self._send_json(404, {"error": f"Unknown POST endpoint {parsed.path}"})
-        except (ValueError, KeyError, LabValidationError, json.JSONDecodeError) as exc:
+        except (ValueError, KeyError, TypeError, OverflowError, RecursionError, TimeoutError, LabValidationError) as exc:
             self._send_json(400, {"error": str(exc), "error_type": type(exc).__name__})
         except Exception as exc:
             self._send_json(500, {"error": str(exc), "error_type": type(exc).__name__})
@@ -531,7 +700,9 @@ def start_studio_server(
     open_browser: bool = True,
 ) -> http.server.ThreadingHTTPServer:
     """Start the local Design Studio server and optionally open the browser."""
-    server = http.server.ThreadingHTTPServer((host, port), StudioHTTPHandler)
+    if host != "127.0.0.1":
+        raise ValueError("Studio must bind to 127.0.0.1")
+    server = StudioHTTPServer((host, port))
     actual_port = server.server_address[1]
     url = f"http://{host}:{actual_port}/"
     print(f"Kinetic-Mesh-Sim V5 Design Studio running locally at {url}")

@@ -6,7 +6,8 @@
   "provenance_rules": {
     "allowed_classifications": ["synthetic_exact", "synthetic_noisy", "literature_derived", "measured_lab"],
     "forbidden_combination": "is_synthetic=true cannot declare data_classification='measured_lab'",
-    "immutability": "Raw CSV files remain untouched; derived records preserve SHA-256 hashes of every raw file."
+    "immutability": "Manifest and CSV digests are SHA-256 over the exact bytes parsed. Inputs are never modified.",
+    "file_paths": "Each required table must reference a distinct relative CSV path resolving inside the bundle. Absolute paths and parent traversal are invalid."
   },
   "required_manifest_fields": [
     "schema_version",
@@ -21,16 +22,25 @@
     "equipment_limits",
     "raw_files"
   ],
+  "alignment_rules": {
+    "allowed_splits": ["calibration", "validation"],
+    "required_group": "Each force interval pairs by exact split and timestamp with one row per harvest channel, one wearable rail row and one environment row. Force, harvest and wearable rail interval durations must be equal.",
+    "vi_sample_semantics": "Voltage and current describe the reported interval; an interval with zero loaded voltage or current must not report positive energy. This is not a general equality check between energy and the product of nonzero sample values.",
+    "task_decisions": ["ALLOW", "DEFER", "SHED", "INSUFFICIENT_EVIDENCE"],
+    "task_completion": "Only allowed jobs may be reported completed; unfinished allowed jobs are valid observations."
+  },
   "tables": {
     "force_displacement": {
       "units": {"force_n": "N", "displacement_m": "m", "timestamp_s": "s", "duration_s": "s"},
       "columns": ["record_id", "split", "timestamp_s", "duration_s", "zone_id", "force_n", "displacement_m", "uncertainty_n", "uncertainty_m", "clipping_flag"]
     },
     "harvested_vi": {
+      "allowed_channels": ["teng_mesh", "piezo_shoe"],
       "units": {"v_open_v": "V", "v_load_v": "V", "i_load_ma": "mA", "energy_j": "J", "dt_s": "s"},
       "columns": ["record_id", "split", "timestamp_s", "dt_s", "channel", "v_open_v", "v_load_v", "i_load_ma", "energy_j", "uncertainty_j", "clipping_flag"]
     },
     "rail_vi": {
+      "allowed_rails": ["wearable", "board"],
       "units": {"v_rail_v": "V", "i_rail_ma": "mA", "energy_j": "J", "dt_s": "s"},
       "columns": ["record_id", "split", "timestamp_s", "dt_s", "rail", "v_rail_v", "i_rail_ma", "energy_j", "uncertainty_j", "clipping_flag"]
     },

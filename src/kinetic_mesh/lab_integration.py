@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import math
 from dataclasses import asdict, dataclass, field
@@ -93,8 +94,27 @@ class DerivedLabBundle:
     validation_issues: List[LabIngestionIssue] = field(default_factory=list)
 
 
-def _sha256_file(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+def _sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _unique(seen: set, key: Any, table: str, *, code: str = "DUPLICATE_ROW") -> None:
+    if key == "" or key in seen:
+        raise LabValidationError(f"{code} in {table}: {key!r}")
+    seen.add(key)
+
+
+def _parse_split(raw: str, table: str, ref: str) -> str:
+    split = raw.strip()
+    if split not in {"calibration", "validation"}:
+        raise LabValidationError(f"INVALID_SPLIT in {table} row={ref}: {split!r}")
+    return split
+
+
+def _check_zero_vi_energy(v: float, i: float, e: float, table: str, ref: str) -> None:
+    # Voltage and current are representative of the reported interval, not spot readings.
+    if (v == 0.0 or i == 0.0) and e > 0.0:
+        raise LabValidationError(f"INCONSISTENT_VI_ENERGY in {table} row={ref}")
 
 
 def _parse_float(raw: Any, col: str, table: str, row_ref: str) -> float:
@@ -102,7 +122,7 @@ def _parse_float(raw: Any, col: str, table: str, row_ref: str) -> float:
         raise LabValidationError(f"MISSING_VALUE in {table} row={row_ref} col={col}")
     try:
         v = float(raw)
-    except ValueError as exc:
+    except (ValueError, TypeError, OverflowError) as exc:
         raise LabValidationError(f"NON_NUMERIC in {table} row={row_ref} col={col}: {raw!r}") from exc
     if not math.isfinite(v):
         raise LabValidationError(f"NON_FINITE in {table} row={row_ref} col={col}: {raw!r}")
@@ -127,19 +147,23 @@ def _parse_bool(raw: Any, col: str, table: str, row_ref: str) -> bool:
     raise LabValidationError(f"INVALID_BOOL in {table} row={row_ref} col={col}: {raw!r}")
 
 
-def _read_csv_strict(path: Path, expected_cols: Sequence[str], table_name: str) -> List[Dict[str, str]]:
-    if not path.exists():
-        raise LabValidationError(f"MISSING_RAW_FILE: {table_name} at {path}")
-    with path.open(newline="", encoding="utf-8") as fh:
-        reader = csv.DictReader(fh)
-        if reader.fieldnames is None:
+def _read_csv_strict(data: bytes, expected_cols: Sequence[str], table_name: str) -> List[Dict[str, str]]:
+    try:
+        reader = csv.DictReader(io.StringIO(data.decode("utf-8"), newline=""), strict=True)
+        if not reader.fieldnames:
             raise LabValidationError(f"EMPTY_CSV_HEADER in {table_name}")
+        if len(set(reader.fieldnames)) != len(reader.fieldnames):
+            raise LabValidationError(f"DUPLICATE_COLUMNS in {table_name}")
         missing = [c for c in expected_cols if c not in reader.fieldnames]
         if missing:
             raise LabValidationError(f"MISSING_COLUMNS in {table_name}: {missing}")
         rows = list(reader)
+    except (UnicodeDecodeError, csv.Error) as exc:
+        raise LabValidationError(f"INVALID_CSV in {table_name}: {exc}") from exc
     if not rows:
         raise LabValidationError(f"EMPTY_TABLE: {table_name} has zero data rows")
+    if any(None in row or any(value is None for value in row.values()) for row in rows):
+        raise LabValidationError(f"INVALID_ROW_WIDTH in {table_name}")
     return rows
 
 
@@ -149,7 +173,15 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
     man_path = bdir / "manifest.json"
     if not man_path.exists():
         raise LabValidationError(f"MISSING_MANIFEST: {man_path}")
-    man_raw = json.loads(man_path.read_text(encoding="utf-8"))
+    if man_path.is_symlink():
+        raise LabValidationError("INVALID_RAW_PATH: symlinked manifest.json")
+    man_bytes = man_path.read_bytes()
+    try:
+        man_raw = json.loads(man_bytes.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise LabValidationError(f"INVALID_MANIFEST: {exc}") from exc
+    if not isinstance(man_raw, dict):
+        raise LabValidationError("INVALID_MANIFEST: expected a JSON object")
 
     if man_raw.get("schema_version") != LAB_BUNDLE_SCHEMA_VERSION:
         raise LabValidationError(
@@ -159,16 +191,20 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
     cls = man_raw.get("data_classification")
     if cls not in ("synthetic_exact", "synthetic_noisy", "literature_derived", "measured_lab"):
         raise LabValidationError(f"INVALID_DATA_CLASSIFICATION: {cls!r}")
-    is_syn = bool(man_raw.get("is_synthetic", False))
+    is_syn = man_raw.get("is_synthetic")
+    if not isinstance(is_syn, bool):
+        raise LabValidationError("INVALID_PROVENANCE: is_synthetic must be a boolean")
     if is_syn and cls == "measured_lab":
         raise LabValidationError("CONTRADICTORY_PROVENANCE: synthetic fixture cannot claim 'measured_lab'")
 
-    sr_hz = float(man_raw.get("sampling_rate_hz", 0.0))
-    drift_tol_s = float(man_raw.get("clock_drift_tolerance_s", -1.0))
+    sr_hz = _parse_float(man_raw.get("sampling_rate_hz"), "sampling_rate_hz", "manifest", "manifest")
+    drift_tol_s = _parse_float(man_raw.get("clock_drift_tolerance_s"), "clock_drift_tolerance_s", "manifest", "manifest")
     if not math.isfinite(sr_hz) or sr_hz <= 0.0 or not math.isfinite(drift_tol_s) or drift_tol_s < 0.0:
         raise LabValidationError("INVALID_SAMPLING_OR_DRIFT_CONFIG")
 
-    raw_map: Dict[str, str] = dict(man_raw.get("raw_files", {}))
+    raw_map = man_raw.get("raw_files")
+    if not isinstance(raw_map, dict):
+        raise LabValidationError("INVALID_RAW_FILES: expected a mapping")
     req_tables = (
         "force_displacement",
         "harvested_vi",
@@ -180,6 +216,8 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
     for t in req_tables:
         if t not in raw_map:
             raise LabValidationError(f"MANIFEST_MISSING_TABLE: {t}")
+    if raw_map.keys() - set(req_tables):
+        raise LabValidationError("MANIFEST_UNKNOWN_TABLE")
 
     manifest = LabBundleManifest(
         schema_version=man_raw["schema_version"],
@@ -197,16 +235,31 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
         notes=str(man_raw.get("notes", "")),
     )
 
-    raw_hashes: Dict[str, str] = {"manifest.json": _sha256_file(man_path)}
+    raw_hashes = {"manifest.json": _sha256_bytes(man_bytes)}
+    raw_bytes: Dict[str, bytes] = {}
+    root = bdir.resolve()
+    raw_paths: set[Path] = {man_path.resolve()}
     for t, rel in raw_map.items():
-        fp = bdir / rel
-        if not fp.exists():
-            raise LabValidationError(f"MISSING_RAW_FILE: {t} -> {fp}")
-        raw_hashes[t] = _sha256_file(fp)
+        if not isinstance(rel, str) or not rel or "\\" in rel or ":" in rel or "\0" in rel:
+            raise LabValidationError(f"INVALID_RAW_PATH: {t}")
+        path = Path(rel)
+        if path.is_absolute() or ".." in path.parts or path.suffix.lower() != ".csv":
+            raise LabValidationError(f"INVALID_RAW_PATH: {t}")
+        try:
+            fp = (root / path).resolve()
+        except (OSError, RuntimeError) as exc:
+            raise LabValidationError(f"INVALID_RAW_PATH: {t}") from exc
+        if not fp.is_relative_to(root) or fp in raw_paths:
+            raise LabValidationError(f"INVALID_RAW_PATH: {t} escapes or aliases another table")
+        raw_paths.add(fp)
+        if not fp.is_file():
+            raise LabValidationError(f"MISSING_RAW_FILE: {t}")
+        raw_bytes[t] = fp.read_bytes()
+        raw_hashes[t] = _sha256_bytes(raw_bytes[t])
 
     # Parse 1: force_displacement
     fd_raw = _read_csv_strict(
-        bdir / raw_map["force_displacement"],
+        raw_bytes["force_displacement"],
         ("record_id", "split", "timestamp_s", "duration_s", "zone_id", "force_n", "displacement_m", "uncertainty_n", "uncertainty_m", "clipping_flag"),
         "force_displacement",
     )
@@ -234,7 +287,7 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
         fd_rows.append(
             {
                 "record_id": rid,
-                "split": r["split"].strip(),
+                "split": _parse_split(r["split"], "force_displacement", rid),
                 "timestamp_s": ts,
                 "duration_s": dur,
                 "zone_id": r["zone_id"].strip(),
@@ -247,7 +300,7 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
 
     # Parse 2: harvested_vi
     h_raw = _read_csv_strict(
-        bdir / raw_map["harvested_vi"],
+        raw_bytes["harvested_vi"],
         ("record_id", "split", "timestamp_s", "dt_s", "channel", "v_open_v", "v_load_v", "i_load_ma", "energy_j", "uncertainty_j", "clipping_flag"),
         "harvested_vi",
     )
@@ -259,11 +312,11 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
         ts = _parse_float(r["timestamp_s"], "timestamp_s", "harvested_vi", rid)
         dt = _parse_float(r["dt_s"], "dt_s", "harvested_vi", rid)
         ch = r["channel"].strip()
-        key = (round(ts, 9), ch)
-        if rid in h_seen_ids or key in h_seen_keys:
-            raise LabValidationError(f"DUPLICATE_ROW in harvested_vi id={rid!r} key={key}")
-        h_seen_ids.add(rid)
-        h_seen_keys.add(key)
+        if ch not in {"teng_mesh", "piezo_shoe"}:
+            raise LabValidationError(f"INVALID_CHANNEL in harvested_vi row={rid}: {ch!r}")
+        split = _parse_split(r["split"], "harvested_vi", rid)
+        _unique(h_seen_ids, rid, "harvested_vi")
+        _unique(h_seen_keys, (split, ts, ch), "harvested_vi")
         vo = _parse_float(r["v_open_v"], "v_open_v", "harvested_vi", rid)
         vl = _parse_float(r["v_load_v"], "v_load_v", "harvested_vi", rid)
         il = _parse_float(r["i_load_ma"], "i_load_ma", "harvested_vi", rid)
@@ -274,6 +327,7 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
             raise LabValidationError(f"SENSOR_CLIPPING in harvested_vi row={rid}")
         if dt <= 0.0 or vo < 0.0 or vl < 0.0 or il < 0.0 or ej < 0.0 or uj <= 0.0 or ts < 0.0:
             raise LabValidationError(f"INVALID_PHYSICAL_VALUE in harvested_vi row={rid}")
+        _check_zero_vi_energy(vl, il, ej, "harvested_vi", rid)
         # Check clock grid drift against sampling rate
         grid_err = abs(ts * sr_hz - round(ts * sr_hz)) / sr_hz
         if grid_err > drift_tol_s + 1e-12:
@@ -285,7 +339,7 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
         h_rows.append(
             {
                 "record_id": rid,
-                "split": r["split"].strip(),
+                "split": split,
                 "timestamp_s": ts,
                 "dt_s": dt,
                 "channel": ch,
@@ -298,26 +352,30 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
         )
 
     # Check split alignment between force_displacement and harvested_vi
-    fd_by_split_ts = {(x["split"], round(x["timestamp_s"], 6)): x for x in fd_rows}
+    fd_by_split_ts = {}
+    for x in fd_rows:
+        key = (x["split"], x["timestamp_s"])
+        if key in fd_by_split_ts:
+            raise LabValidationError(f"DUPLICATE_ROW in force_displacement: {key}")
+        fd_by_split_ts[key] = x
     for hr in h_rows:
-        if (hr["split"], round(hr["timestamp_s"], 6)) not in fd_by_split_ts:
+        if (hr["split"], hr["timestamp_s"]) not in fd_by_split_ts:
             raise LabValidationError(
                 f"ALIGNMENT_MISMATCH in harvested_vi row={hr['record_id']}: no aligned force_displacement at t={hr['timestamp_s']}"
             )
 
     # Parse 3: rail_vi
     rv_raw = _read_csv_strict(
-        bdir / raw_map["rail_vi"],
+        raw_bytes["rail_vi"],
         ("record_id", "split", "timestamp_s", "dt_s", "rail", "v_rail_v", "i_rail_ma", "energy_j", "uncertainty_j", "clipping_flag"),
         "rail_vi",
     )
     rv_rows: List[Dict[str, Any]] = []
     rv_ids = set()
+    rv_ts = set()
     for r in rv_raw:
         rid = r["record_id"].strip()
-        if rid in rv_ids:
-            raise LabValidationError(f"DUPLICATE_ID in rail_vi: {rid}")
-        rv_ids.add(rid)
+        _unique(rv_ids, rid, "rail_vi", code="DUPLICATE_ID")
         rail = r["rail"].strip()
         if rail not in ("wearable", "board"):
             raise LabValidationError(f"INVALID_RAIL in rail_vi row={rid}: {rail!r}")
@@ -332,10 +390,12 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
             raise LabValidationError(f"SENSOR_CLIPPING in rail_vi row={rid}")
         if ts < 0.0 or dt <= 0.0 or vr < 0.0 or ir < 0.0 or ej < 0.0 or uj <= 0.0:
             raise LabValidationError(f"INVALID_PHYSICAL_VALUE in rail_vi row={rid}")
+        _check_zero_vi_energy(vr, ir, ej, "rail_vi", rid)
+        _unique(rv_ts, (ts, rail), "rail_vi")
         rv_rows.append(
             {
                 "record_id": rid,
-                "split": r["split"].strip(),
+                "split": _parse_split(r["split"], "rail_vi", rid),
                 "timestamp_s": ts,
                 "dt_s": dt,
                 "rail": rail,
@@ -348,17 +408,19 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
 
     # Parse 4: environmental_exposure
     env_raw = _read_csv_strict(
-        bdir / raw_map["environmental_exposure"],
+        raw_bytes["environmental_exposure"],
         ("record_id", "split", "timestamp_s", "temperature_c", "humidity_rh", "sweat_level", "wash_cycles", "flex_cycles", "impact_cycles", "sweat_hours", "observed_encap_retention", "uncertainty_retention"),
         "environmental_exposure",
     )
     env_rows: List[Dict[str, Any]] = []
+    env_ids, env_keys = set(), set()
     for r in env_raw:
         rid = r["record_id"].strip()
+        _unique(env_ids, rid, "environmental_exposure", code="DUPLICATE_ID")
         env_rows.append(
             {
                 "record_id": rid,
-                "split": r["split"].strip(),
+                "split": _parse_split(r["split"], "environmental_exposure", rid),
                 "timestamp_s": _parse_float(r["timestamp_s"], "timestamp_s", "environmental_exposure", rid),
                 "temperature_c": _parse_float(r["temperature_c"], "temperature_c", "environmental_exposure", rid),
                 "humidity_rh": _parse_float(r["humidity_rh"], "humidity_rh", "environmental_exposure", rid),
@@ -372,22 +434,29 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
             }
         )
 
+    for row in env_rows:
+        _unique(env_keys, (row["split"], row["timestamp_s"]), "environmental_exposure")
+        if row["timestamp_s"] < 0.0:
+            raise LabValidationError("INVALID_PHYSICAL_VALUE in environmental_exposure")
+
     # Parse 5: storage_state
     st_raw = _read_csv_strict(
-        bdir / raw_map["storage_state"],
+        raw_bytes["storage_state"],
         ("record_id", "split", "timestamp_s", "capacitance_f", "v_oc_v", "v_term_v", "load_current_ma", "load_power_mw", "burst_duration_s", "reg_efficiency", "observed_burst_success", "uncertainty_v", "uncertainty_eff", "clipping_flag"),
         "storage_state",
     )
     st_rows: List[Dict[str, Any]] = []
+    st_ids, st_keys = set(), set()
     for r in st_raw:
         rid = r["record_id"].strip()
+        _unique(st_ids, rid, "storage_state", code="DUPLICATE_ID")
         clip = _parse_bool(r["clipping_flag"], "clipping_flag", "storage_state", rid)
         if clip:
             raise LabValidationError(f"SENSOR_CLIPPING in storage_state row={rid}")
         st_rows.append(
             {
                 "record_id": rid,
-                "split": r["split"].strip(),
+                "split": _parse_split(r["split"], "storage_state", rid),
                 "timestamp_s": _parse_float(r["timestamp_s"], "timestamp_s", "storage_state", rid),
                 "capacitance_f": _parse_float(r["capacitance_f"], "capacitance_f", "storage_state", rid),
                 "v_oc_v": _parse_float(r["v_oc_v"], "v_oc_v", "storage_state", rid),
@@ -402,13 +471,19 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
             }
         )
 
+    for row in st_rows:
+        _unique(st_keys, (row["split"], row["timestamp_s"]), "storage_state")
+        if row["timestamp_s"] < 0.0:
+            raise LabValidationError("INVALID_PHYSICAL_VALUE in storage_state")
+
     # Parse 6: task_outcomes
     to_raw = _read_csv_strict(
-        bdir / raw_map["task_outcomes"],
+        raw_bytes["task_outcomes"],
         ("job_id", "task_id", "category", "arrival_s", "deadline_s", "observed_decision", "observed_completed", "observed_energy_j", "observed_v_min_v"),
         "task_outcomes",
     )
     to_rows: List[Dict[str, Any]] = []
+    to_ids = set()
     for r in to_raw:
         jid_s = r["job_id"].strip()
         to_rows.append(
@@ -425,6 +500,19 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
             }
         )
 
+    for row in to_rows:
+        jid = row["job_id"]
+        _unique(to_ids, jid, "task_outcomes", code="DUPLICATE_ID")
+        if (jid < 0 or not row["task_id"] or not row["category"]
+                or row["arrival_s"] < 0.0 or row["deadline_s"] < row["arrival_s"]
+                or row["observed_energy_j"] < 0.0 or row["observed_v_min_v"] < 0.0):
+            raise LabValidationError(f"INVALID_TASK_OUTCOME in task_outcomes row={jid}")
+        decision = row["observed_decision"]
+        if decision not in {"ALLOW", "DEFER", "SHED", "INSUFFICIENT_EVIDENCE"} or (
+            row["observed_completed"] and decision != "ALLOW"
+        ):
+            raise LabValidationError(f"INCONSISTENT_TASK_DECISION in task_outcomes row={jid}")
+
     # Map cleanly into V4.1 ExperimentalDataset (grouping TENG/Piezo + wearable rail by timestamp/split)
     prov_src = "measured_bench" if cls == "measured_lab" else cls
     ds_prov = DatasetProvenance(
@@ -438,25 +526,33 @@ def load_and_validate_lab_bundle(bundle_dir: str | Path) -> DerivedLabBundle:
         notes=f"Derived cleanly from immutable lab bundle {manifest.dataset_id}; {manifest.notes}",
     )
 
-    env_by_split_ts = {(e["split"], round(e["timestamp_s"], 6)): e for e in env_rows}
-    rv_by_split_ts = {(x["split"], round(x["timestamp_s"], 6)): x for x in rv_rows}
+    env_by_split_ts = {(e["split"], e["timestamp_s"]): e for e in env_rows}
+    rv_by_split_ts = {(x["split"], x["timestamp_s"]): x for x in rv_rows if x["rail"] == "wearable"}
     h_grouped: Dict[Tuple[str, float], Dict[str, Any]] = {}
     for hr in h_rows:
-        g = h_grouped.setdefault((hr["split"], round(hr["timestamp_s"], 6)), {"teng": 0.0, "piezo": 0.0, "unc": 0.0, "dt": hr["dt_s"], "ts": hr["timestamp_s"], "split": hr["split"]})
-        if "teng" in hr["channel"].lower():
-            g["teng"] += hr["energy_j"]
-        else:
-            g["piezo"] += hr["energy_j"]
+        g = h_grouped.setdefault((hr["split"], hr["timestamp_s"]), {"teng": 0.0, "piezo": 0.0, "unc": 0.0, "dt": hr["dt_s"], "ts": hr["timestamp_s"], "split": hr["split"]})
+        if hr["dt_s"] != g["dt"]:
+            raise LabValidationError(f"DURATION_MISMATCH in harvested_vi row={hr['record_id']}")
+        g["teng" if hr["channel"] == "teng_mesh" else "piezo"] += hr["energy_j"]
+        g.setdefault("channels", set()).add(hr["channel"])
         g["unc"] = max(g["unc"], hr["uncertainty_j"])
 
+    if fd_by_split_ts.keys() != h_grouped.keys():
+        raise LabValidationError("ALIGNMENT_MISMATCH: force and harvest groups differ")
     h_recs: List[HarvesterPulseRecord] = []
     for idx, (sk, grp) in enumerate(sorted(h_grouped.items(), key=lambda kv: (kv[0][0], kv[0][1]))):
         fd = fd_by_split_ts[sk]
-        ev = env_by_split_ts.get(sk, env_rows[0])
+        if grp["channels"] != {"teng_mesh", "piezo_shoe"}:
+            raise LabValidationError(f"ALIGNMENT_MISMATCH: missing harvest channel at {sk}")
+        ev = env_by_split_ts.get(sk)
+        if ev is None:
+            raise LabValidationError(f"ALIGNMENT_MISMATCH in environmental_exposure at {sk}")
         rb = rv_by_split_ts.get(sk)
         if rb is None:
-            raise LabValidationError(f"ALIGNMENT_MISMATCH in rail_vi: missing row at split={sk[0]} t={sk[1]}")
-        e_mech = max(1e-9, fd["force_n"] * fd["displacement_m"])
+            raise LabValidationError(f"ALIGNMENT_MISMATCH in rail_vi: missing wearable row at split={sk[0]} t={sk[1]}")
+        if grp["dt"] != fd["duration_s"] or grp["dt"] != rb["dt_s"]:
+            raise LabValidationError(f"DURATION_MISMATCH in force/harvest/wearable interval at {sk}")
+        e_mech = fd["force_n"] * fd["displacement_m"]
         teng_share = 0.55 * e_mech
         piezo_share = 0.45 * e_mech
         h_recs.append(
@@ -577,30 +673,35 @@ class HILReplayAdapter:
             seed=seed,
             acceptance_z_sigma=acceptance_z_sigma,
         )
+        if (not admissible.solver_success
+                or admissible.sufficiency_status != "SUFFICIENT_FOR_BOUNDED_INFERENCE"
+                or not admissible.admissible_vectors):
+            raise LabValidationError("CALIBRATION_NOT_QUALIFIED: no admissible calibration for replay")
+
         held_out = validate_on_held_out(bundle.experimental_dataset, admissible)
         experiments = rank_prospective_experiments(admissible)
 
-        # Construct harvest pulses directly from validated rail_vi trace for bounded HIL replay
+        if not math.isfinite(replay_duration_s) or replay_duration_s <= 0:
+            raise LabValidationError("INVALID_REPLAY_DURATION")
+        # A truncated measured interval retains its power; missing intervals add no energy.
+        # Exclude zero-energy rows, which are evidence of no harvest.
         harvest_events = [
             HarvestPulseEvent(
-                start_s=max(0.0, min(replay_duration_s, float(r["timestamp_s"]))),
-                end_s=max(0.0, min(replay_duration_s, float(r["timestamp_s"]) + min(0.25, float(r["dt_s"])))),
-                power_mw=max(0.0, (float(r["energy_j"]) / max(1e-6, min(0.25, float(r["dt_s"])))) * 1000.0),
+                start_s=float(r["timestamp_s"]),
+                end_s=min(replay_duration_s, float(r["timestamp_s"]) + float(r["dt_s"])),
+                power_mw=float(r["energy_j"]) / float(r["dt_s"]) * 1000.0,
             )
             for r in bundle.rail_vi
-            if float(r["timestamp_s"]) < replay_duration_s and r["rail"] == "wearable"
+            if r["timestamp_s"] < replay_duration_s and r["rail"] == "wearable" and r["energy_j"] > 0.0
         ]
-        # Re-scale pulse power conservatively if dense rail rows fall within short duration
-        if harvest_events:
-            pass
-        else:
-            harvest_events = [HarvestPulseEvent(start_s=0.0, end_s=replay_duration_s, power_mw=0.14)]
 
         ivs = admissible.parameter_intervals
-        nom_esr = float(ivs["esr_ohm"]["nominal"])
-        max_esr = float(ivs["esr_ohm"]["max"]) if ivs["esr_ohm"]["max"] is not None else 20.0
-        nom_eta = float(ivs["regulator_eff"]["nominal"])
-        min_eta = float(ivs["regulator_eff"]["min"]) if ivs["regulator_eff"]["min"] is not None else 0.70
+        # The diagnostic nominal fit is not necessarily an admitted candidate.
+        admitted = admissible.admissible_vectors[0]
+        nom_esr = float(admitted.esr_ohm)
+        max_esr = max(nom_esr, float(ivs["esr_ohm"]["max"]))
+        nom_eta = float(admitted.regulator_eff)
+        min_eta = min(nom_eta, float(ivs["regulator_eff"]["min"]))
 
         buf = ElectricalBufferConfig(
             capacitance_f=0.008,
