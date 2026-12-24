@@ -1,0 +1,694 @@
+{
+  "authority": "NONE",
+  "finite_grid": {
+    "cases_evaluated": 480,
+    "dimensions": {
+      "aligned": 2,
+      "energy_regime": 5,
+      "freshness": 3,
+      "healthy": 2,
+      "shared_root": 2,
+      "time_position": 4
+    },
+    "eligibility_mismatches": 0,
+    "note": "Independent conjunction oracle for eligibility within enumerated cases only; no core execution or physical clearance.",
+    "observed_recommendations": {
+      "INSUFFICIENT_EVIDENCE": 234,
+      "RECOMMEND_ALLOW": 2,
+      "RECOMMEND_DEFER": 122,
+      "RECOMMEND_DENY": 122
+    },
+    "oracle_expected_allow": 2
+  },
+  "named_cases": [
+    {
+      "case": "fresh_disjoint",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": 300000,
+        "observed_upper_nj": 350000,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "ELIGIBLE_FOR_CORE_CHECK",
+        "recommendation": "RECOMMEND_ALLOW",
+        "record_sha256": "118a6b3406f3be0b1483d7f4293fa2042c79f634e53a08884d960e3fc257c7f6",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "insufficient_charge",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 100000,
+            "available_upper_nj": 120000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 100000,
+            "available_upper_nj": 120000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": 100000,
+        "observed_upper_nj": 120000,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "SCREEN_ENERGY_INSUFFICIENT",
+        "recommendation": "RECOMMEND_DEFER",
+        "record_sha256": "9d5e432640e2d2e45266f4838cb3c7b9bc69e4c65b004a2ca55c9340bdfa684d",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "uncertain_charge",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 200000,
+            "available_upper_nj": 230000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 200000,
+            "available_upper_nj": 230000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": 200000,
+        "observed_upper_nj": 230000,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "SCREEN_ENERGY_UNCERTAIN",
+        "recommendation": "RECOMMEND_DEFER",
+        "record_sha256": "6475efc662084b413c87d9b611b3c1857425c4a3d587945c231a73d46ef70fa1",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "shared_dependency",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "SHARED_DECLARED_DEPENDENCY",
+        "recommendation": "INSUFFICIENT_EVIDENCE",
+        "record_sha256": "6802824ef803b25b4e8f8cdf856ac16fbb67f792ae120c6b760e9a28a66fcd68",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "sensor_unhealthy",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": false,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "UNHEALTHY_SOURCE",
+        "recommendation": "INSUFFICIENT_EVIDENCE",
+        "record_sha256": "390aba859e9b154d2fd596cf324b55581b2778b4a92e9b1dc37ff19b3de6b797",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "missing_source",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [],
+        "evidence_count": 1,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "MISSING_OR_EXTRA_EVIDENCE",
+        "recommendation": "INSUFFICIENT_EVIDENCE",
+        "record_sha256": "96bfd6f2e046402327750b29ffc46b98c35ad0933679ccb1b5c17255872d319a",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "future_sample",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 101,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 101,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "FUTURE_OBSERVATION",
+        "recommendation": "INSUFFICIENT_EVIDENCE",
+        "record_sha256": "fdbfd1401245eb836ae2f5f5b872f9e78870db3f35d637c053bde3a83b43257f",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "stale_sample",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 700,
+        "evaluation_ms": 550,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 0,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 0,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 3,
+        "latest_start_ms": 696,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "STALE_OBSERVATION",
+        "recommendation": "INSUFFICIENT_EVIDENCE",
+        "record_sha256": "c1fd98d2c505039a5058f352c0a4793330d5aa1d667843c4001fde6701c9874e",
+        "release_ms": 500,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "contradictory_intervals",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 400000,
+            "available_upper_nj": 450000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "DISJOINT_ENERGY_INTERVALS",
+        "recommendation": "INSUFFICIENT_EVIDENCE",
+        "record_sha256": "a886ecf0e7bf21047677a673a69c340428999585cff30e13ae6fb55ffbf400f4",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "too_uncertain",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 250000,
+            "available_upper_nj": 400001,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": 250000,
+        "observed_upper_nj": 400001,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "EXCESSIVE_UNCERTAINTY",
+        "recommendation": "INSUFFICIENT_EVIDENCE",
+        "record_sha256": "b19ee5d708c8750c84b9fde8ec45a5eb9e9fb3d165fcfab3eb85969d5c52b7c3",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "not_released",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 700,
+        "evaluation_ms": 100,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 3,
+        "latest_start_ms": 696,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "NOT_RELEASED",
+        "recommendation": "RECOMMEND_DEFER",
+        "record_sha256": "178ba8a892f58d15a7d2ce2919f4959d99b25b9dd0943da0e08259060a1d1d39",
+        "release_ms": 500,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "latest_start_no_charge",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 196,
+        "evidence": [
+          {
+            "available_lower_nj": 100000,
+            "available_upper_nj": 120000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 196,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 100000,
+            "available_upper_nj": 120000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 196,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": 100000,
+        "observed_upper_nj": 120000,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "BOUND_NOT_MET_AT_LATEST_START",
+        "recommendation": "RECOMMEND_DENY",
+        "record_sha256": "3e154bc70265d203f3447ae44f6b9a510217519aa573255fc1d1d0e77996eb73",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    },
+    {
+      "case": "missed_latest_start",
+      "record": {
+        "authority": "NONE",
+        "classification": "SYNTHETIC_ADVISORY_ONLY",
+        "core_admission_required": true,
+        "deadline_ms": 200,
+        "evaluation_ms": 197,
+        "evidence": [
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_buffer_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "buffer_estimate"
+          },
+          {
+            "available_lower_nj": 300000,
+            "available_upper_nj": 350000,
+            "dependency_roots": [
+              "declared_ledger_root"
+            ],
+            "healthy": true,
+            "observed_at_ms": 100,
+            "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+            "source_id": "ledger_estimate"
+          }
+        ],
+        "evidence_count": 2,
+        "future_harvest_credit_nj": 0,
+        "job_id": 0,
+        "latest_start_ms": 196,
+        "minimum_screen_energy_nj": 214000,
+        "observed_lower_nj": null,
+        "observed_upper_nj": null,
+        "plugin_id": "kinetic-mesh-aerospace-assurance",
+        "policy_sha256": "7186b8dd1441406ab2bbcbec60a94b90a75dac139fccec3ec6ef3384a8eb86e6",
+        "policy_version": "6C.1",
+        "reason": "DEADLINE_IMPOSSIBLE",
+        "recommendation": "RECOMMEND_DENY",
+        "record_sha256": "acf34b10c7f432bbf32273cac9e02ac873570266abc3116089fd2bdbd30b94a7",
+        "release_ms": 0,
+        "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce",
+        "schema": "kinetic-mesh.aerospace-advisory.1",
+        "scope": "offline_synthetic_civilian_noncritical_wearable_telemetry",
+        "task_id": "motion_log"
+      }
+    }
+  ],
+  "policy": {
+    "authority": "NONE",
+    "core_admission_required": true,
+    "declared_dependency_rule": "DISJOINT_DECLARED_ROOTS_NOT_PHYSICAL_PROOF",
+    "energy_screen": "ACTIVE_PLUS_STARTUP_PLUS_EXECUTION_OVERHEAD_ONLY",
+    "future_harvest_credit_nj": 0,
+    "max_age_ms": 250,
+    "max_envelope_width_nj": 100000,
+    "policy_version": "6C.1",
+    "required_sources": [
+      "buffer_estimate",
+      "ledger_estimate"
+    ]
+  },
+  "schema": "kinetic-mesh.phase6c.advisory-evidence.1",
+  "scope": "FINITE_SYNTHETIC_INPUT_SCREEN_ONLY"
+}

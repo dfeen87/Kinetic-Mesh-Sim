@@ -1,0 +1,25 @@
+{
+  "commands": [
+    "PYTHONPATH=src python -m pytest -q tests/test_aerospace_phase6a.py tests/test_aerospace_phase6b.py tests/test_aerospace_phase6c.py",
+    "PYTHONPATH=src python research/phase6c/replay.py"
+  ],
+  "parent_commit": "50b6800d67c32fc9539e39d5acddd32734adedb6",
+  "qualification": {
+    "eligibility_mismatches": 0,
+    "finite_grid_evaluated": 480,
+    "focused_tests_failed": 0,
+    "full_suite_rerun": false,
+    "phase6a_tests_passed": 31,
+    "phase6b_tests_passed": 62,
+    "phase6c_tests_passed": 37,
+    "same_environment_replay_byte_identical": true
+  },
+  "schema": "kinetic-mesh.phase6c.manifest.1",
+  "sha256": {
+    "docs/PHASE6C_AEROSPACE_ADVISORY.md": "e2bffe0564be923ab3ec1cc23fec91be0f2b56a324399456f49398e4621b05d4",
+    "research/phase6c/advisory_evidence.json": "29a551b11c393101da99e72e46acb3cffde48f727028012002cdf42468a53f7d",
+    "research/phase6c/replay.py": "83db378caa152a58b858a2aaa563701233eb436fe8e53aac4b18d6a20cc16dcb",
+    "src/kinetic_mesh/plugins/aerospace_governance.py": "8b31eccc0543ed1db6026af724aa0a7b1eadbe573d216e71e50c1f163214abaf",
+    "tests/test_aerospace_phase6c.py": "47498941dbde0096e8db44a5735c52737c6988ee3dc7bc91e62bdcddc0597fbc"
+  }
+}
