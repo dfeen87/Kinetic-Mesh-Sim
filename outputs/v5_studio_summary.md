@@ -1,0 +1,10 @@
+# Kinetic-Mesh-Sim V5 Engineering Summary (`36187f285b7f1e19`)
+
+- **Optimizer Recommendation Qualification Status (not selected subset):** `SHORT_HORIZON_INITIAL_CHARGE_DRAINED`
+- **Notice:** Model uses assumed/literature parameters & synthetic fixtures (`measured=0`). NOT physical hardware certification.
+- **Analysis scope:** `{"badge_applies_to": "optimizer_recommendation_only_not_selected_subset", "selected_runtime": {"duration_s": 12.0, "initial_soc": 0.25, "buffer": {"capacitance_f": 0.008, "v_max_v": 5.0, "v_min_cutoff_v": 1.8, "esr_ohm": 2.5, "max_discharge_current_ma": 40.0, "regulator_efficiency": 0.86, "leakage_power_mw": 0.005}, "task_ids": ["imu_sample", "ble_beacon", "flash_log"]}, "recommended_runtime": {"duration_s": 10.0, "initial_soc": 0.5, "cold_start_probe_soc": 0.0, "candidate_zones": ["teng:thighs", "teng:torso_side_panels", "teng:upper_arms", "teng:shoulder_seams", "teng:inner_knee", "piezo:knees", "piezo:hips", "piezo:shoulders", "piezo:elbows", "piezo:lower_back", "piezo:heel", "piezo:metatarsal_head", "piezo:lateral_forefoot"], "buffer": "Optimizer-selected capacitance, calibrated ESR/efficiency, standard wearable voltage/current/leakage; not selected buffer controls"}, "waterfall_and_durability": "full_mesh_baseline_not_selected_subset"}`
+- **Selected Zones:** `['piezo:heel', 'piezo:lateral_forefoot', 'piezo:metatarsal_head']` (`42.5 g`, wearable `0.1352 mW`)
+- **Optimization Status:** `FEASIBLE` (Checked finite realizations: `96`)
+- **Nominal Optimum:** `('piezo:heel', 'piezo:lateral_forefoot', 'piezo:metatarsal_head')` (Fails under uncertainty: `True`)
+- **Uncertainty-Qualified Design:** `('piezo:heel', 'piezo:lateral_forefoot', 'piezo:metatarsal_head', 'teng:inner_knee')` (`SHORT_HORIZON_INITIAL_CHARGE_DRAINED`)
+- **Differential Replay (Python vs C17):** `delta_completed=0`, `C17 mean admission=2384.74 ns`, `MCU=UNAVAILABLE`

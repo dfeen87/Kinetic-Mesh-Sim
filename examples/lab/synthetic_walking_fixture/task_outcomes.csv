@@ -1,0 +1,4 @@
+job_id,task_id,category,arrival_s,deadline_s,observed_decision,observed_completed,observed_energy_j,observed_v_min_v
+1,imu_sample,sensing,0.0,0.1,ALLOW,true,2.7e-05,3.18
+2,ble_beacon,wireless,0.0,0.2,ALLOW,true,6e-05,3.14
+3,flash_log,logging,0.0,0.25,ALLOW,true,4.8e-05,3.11

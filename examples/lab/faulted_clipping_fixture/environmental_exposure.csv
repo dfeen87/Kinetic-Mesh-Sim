@@ -1,0 +1,8 @@
+record_id,split,timestamp_s,temperature_c,humidity_rh,sweat_level,wash_cycles,flex_cycles,impact_cycles,sweat_hours,observed_encap_retention,uncertainty_retention
+env_0,calibration,0.5,22.0,0.38,0.12,0,0,0,0.0,1.0,0.025
+env_1,calibration,2.5,22.0,0.42,0.18,2,5000,2400,0.8,0.9776,0.025
+env_2,calibration,4.5,24.0,0.48,0.25,5,12500,6000,2.0,0.945,0.025
+env_3,calibration,6.5,27.0,0.72,0.65,18,45000,21600,7.2,0.8157,0.025
+env_4,calibration,8.5,31.0,0.86,0.82,35,87500,42000,14.0,0.6729,0.025
+env_5,validation,10.5,23.0,0.45,0.2,4,10000,4800,1.6,0.9557,0.025
+env_6,validation,12.5,32.0,0.9,0.88,45,112500,54000,18.0,0.6009,0.025

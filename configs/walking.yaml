@@ -1,0 +1,39 @@
+# First-order engineering motion profile: steady walking (~1.8 Hz steps)
+# All parameters represent first-order modeling assumptions prior to bench calibration.
+name: walking
+description: "Steady brisk walking (~1.8 Hz step cadence, low impact force, mild fabric friction)"
+duration_s: 1800.0
+random_seed: 42
+
+kinematics:
+  stride_freq_hz: 1.80
+  arm_swing_intensity: 0.42
+  torso_rotation_intensity: 0.30
+  heel_impact_force_n: 780.0
+  forefoot_push_force_n: 680.0
+  lateral_cut_intensity: 0.05
+  jump_rate_hz: 0.00
+  impact_variance: 0.08
+
+garment_and_environment:
+  garment_fit_factor: 0.85
+  humidity_rh: 0.45
+  sweat_level: 0.15
+  encapsulation_protection: 0.78
+  wash_cycles: 5
+  flex_cycles: 15000
+
+subsystems:
+  teng_pair: fluoropolymer_nylon
+  piezo_material: pvdf_film
+  bus_material: silver_nanowire
+  bypass_to_sense: false
+
+faults:
+  disabled_teng_cells: []
+  cracked_buses: []
+  ankle_coupler_disconnected: false
+  ankle_coupler_corrosion_ohm: 0.0
+  board_dirt_level: 0.02
+  board_moisture_level: 0.02
+  alignment_error: 0.03
