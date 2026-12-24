@@ -1205,7 +1205,6 @@ def run_v5_end_to_end_walkthrough(
     from kinetic_mesh.lab_integration import (
         HILReplayAdapter,
         LabValidationError,
-        generate_example_lab_fixtures,
         list_lab_qualification_templates,
         load_and_validate_lab_bundle,
     )
@@ -1213,7 +1212,16 @@ def run_v5_end_to_end_walkthrough(
 
     out_p = Path(output_dir)
     out_p.mkdir(parents=True, exist_ok=True)
-    fixtures = generate_example_lab_fixtures(REPO_ROOT / "examples" / "lab" if "REPO_ROOT" in globals() else "examples/lab")
+    fixture_root = Path(__file__).resolve().parents[2] / "examples" / "lab"
+    fixtures = {
+        "clean_fixture": fixture_root / "synthetic_walking_fixture",
+        "faulted_fixture": fixture_root / "faulted_clipping_fixture",
+    }
+    # Read the checked-in synthetic evidence; do not regenerate it in place.
+    # If the checkout lacks the fixtures, refuse rather than manufacture input.
+    for fixture in fixtures.values():
+        if not (fixture / "manifest.json").is_file():
+            raise LabValidationError(f"MISSING_REPLAY_FIXTURE: {fixture}")
     clean_dir = Path(lab_bundle_dir) if lab_bundle_dir else fixtures["clean_fixture"]
 
     bundle = load_and_validate_lab_bundle(clean_dir)
@@ -1229,13 +1237,24 @@ def run_v5_end_to_end_walkthrough(
     prof_w, _ = load_profile(Path(__file__).resolve().parents[2] / "configs" / "walking.yaml")
     v4_study = run_v4_integrated_study(prof_w, seed=seed)
 
-    # Differential comparison specifically on the selected V4.1 recommended design or baseline
-    sel_diff = replay_workload_differential(
-        duration_s=10.0,
-        harvest_events=build_wearable_harvest_events(replace(prof_w, duration_s=10.0), 0.1355e-3 * 10.0),
-        initial_buffer_soc=0.25,
-        precharged_already_awake=False,
-    )
+    # Illustrative matched admission replay at the computed candidate's
+    # worst sampled average, not a replay of each qualified realization.
+    rec = v4_study["optimization_under_uncertainty"]["recommended_uncertainty_aware"]
+    sel_diff = None
+    if rec is not None:
+        computed_mw = rec["worst_case_wearable_avg_mw"]
+        sel_diff = replay_workload_differential(
+            duration_s=10.0,
+            harvest_events=build_wearable_harvest_events(
+                replace(prof_w, duration_s=10.0), computed_mw * 1e-3 * 10.0),
+            initial_buffer_soc=0.25,
+            precharged_already_awake=False,
+        )
+        sel_diff["input_scope"] = {
+            "kind": "synthetic_matched_admission_replay_at_computed_sampled_average",
+            "zone_ids": rec["zone_ids"], "wearable_average_mw": computed_mw,
+            "not_full_workload_contract_validation": True,
+        }
 
     boot = get_studio_bootstrap()
     studio_res = run_studio_analysis({**boot["default_request"], "seed": seed})

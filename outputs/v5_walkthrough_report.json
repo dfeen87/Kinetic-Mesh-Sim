@@ -43,13 +43,13 @@
         "data_source_type": "synthetic_noisy",
         "seed": 42,
         "nominal_fit": {
-          "teng_conv_eff": 0.05191433139601074,
-          "moisture_coeff": 3.560903751295175,
-          "piezo_conv_eff": 0.04039301247541294,
+          "teng_conv_eff": 0.05191433137846986,
+          "moisture_coeff": 3.560903747397273,
+          "piezo_conv_eff": 0.0403930124741536,
           "bus_ohm_per_m": 1.5000000000000002,
           "esr_ohm": 3.200247964767758,
           "regulator_eff": 0.8599999999996311,
-          "encap_wash_decay": 0.010974620997589838
+          "encap_wash_decay": 0.010974621003438875
         },
         "parameter_intervals": {
           "teng_conv_eff": {
@@ -120,7 +120,7 @@
           38.1236,
           17.1217,
           17.1103,
-          2.1921
+          2.1922
         ],
         "correlated_pairs": [],
         "non_identifiable_parameters": [
@@ -158,49 +158,49 @@
           {
             "rms_sigma": 0.2126,
             "params": {
-              "teng_conv_eff": 0.05191433139601074,
-              "moisture_coeff": 3.560903751295175,
-              "piezo_conv_eff": 0.04039301247541294,
+              "teng_conv_eff": 0.05191433137846986,
+              "moisture_coeff": 3.560903747397273,
+              "piezo_conv_eff": 0.0403930124741536,
               "bus_ohm_per_m": 1.5000000000000002,
               "esr_ohm": 3.200247964767758,
               "regulator_eff": 0.8599999999996311,
-              "encap_wash_decay": 0.010974620997589838
+              "encap_wash_decay": 0.010974621003438875
             }
           },
           {
             "rms_sigma": 0.2246,
             "params": {
-              "teng_conv_eff": 0.05149170784406538,
-              "moisture_coeff": 3.5029970196306635,
-              "piezo_conv_eff": 0.04038332919163851,
+              "teng_conv_eff": 0.0514917075462098,
+              "moisture_coeff": 3.5029969710805595,
+              "piezo_conv_eff": 0.040383329201490556,
               "bus_ohm_per_m": 1.5,
               "esr_ohm": 3.380133049324407,
               "regulator_eff": 0.8610240677660556,
-              "encap_wash_decay": 0.01116493031677615
+              "encap_wash_decay": 0.011164930328683072
             }
           },
           {
             "rms_sigma": 0.2494,
             "params": {
-              "teng_conv_eff": 0.051461359582482,
-              "moisture_coeff": 3.5666653865578755,
-              "piezo_conv_eff": 0.04019719653065125,
+              "teng_conv_eff": 0.0514613584165592,
+              "moisture_coeff": 3.566665197711551,
+              "piezo_conv_eff": 0.04019719657118205,
               "bus_ohm_per_m": 1.5,
               "esr_ohm": 3.0614910785979004,
               "regulator_eff": 0.8594607964244515,
-              "encap_wash_decay": 0.01100228414679881
+              "encap_wash_decay": 0.011002284179068168
             }
           },
           {
             "rms_sigma": 0.3654,
             "params": {
-              "teng_conv_eff": 0.05252851986554305,
-              "moisture_coeff": 3.503550755719277,
-              "piezo_conv_eff": 0.041051749733779744,
-              "bus_ohm_per_m": 16.972099766391583,
+              "teng_conv_eff": 0.052528522965340704,
+              "moisture_coeff": 3.503551254109073,
+              "piezo_conv_eff": 0.04105174962048072,
+              "bus_ohm_per_m": 16.972099800032282,
               "esr_ohm": 3.238318240501712,
               "regulator_eff": 0.8619597039628445,
-              "encap_wash_decay": 0.011242661269997239
+              "encap_wash_decay": 0.011242661204164872
             }
           }
         ],
@@ -333,7 +333,7 @@
           "interrupted": 0,
           "brownout_count": 0,
           "weighted_useful_work_j": 0.008232,
-          "final_buffer_energy_j": 0.099623592,
+          "final_buffer_energy_j": 0.099866885,
           "useful_by_category_j": {
             "sensing": 0.00108,
             "inference": 0.0,
@@ -347,7 +347,7 @@
             "SHED": 0,
             "INSUFFICIENT_EVIDENCE": 0
           },
-          "wall_clock_ms": 10.156
+          "wall_clock_ms": 19.262
         },
         "c17_portable_runtime": {
           "completed": 70,
@@ -356,7 +356,7 @@
           "interrupted": 0,
           "brownout_count": 0,
           "weighted_useful_work_j": 0.008232,
-          "final_buffer_energy_j": 0.099623592,
+          "final_buffer_energy_j": 0.099866885,
           "useful_by_category_j": {
             "sensing": 0.00108,
             "inference": 0.0,
@@ -371,9 +371,9 @@
             "SHED": 0
           },
           "admission_calls": 70,
-          "mean_admission_ns": 1655.3,
-          "replay_wall_clock_ms": 3.703,
-          "conservation_residual_j": -4.3298697960381105e-15
+          "mean_admission_ns": 3318.64,
+          "replay_wall_clock_ms": 7.582,
+          "conservation_residual_j": -7.771561172376096e-16
         },
         "differential_comparison": {
           "completed_delta_c17_minus_python": 0,
@@ -408,8 +408,8 @@
       "stiffness_proxy_score": 3.6,
       "thermal_burden_proxy_score": 1.5,
       "routing_topology_label": "shoe_internal_only",
-      "worst_case_wearable_energy_j": 0.24384972180550035,
-      "worst_case_wearable_avg_mw": 0.13547206766972242,
+      "worst_case_wearable_energy_j": 0.24384972167629929,
+      "worst_case_wearable_avg_mw": 0.13547206759794406,
       "critical_tasks_arrived": 140,
       "critical_deadlines_met": 140,
       "critical_deadline_hit_rate": 1.0,
@@ -460,8 +460,8 @@
       "stiffness_proxy_score": 2.4,
       "thermal_burden_proxy_score": 1.1,
       "routing_topology_label": "shoe_internal_only",
-      "worst_case_wearable_energy_j": 0.23723751130464338,
-      "worst_case_wearable_avg_mw": 0.13179861739146856,
+      "worst_case_wearable_energy_j": 0.2372375111789457,
+      "worst_case_wearable_avg_mw": 0.1317986173216365,
       "critical_tasks_arrived": 140,
       "critical_deadlines_met": 140,
       "critical_deadline_hit_rate": 1.0,
@@ -506,17 +506,20 @@
   },
   "portable_c17_runtime": {
     "host_footprint_and_latency": {
-      "host_platform": "Darwin-arm64",
+      "host_platform": "Linux-x86_64",
       "compiler": "cc -std=c17 -O2 -Wall -Wextra -Werror -pedantic",
-      "host_ns_per_admission": 581.8,
+      "compiler_requirements": "ISO C17 with __uint128_t 128-bit unsigned intermediate extension (GCC/Clang 64-bit targets; not universally supported on constrained 8/16/32-bit MCUs without software u128 support)",
+      "authority_digest_scope": "NON_CRYPTOGRAPHIC_FNV1A_STRUCTURAL_INTEGRITY_TAG (not malicious trusted-memory protection)",
+      "host_ns_per_admission": 1122.66,
       "benchmark_iterations": 50000,
-      "shlib_file_bytes": 34992,
-      "host_binary_file_bytes": 35224,
-      "size_command_output": "__TEXT\t__DATA\t__OBJC\tothers\tdec\thex\n16384\t0\t0\t32768\t49152\tc000",
-      "ram_sizeof_kernel_state_bytes": 3232,
+      "shlib_file_bytes": 29160,
+      "host_binary_file_bytes": 29848,
+      "size_command_output": "text\t   data\t    bss\t    dec\t    hex\tfilename\n  17805\t    656\t      8\t  18469\t   4825\tlibkm_rt.so",
+      "ram_sizeof_kernel_state_bytes": 3752,
       "ram_sizeof_cert_bytes": 136,
       "ram_sizeof_bounds_bytes": 96,
       "hal_mode": "HOST_ONLY_MOCK_HAL",
+      "host_timing_telemetry_non_reproducible": true,
       "mcu_timing_benchmark": "UNAVAILABLE (do NOT infer MCU cycles or wall time from host)",
       "mcu_energy_benchmark": "UNAVAILABLE (physical bench measurement required)"
     },
@@ -530,7 +533,7 @@
         "interrupted": 0,
         "brownout_count": 0,
         "weighted_useful_work_j": 0.009087,
-        "final_buffer_energy_j": 0.011785034,
+        "final_buffer_energy_j": 0.011784754,
         "useful_by_category_j": {
           "sensing": 0.00108,
           "inference": 0.00036,
@@ -544,7 +547,7 @@
           "SHED": 7,
           "INSUFFICIENT_EVIDENCE": 0
         },
-        "wall_clock_ms": 14.002
+        "wall_clock_ms": 51.346
       },
       "c17_portable_runtime": {
         "completed": 78,
@@ -553,7 +556,7 @@
         "interrupted": 0,
         "brownout_count": 0,
         "weighted_useful_work_j": 0.009087,
-        "final_buffer_energy_j": 0.011785034,
+        "final_buffer_energy_j": 0.011784754,
         "useful_by_category_j": {
           "sensing": 0.00108,
           "inference": 0.00036,
@@ -568,9 +571,9 @@
           "SHED": 7
         },
         "admission_calls": 114,
-        "mean_admission_ns": 2245.67,
-        "replay_wall_clock_ms": 4.917,
-        "conservation_residual_j": 2.3245294578089215e-16
+        "mean_admission_ns": 2275.62,
+        "replay_wall_clock_ms": 7.226,
+        "conservation_residual_j": 2.636779683484747e-16
       },
       "differential_comparison": {
         "completed_delta_c17_minus_python": 0,
@@ -580,7 +583,17 @@
         "c17_never_exceeds_python_optimism": true,
         "fixed_point_rounding_policy": "demand_ceil_supply_floor_exact_u128"
       },
-      "mcu_benchmark_status": "UNAVAILABLE (host arm64/x86_64 execution only)"
+      "mcu_benchmark_status": "UNAVAILABLE (host arm64/x86_64 execution only)",
+      "input_scope": {
+        "kind": "synthetic_matched_admission_replay_at_computed_sampled_average",
+        "zone_ids": [
+          "piezo:heel",
+          "piezo:lateral_forefoot",
+          "piezo:metatarsal_head"
+        ],
+        "wearable_average_mw": 0.13547206759794406,
+        "not_full_workload_contract_validation": true
+      }
     }
   },
   "studio_verification": {

@@ -597,7 +597,7 @@ def measure_c17_host_footprint_and_latency() -> Dict[str, Any]:
     proc = subprocess.run([str(bin_path)], capture_output=True, text=True, check=True)
     bench = json.loads(proc.stdout)["c17_benchmark"]
 
-    size_proc = subprocess.run(["size", str(shlib_path)], capture_output=True, text=True, check=False)
+    size_proc = subprocess.run(["size", shlib_path.name], cwd=shlib_path.parent, capture_output=True, text=True, check=False)
     return {
         "host_platform": f"{platform.system()}-{platform.machine()}",
         "compiler": "cc -std=c17 -O2 -Wall -Wextra -Werror -pedantic",

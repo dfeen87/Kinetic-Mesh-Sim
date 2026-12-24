@@ -120,6 +120,8 @@ kinetic-mesh-studio
 
 ## V5 Embedded Runtime, Lab Integration & Local Design Studio (`v0.5.0`)
 
+Run from a source checkout using an editable install (`python -m pip install -e .`); the Studio fixtures, YAML profiles, and native build sources are repository resources. Standalone wheel distribution is not qualified. Requires a C17 compiler supporting the 128-bit unsigned integer extension, plus Make.
+
 > **Uncalibrated Research Reference Notice:** Zero physical hardware or human-subjects trials are claimed (`counts["measured"] == 0` across `42` tracked parameters; MCU timing/energy benchmarks are explicitly `UNAVAILABLE` under host-only HAL mocks). Full documentation lives in [`docs/V5_ENGINEERING_REPORT.md`](docs/V5_ENGINEERING_REPORT.md) and [`docs/LAB_PROTOCOLS_V5.md`](docs/LAB_PROTOCOLS_V5.md).
 
 1. **Portable C17 Certified Runtime ([embedded/c17/](embedded/c17/Makefile), [embedded_bridge.py](src/kinetic_mesh/embedded_bridge.py)):** Implements [`schemas/embedded_contract.v5.json`](schemas/embedded_contract.v5.json) in checked `uint64_t`/`__uint128_t` integer units (`nJ`, `uV`, `uA`, `mOhm`, `uF`, `us`), HAL abstraction ([km_hal.h](embedded/c17/include/km_hal.h) + host mock), host-mock journal recovery and host-only admission benchmarks. The differential replay compares native admission against Python V4.1 while using the shared Python circuit executor; it does not qualify full native dispatch or physical hardware. See [the Phase 5.1 qualification checkpoint](docs/V5_1_QUALIFICATION.md).
