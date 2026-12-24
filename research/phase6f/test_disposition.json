@@ -1,0 +1,44 @@
+{
+  "asan_ubsan_host_admission_smoke": {
+    "calls": 50000,
+    "leak_sanitizer_enabled": false,
+    "scope": "host admission executable only",
+    "status": "PASS"
+  },
+  "distinct_cases_passed_across_runs": 331,
+  "hosted_ci": "NOT_EXECUTED_FOR_THIS_CHECKPOINT",
+  "original_partition": {
+    "error": "importlib.metadata.PackageNotFoundError: No package metadata was found for kinetic-mesh-sim",
+    "failed": 1,
+    "failed_case": "tests/test_v3_suite.py::test_license_version_fit_hash_and_infeasible_study_guarantees",
+    "passed": 120,
+    "remedy": "python -m pip install -e . --no-deps",
+    "same_test_retest_failed": 0,
+    "same_test_retest_passed": 1,
+    "same_test_retest_wall_s": 5.2,
+    "source_or_test_change_to_resolve": false,
+    "tests": 121,
+    "wall_s": 337.63
+  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "plugin_partition": {
+    "failed": 0,
+    "passed": 210,
+    "wall_s": 38.76
+  },
+  "python": "3.12.16",
+  "qualification_replay_byte_identical": true,
+  "schema": "kinetic-mesh.phase6f.local-test-disposition.1",
+  "single_clean_full_invocation": false,
+  "strict_native_build": "PASS",
+  "versions": {
+    "kinetic-mesh-sim": "0.5.0",
+    "matplotlib": "3.10.8",
+    "numpy": "2.3.5",
+    "pytest": "9.2.0",
+    "pyyaml": "6.0.3",
+    "scipy": "1.17.0",
+    "z3-solver": "5.5.0.0"
+  },
+  "visual_browser_render": "UNAVAILABLE_HOST_BROWSER_EXECUTABLE"
+}

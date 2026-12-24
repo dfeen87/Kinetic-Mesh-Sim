@@ -1,0 +1,214 @@
+{
+  "authority": "NONE",
+  "history": {
+    "baseline_commit": "f654874fd497057092829d467590844a93198b57",
+    "baseline_manifest": {
+      "outputs": 4,
+      "source_inputs": 64
+    },
+    "historical_entries_verified": 26,
+    "historical_manifest_files_unchanged": 4,
+    "historical_phases": [
+      {
+        "commit": "7aae5a689dca8cb15c054975dab3affef4ba7bbf",
+        "manifest_present": false,
+        "phase": "6A",
+        "verified_entries": 6
+      },
+      {
+        "commit": "50b6800d67c32fc9539e39d5acddd32734adedb6",
+        "manifest_present": true,
+        "phase": "6B",
+        "verified_entries": 5
+      },
+      {
+        "commit": "13748820245556c55c757bba2648d82eb0c88d03",
+        "manifest_present": true,
+        "phase": "6C",
+        "verified_entries": 5
+      },
+      {
+        "commit": "f9d5eab8946045bcea181b84b40d966857105b9e",
+        "manifest_present": true,
+        "phase": "6D",
+        "verified_entries": 4
+      },
+      {
+        "commit": "5583fe7f57c8a7a936ce0557fef71bb24c1afb71",
+        "manifest_present": true,
+        "phase": "6E",
+        "verified_entries": 6
+      }
+    ],
+    "latest_unique_entries_verified": 24,
+    "superseded_paths": [
+      {
+        "historical_phase": "6D",
+        "path": "src/kinetic_mesh/plugins/aerospace_fault_lab.py",
+        "replacement_phase": "6E"
+      },
+      {
+        "historical_phase": "6C",
+        "path": "src/kinetic_mesh/plugins/aerospace_governance.py",
+        "replacement_phase": "6E"
+      }
+    ]
+  },
+  "limitations": [
+    "No aerospace hardware, flight-control, life-support or measured device qualification.",
+    "No task dispatch by the plugin or 6D reset snapshot experiment.",
+    "Declared dependency roots do not establish physical independence.",
+    "Hypothetical advisory conjunctions do not measure task completion or actual availability.",
+    "Host timing is archival telemetry, not MCU, GPU or physical power evidence."
+  ],
+  "qualification_status": "SYNTHETIC_EVIDENCE_REPLAY_VERIFIED",
+  "replay": {
+    "phase6a_historical_profile_matches": 4,
+    "phase6a_record_sha256": "f8d8eaa95ddc7e994a7c5e6b8f9cb743123caee616eddf159011d1951f9aab74",
+    "phase6b": {
+      "scenarios": [
+        {
+          "complete_window_jobs": 55,
+          "energy_nj": 2796000,
+          "profile": "steady_wearable",
+          "scenario_sha256": "eb0841bf0646675738857276df77840cc55b433ab7c18a30a6e2247897e5edce"
+        },
+        {
+          "complete_window_jobs": 55,
+          "energy_nj": 2796000,
+          "profile": "intermittent_wearable",
+          "scenario_sha256": "e2fe6de7457abb32979c097b7c4129b9af59a0a5a6d549b13df7f1d9e3d5d6d1"
+        },
+        {
+          "complete_window_jobs": 55,
+          "energy_nj": 1675750,
+          "profile": "attenuated_wearable",
+          "scenario_sha256": "fa1f8acc6e67891e79cb9e9d2ddfa003dec548f1cd4537c7a288600352853fc9"
+        },
+        {
+          "complete_window_jobs": 55,
+          "energy_nj": 0,
+          "profile": "rest_zero_harvest",
+          "scenario_sha256": "21bac53a3301436a19c86352b400b2d9a08b1f5be17a9a328ee7e12492e1ebab"
+        }
+      ],
+      "zero_charge_zero_harvest_control": {
+        "adaptive_completed": 0,
+        "adaptive_conservation_residual_j": 0.0,
+        "arrived": 55,
+        "fixed_completed": 0,
+        "fixed_conservation_residual_j": 0.0,
+        "initial_buffer_soc": 0.0
+      }
+    },
+    "phase6c": {
+      "cases_evaluated": 480,
+      "dimensions": {
+        "aligned": 2,
+        "energy_regime": 5,
+        "freshness": 3,
+        "healthy": 2,
+        "shared_root": 2,
+        "time_position": 4
+      },
+      "eligibility_mismatches": 0,
+      "note": "Independent conjunction oracle for eligibility within enumerated cases only; no core execution or physical clearance.",
+      "observed_recommendations": {
+        "INSUFFICIENT_EVIDENCE": 234,
+        "RECOMMEND_ALLOW": 2,
+        "RECOMMEND_DEFER": 122,
+        "RECOMMEND_DENY": 122
+      },
+      "oracle_expected_allow": 2
+    },
+    "phase6d": {
+      "advisory_dispositions": {
+        "INSUFFICIENT_EVIDENCE": 2976,
+        "RECOMMEND_ALLOW": 82,
+        "RECOMMEND_DEFER": 14
+      },
+      "core_decisions": {
+        "ALLOW": 768,
+        "DEFER": 768,
+        "INSUFFICIENT_EVIDENCE": 1536
+      },
+      "fault_cardinality_summary": [
+        {
+          "advisory_eligible": 82,
+          "core_allow": 24,
+          "core_and_advisory": 24,
+          "evaluated": 96,
+          "injected_fault_count": 0,
+          "naive_eligible": 82
+        },
+        {
+          "advisory_eligible": 0,
+          "core_allow": 120,
+          "core_and_advisory": 0,
+          "evaluated": 480,
+          "injected_fault_count": 1,
+          "naive_eligible": 410
+        },
+        {
+          "advisory_eligible": 0,
+          "core_allow": 240,
+          "core_and_advisory": 0,
+          "evaluated": 960,
+          "injected_fault_count": 2,
+          "naive_eligible": 820
+        },
+        {
+          "advisory_eligible": 0,
+          "core_allow": 240,
+          "core_and_advisory": 0,
+          "evaluated": 960,
+          "injected_fault_count": 3,
+          "naive_eligible": 820
+        },
+        {
+          "advisory_eligible": 0,
+          "core_allow": 120,
+          "core_and_advisory": 0,
+          "evaluated": 480,
+          "injected_fault_count": 4,
+          "naive_eligible": 410
+        },
+        {
+          "advisory_eligible": 0,
+          "core_allow": 24,
+          "core_and_advisory": 0,
+          "evaluated": 96,
+          "injected_fault_count": 5,
+          "naive_eligible": 82
+        }
+      ],
+      "hidden_bias_positive_core_veto": 36,
+      "oracle_mismatches": 0,
+      "rows_sha256": "812105b1168263d6c83638bfca548633ce3c58ad03e67f5f7ac6aa0f56c20679",
+      "state_or_semantic_changes": 0,
+      "totals": {
+        "advisory_eligible": 82,
+        "advisory_positive_core_veto": 58,
+        "core_allow": 768,
+        "core_and_advisory": 24,
+        "core_and_naive": 768,
+        "core_eligible_advisory_withheld": 744,
+        "evaluated": 3072,
+        "naive_eligible": 2624,
+        "naive_positive_core_veto": 1856
+      }
+    },
+    "phase6e": {
+      "current_full_reference_prepared_byte_identical": true,
+      "full_report_sha256": "a35905b231b72fd93edd435baf50d39a88e86c1600a75e38b790ab1b675f8a7e",
+      "recorded_host_median_prepared_ns": 1070609384,
+      "recorded_host_median_ratio": 12.089174084803277,
+      "recorded_host_median_reference_ns": 12942783220,
+      "recorded_pairs": 3,
+      "timing_reexecuted_in_6f": false
+    }
+  },
+  "report_sha256": "f8ab08a63391da4359ad4dbb5c530db3639e18b0e9589aa543d9d64fcd16d3f8",
+  "schema": "kinetic-mesh.phase6f.qualification.1",
+  "scope": "OFFLINE_SYNTHETIC_NONCRITICAL_CIVILIAN_WEARABLE_RESEARCH"
+}

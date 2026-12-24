@@ -132,6 +132,36 @@ Run from a source checkout using an editable install (`python -m pip install -e 
 
 ---
 
+## Optional Kinetic Mesh Aerospace Assurance — Phase 6A–6F research extension
+
+**Offline synthetic civilian noncritical wearable research only.** This opt-in
+companion leaves the original simulator, runtime authority and default
+Engineering Studio unchanged. It is inspired by AILEE's evidence/authority
+separation without coupling to AILEE or controlling any hardware. No aerospace
+certification, flight-control, life-support, clinical or device-performance claims.
+
+- Generate four matched synthetic supply fixtures and three local, noncritical task templates.
+- Inspect evidence-aware advisory recommendations (every record has `authority=NONE`).
+- Reproduce the 3,072 independent reset-snapshot compound-failure comparison.
+- View the archived host optimization and final historical manifest reconciliation.
+
+```bash
+python -m kinetic_mesh.plugins.aerospace_assurance --describe
+python -m kinetic_mesh.plugins.aerospace_scenarios --scenario intermittent_wearable
+python -m kinetic_mesh.plugins.aerospace_governance --demo
+python -m kinetic_mesh.plugins.aerospace_fault_lab --summary
+python -m kinetic_mesh.plugins.aerospace_studio --report research/phase6f/qualification_report.json --output aerospace-report.html
+```
+
+Open the generated HTML locally in a browser. The static report is read-only,
+does not run a server, makes no network requests, and will not overwrite an
+existing output. An archived example is in
+[`research/phase6f/studio_report.html`](research/phase6f/studio_report.html).
+See [Phase 6F qualification](docs/PHASE6F_AEROSPACE_QUALIFICATION.md) for
+reproduction, limitations, traceability, and the original-core test disposition.
+
+---
+
 ## V4.1 Certified Runtime & Calibration-Aware Inverse Design (`v0.4.1`)
 
 > **Uncalibrated V4.1 Research Reference Notice:** Synthetic fixtures contain zero empirical measurements (`counts["measured"] == 0`). Full mathematical derivations, Z3 non-vacuity proofs, negative findings (including `NO_FEASIBLE_DESIGN` under strict harvest sustainability on `walking`), and scope limits are documented in [`docs/V4_QUALIFICATION_REPORT.md`](docs/V4_QUALIFICATION_REPORT.md) and Section 6 of [`docs/MATHEMATICAL_MODEL.md`](docs/MATHEMATICAL_MODEL.md).
